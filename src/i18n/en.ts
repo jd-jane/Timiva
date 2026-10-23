@@ -11,9 +11,9 @@ export const en = {
         "Create a simple countdown to any important date or event. Mobile-friendly, fast, and easy to use.",
     },
     dateRangeCalculator: {
-      title: "Date Range Calculator — Timiva",
+      title: "Date Range Calculator – Total Days, Workdays & Weekends | Timiva",
       description:
-        "Calculate the number of days between two dates with a simple, mobile-friendly date range tool.",
+        "Calculate total days, workdays, and weekends between two dates with a simple, mobile-friendly date range calculator.",
     },
     countdownTimer: {
       title: "Countdown Timer — Timiva",

@@ -13,9 +13,9 @@ export const zh: Messages = {
         "建立重要日期或事件的倒數計時，介面簡潔、適合手機使用，快速查看距離目標日還剩多久。",
     },
     dateRangeCalculator: {
-      title: "日期區間計算 — Timiva",
+      title: "日期區間計算｜總天數、工作日與週末天數 - Timiva",
       description:
-        "快速計算兩個日期之間相差幾天，適合行程安排、專案規劃與日常日期查詢。",
+        "輸入開始與結束日期，快速計算日期區間的總天數、工作日與週末天數，適合行程安排、專案規劃與日常日期查詢。",
     },
     countdownTimer: {
       title: "倒數計時器 — Timiva",
