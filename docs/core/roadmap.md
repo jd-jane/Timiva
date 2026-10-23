@@ -1,7 +1,7 @@
 # Timiva V1 Roadmap
 
-> Updated: 2026-10-11
-> Main changes: V1.6 Taiwan Local Tools＝closed／Production Complete。TALC＝Deployed（HEAD `e1d0634`）。TYAR／台灣年歲對照＝Production Complete／Deployed（HEAD `47f3c3d`；Owner Production Smoke QA＝PASS）。下一步：Timiva Search／Index 全站總檢 → Search Strategy Decision Gate → Year Progress 2.0（非立刻開始）。
+> Updated: 2026-10-23
+> Main changes: V1.6 Taiwan Local Tools＝closed／Production Complete。Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。Date Range ZH／EN First SEO Optimize＝Production Deployed（HEAD `268c11c`）。下一步：Year Progress 2.0（尚未開始實作）。首頁視覺與動態改版在 Year Progress 2.0 之後。
 
 ---
 
@@ -63,7 +63,7 @@ flowchart TD
     E --> E4[Fullscreen Timer]
     E --> E5[Pomodoro Timer]
     E --> E6[Month / Milestone / Goal]
-    E --> E7[Year Progress 2.0<br/>after Search Decision Gate]
+    E --> E7[Year Progress 2.0<br/>Next]
 ```
 
 ---
@@ -114,7 +114,7 @@ Link integration: Complete
 Production: Deployed on timiva.app
 ```
 
-Year Progress 2.0 排在 Search Strategy Decision Gate 之後，**不屬 V1.6 scope**，也不是現在立刻開始。
+Year Progress 2.0 為 **Next**（尚未開始實作），**不屬 V1.6 scope**。Search Strategy Decision Gate 已完成，不阻擋進入此階段。
 
 ---
 
@@ -220,15 +220,15 @@ Scope：固定兩支；皆已 deployed
 | 1 | 特休試算／Taiwan Annual Leave Calculator | **Production Complete／Deployed** · HEAD：`e1d0634` · Owner Production QA＝PASS |
 | 2 | 台灣年歲對照／Taiwan Year & Age Reference | **Production Complete／Deployed** · HEAD：`47f3c3d` · Link Integration：`c84cc81` · Owner Production Smoke QA＝PASS |
 
-V1.6 完成後正式順序（**非立刻開始 Year Progress 2.0**）：
+V1.6 完成後正式順序：
 
 ```text
-1. Timiva Search／Index 全站總檢
-2. Search Strategy Decision Gate（WAIT／OPTIMIZE／REPOSITION／RETHINK）
-3. Year Progress 2.0
-4. 首頁動態
-5. 作品集
-6. 下一階段工具
+1. Timiva Search／Index 全站總檢 — Completed
+2. Search Strategy Decision Gate — Completed
+3. Year Progress 2.0 — Next（尚未開始實作）
+4. Homepage Visual／Motion Refresh — after Year Progress 2.0
+5. 後續產品階段依既有 Roadmap 規劃
+SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
 ```
 
 ---
@@ -239,7 +239,7 @@ V1.6 完成後正式順序（**非立刻開始 Year Progress 2.0**）：
 
 | Order | Tool | Category | Purpose |
 |---:|---|---|---|
-| — | Year Progress 2.0 | Life Progress | After Search Strategy Decision Gate（非立刻開始） |
+| — | Year Progress 2.0 | Life Progress | **Next** · 尚未開始實作 |
 | 13 | Breathing Timer | Daily Rhythm | Calm rhythm / rest use case |
 | 14 | Fasting / Recovery Timer | Daily Rhythm | Time tracking only; no health advice |
 | 15 | Stopwatch | Timers & Focus | Complete basic timer line |
@@ -313,9 +313,12 @@ Pet Age Calculator: deferred
 V1.6 Taiwan Local Tools: closed / Production Complete
   1) 特休試算／TALC：Production Complete／Deployed（HEAD：e1d0634）
   2) 台灣年歲對照／TYAR：Production Complete／Deployed（HEAD：47f3c3d）
-Repo production HEAD: 47f3c3d
+Search / Index 全站總檢: Completed
+Search Strategy Decision Gate: Completed
+Date Range ZH／EN First SEO Optimize: Production Deployed（HEAD：268c11c）
+Repo production HEAD: 268c11c
 V1 SEO technical closeout: complete
-Current Next Action: Timiva Search／Index 全站總檢 → Search Strategy Decision Gate
+Current Next Action: Year Progress 2.0（尚未開始實作）
 ```
 
 Post–Year Progress optional follow-up:
@@ -357,12 +360,11 @@ V1.6 Taiwan Local Tools：closed／Production Complete
 TALC／特休天數試算：Production Complete／Deployed（HEAD：e1d0634）
 TYAR／台灣年歲對照：Production Complete／Deployed（HEAD：47f3c3d）
 Pet Age：deferred
-Current Next Action：
-  1. Timiva Search／Index 全站總檢
-  2. Search Strategy Decision Gate（WAIT／OPTIMIZE／REPOSITION／RETHINK）
-  3. Year Progress 2.0
-  4. 首頁動態
-  5. 作品集
-  6. 下一階段工具
-本輪只記錄順序，不開始 Search audit，也不開始 Year Progress 2.0。
+Search／Index 全站總檢：Completed
+Search Strategy Decision Gate：Completed
+Date Range ZH／EN First SEO Optimize：Production Deployed（HEAD：268c11c）
+Current Next Action：Year Progress 2.0（尚未開始實作）
+Homepage Visual／Motion Refresh：Year Progress 2.0 之後
+SEO 觀察：獨立追蹤，非 Year Progress 2.0 前置阻擋
+本輪不開始 Year Progress 2.0 實作。
 ```

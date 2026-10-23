@@ -1,8 +1,8 @@
 # Timiva 專案現況
 
 > 用途：每次開新討論串、給 Cursor 任務、或請 ChatGPT 判斷專案狀態時的主要事實來源。
-> 更新日期：2026-10-11
-> 狀態來源：**V1.6 Taiwan Local Tools＝closed／Production Complete。** 特休天數試算／TALC（V1.6 第一支）＝**Production Complete／Deployed**（HEAD：`e1d0634`）。台灣年歲對照／TYAR（V1.6 第二支）＝**Production Complete／Deployed**（Production verified HEAD：`47f3c3d`；Link Integration：`c84cc81`；Owner Production Smoke QA＝PASS；Cloudflare Pages auto-deploy；無 manual deploy）。Home Featured 維持 4 張（不含 TALC／TYAR）。V1.5＝closed。Pet Age＝deferred。下一步：**Timiva Search／Index 全站總檢** → Search Strategy Decision Gate → Year Progress 2.0（非立刻開始）。origin/main＝`47f3c3d`。
+> 更新日期：2026-10-23
+> 狀態來源：**V1.5 Search Foundation＝closed／Production Complete。V1.6 Taiwan Local Tools＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN 第一輪 SEO Optimize＝**Production Deployed**（commit：`268c11c`）。Home Featured 維持 4 張（不含 TALC／TYAR）。Pet Age＝deferred。下一主要產品階段：**Year Progress 2.0**（尚未開始實作）。首頁視覺與動態改版仍在 Year Progress 2.0 之後。origin/main＝`268c11c`。
 ---
 
 ## 1. Project snapshot
@@ -20,7 +20,7 @@
 | Business model | Search traffic + future Google AdSense |
 | Maintenance direction | Pure frontend first, low maintenance |
 | Owner phase | Phase A：Owner 主導確認期 |
-| Current session status | **V1.6＝closed／Production Complete。** TALC＝**Production Complete／Deployed**（HEAD：`e1d0634`）。TYAR＝**Production Complete／Deployed**（HEAD：`47f3c3d`；Owner Production Smoke QA＝PASS）。Home Featured 維持 4 張（不含 TALC／TYAR）。Pet Age：deferred。下一步：Timiva Search／Index 全站總檢（本輪不開始 audit）。 |
+| Current session status | **V1.5／V1.6＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN First SEO Optimize＝**Production Deployed**（`268c11c`）。下一階段：**Year Progress 2.0**（尚未開始實作）。Home Featured 維持 4 張。Pet Age：deferred。 |
 
 ### 1.1 Current work tracks（2026-08-05）
 
@@ -188,8 +188,13 @@ V1.6 scope（固定兩支；皆已 deployed）：
   1. 特休試算／TALC＝Production Complete／Deployed（HEAD：e1d0634）
   2. 台灣年歲對照／TYAR＝Production Complete／Deployed（HEAD：47f3c3d；Link Integration：c84cc81）
 不納入 V1.6：Pet Age、Japanese Era、Lunar、Year Progress 2.0
-Current Next Action：Timiva Search／Index 全站總檢 → Search Strategy Decision Gate → Year Progress 2.0
-Repo production HEAD／origin/main：47f3c3d
+Search／Index 全站總檢：Completed
+Search Strategy Decision Gate：Completed
+Date Range ZH／EN First SEO Optimize：Production Deployed（268c11c）
+Current Next Action：Year Progress 2.0（尚未開始實作）
+Homepage Visual／Motion Refresh：Year Progress 2.0 之後
+SEO 觀察：獨立追蹤（建議 2026-11-20、2026-12-18）；非 Year Progress 2.0 前置阻擋
+Repo production HEAD／origin/main：268c11c
 ```
 
 **Adaptive Mobile Editor／Legacy MSB（shared · on production with DC release chain）：**
@@ -339,7 +344,7 @@ V1.5 Search Foundation：Production Complete／closed（含 Lunar）
 V1.6 Taiwan Local Tools：closed／Production Complete
 TALC／特休天數試算：Production Complete／Deployed（HEAD：e1d0634；Owner Production QA＝PASS）
 TYAR／台灣年歲對照：Production Complete／Deployed（HEAD：47f3c3d；Link Integration：c84cc81；Owner Production Smoke QA＝PASS）
-Current Next Action：Timiva Search／Index 全站總檢 → Search Strategy Decision Gate → Year Progress 2.0
+Current Next Action：Year Progress 2.0（尚未開始實作）
 Pet Age Calculator：deferred（不屬於 V1.5；不移入 V1.6）
 Date Calculator／日期加減計算：已正式上線（當次 Production HEAD：df2d82b）；catalog available:true；Home Featured 不含 DC
   Desktop Calendar＝popover-compact
@@ -1396,18 +1401,14 @@ Do not push / deploy without Owner confirmation
 ## 17. Current active next step
 
 ```text
-Current Next Action：
-  1. Timiva Search／Index 全站總檢
-  2. Search Strategy Decision Gate（WAIT／OPTIMIZE／REPOSITION／RETHINK）
-  3. Year Progress 2.0
-  4. 首頁動態
-  5. 作品集
-  6. 下一階段工具
-本輪只記錄順序，不開始 Search audit，也不開始 Year Progress 2.0。
-Search／Index 總檢＝驗證 V1.5 Search Foundation 實際結果
-  （impressions／clicks、query 意圖、ranking、EN／ZH、未起來的頁、
-   title／description、internal links、sitemap／indexed 異常、
-   Google 是否理解各工具搜尋意圖）。
+Current Next Action：Year Progress 2.0（尚未開始實作）
+Homepage Visual／Motion Refresh：Year Progress 2.0 之後
+SEO 觀察：獨立追蹤（建議 2026-11-20、2026-12-18）；非 Year Progress 2.0 前置阻擋
+
+Completed：
+  Search／Index 全站總檢
+  Search Strategy Decision Gate（WAIT／OPTIMIZE；REPOSITION／RETHINK 本輪不進行）
+  Date Range ZH／EN First SEO Optimize（Production Deployed · 268c11c）
 
 Timiva — live on timiva.app
 Event Countdown V2 — Production
@@ -1425,6 +1426,9 @@ Tool category display labels — Production（HEAD 0fe3e1f）· Owner Verificati
 GA4 + Basic Consent — deployed on timiva.app
 V1 SEO technical closeout — complete（docs `c5c0a22`）
 V1.6 Taiwan Local Tools — closed／Production Complete
+Search／Index 全站總檢 — Completed
+Search Strategy Decision Gate — Completed
+Date Range ZH／EN First SEO Optimize — Production Deployed（268c11c）
 ```
 
 Next workflow:
@@ -1450,7 +1454,11 @@ TYAR／台灣年歲對照：Production Complete／Deployed（HEAD：47f3c3d；Li
 Japanese Era Converter：已正式上線；當次 Production HEAD：43796cb；Owner Production QA＝PASS
 Lunar Date Converter：Production Complete；當次 corrective HEAD：35dadef
 Pet Age：deferred
-Current Next Action：Timiva Search／Index 全站總檢 → Search Strategy Decision Gate → Year Progress 2.0
+Search／Index 全站總檢：Completed
+Search Strategy Decision Gate：Completed
+Date Range ZH／EN First SEO Optimize：Production Deployed（268c11c）
+Current Next Action：Year Progress 2.0（尚未開始實作）
+Production HEAD／origin/main：268c11c
 ```
 
 Optional follow-up:
@@ -1477,16 +1485,13 @@ Phase A：重大變更、deploy 或 locked components 修改仍需 Owner 明確�
 Recommended order:
 
 ```text
-1. Timiva Search／Index 全站總檢
-   （驗證 V1.5 Search Foundation 實際結果：impressions／clicks、query 意圖、
-    ranking、EN／ZH 差異、未起來的頁、title／description、internal links、
-    sitemap／indexed 異常、Google 是否理解各工具搜尋意圖。本輪只記錄順序，不開始 audit。）
-2. Search Strategy Decision Gate（WAIT／OPTIMIZE／REPOSITION／RETHINK）
-3. Year Progress 2.0
-4. 首頁動態
-5. 作品集
-6. 下一階段工具
+1. Year Progress 2.0（尚未開始實作）
+2. Homepage Visual／Motion Refresh
+3. 後續產品階段依既有 Roadmap 規劃
 （V1.5 closed · V1.6 closed／Production Complete · TALC＋TYAR deployed）
+（Search／Index 全站總檢：Completed · Search Strategy Decision Gate：Completed）
+（Date Range ZH／EN First SEO Optimize：Production Deployed · 268c11c）
+（SEO 觀察為獨立追蹤，非 Year Progress 2.0 前置阻擋）
 （Pet Age：deferred）
 ```
 
@@ -1591,8 +1596,10 @@ Timiva V1 已在正式網域 https://timiva.app 提供服務。
 已部署：Home、Event Countdown V2、Date Range Calculator V2、Countdown Timer V2、Year Progress V2、Age Calculator V2、Days Between Dates V2、Business Days Calculator V2、Date Calculator V2、Hours Calculator V2、Japanese Era Converter V2、Lunar Date Converter V2、**特休天數試算／Taiwan Annual Leave Calculator（V1.6 第一支 · Production Complete · HEAD：`e1d0634`）**、**台灣年歲對照／Taiwan Year & Age Reference（V1.6 第二支 · Production Complete · HEAD：`47f3c3d`）**。
 **V1.5 Search Foundation＝Production Complete／closed。**
 **V1.6 Taiwan Local Tools＝closed／Production Complete。**
-Pet Age：deferred。下一步：Timiva Search／Index 全站總檢 → Search Strategy Decision Gate → Year Progress 2.0（非立刻開始）。
-Repo production HEAD／origin/main：`47f3c3d`。
+**Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。**
+Date Range ZH／EN First SEO Optimize＝Production Deployed（`268c11c`）。
+Pet Age：deferred。下一主要產品階段：Year Progress 2.0（尚未開始實作）。首頁視覺與動態改版在 Year Progress 2.0 之後。
+Repo production HEAD／origin/main：`268c11c`。
 GA4 privacy-first Basic Consent 已在 timiva.app 驗證通過。
 V1 SEO technical closeout 已完成（Batch 1–3 production PASS；docs `c5c0a22`）。
 Home Featured 維持 4 張（Date Range → Age Calculator → Event Countdown → Year Progress；不含 DBD／BDC／DC／Hours／JEC／Lunar／TALC／TYAR）。

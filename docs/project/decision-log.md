@@ -5,6 +5,110 @@
 
 ---
 
+## 2026-10-23 — Search / Index Audit Closeout & First SEO Optimize
+
+### 背景
+
+```text
+V1.6 Taiwan Local Tools 已 closed／Production Complete。
+Owner 完成 Search／Index 全站總檢與 Search Strategy Decision Gate。
+Date Range ZH／EN 第一輪 SEO metadata 優化已 Production Deployed（268c11c）。
+本輪記錄檢查快照與策略決策；不開始 Year Progress 2.0。
+```
+
+### 決策
+
+```text
+A. Search／Index Audit 結果（2026 年 10 月中旬 GSC 檢查快照；
+   期間：過去三個月，約 2026/7～2026/10。非永久狀態。）
+
+全站 Search Performance：
+  Impressions：2,115
+  Clicks：3
+  Average CTR：約 0.1%
+  Average Position：36.1
+
+Index Coverage：
+  Indexed：30
+  Not indexed：8
+    其中 4 個為根網址相關 noindex 紀錄
+    另外 4 個為 Lunar Date Converter、Taiwan Annual Leave Calculator 的 EN／ZH 網址
+
+Sitemap：
+  sitemap-index.xml：Success
+  sitemap-0.xml：Success
+  Discovered URLs：34
+  13 支正式工具的 EN／ZH 網址均列入 Sitemap
+
+近期工具中文版（Lunar Date Converter、Taiwan Annual Leave Calculator、
+Taiwan Year & Age Reference）均完成 GSC Live URL Test，顯示符合基本索引條件。
+Live URL Test 通過 ≠ 已正式建立索引。
+部分 GSC 單頁篩選明細無資料，不能據此確認完整搜尋查詢。
+
+B. Search Strategy Decision Gate
+
+WAIT：
+  近期工具的索引狀態先持續觀察。
+  目前沒有充分證據顯示存在全站技術 SEO 故障。
+  不因新頁面短期未收錄就全面修改網站架構。
+
+OPTIMIZE：
+  對已取得曝光的工具進行有限度 SEO 優化。
+  優先改善搜尋標題、Meta Description、搜尋意圖表達。
+  修改前先確認實際問題，避免無依據的大幅修改。
+
+REPOSITION：本輪不進行。
+  不因競品整合日期功能，就合併 Timiva 的獨立工具。
+
+RETHINK：本輪不進行。
+  Timiva 繼續以 Owner 的興趣、實際需求與時間主題為產品出發點。
+  SEO 是協助使用者找到工具的方法，不主導所有工具選題。
+
+補充產品原則：
+  Mobile First · Widget-like · Clear and focused · Low maintenance
+  SEO should support the product, not override its identity
+
+C. First SEO Optimize（Date Range ZH／EN）
+
+Routes：/zh/date-range-calculator/ · /en/date-range-calculator/
+僅改 SEO Title 與 Meta Description，更準確描述可計算總天數、工作日與週末天數。
+未改 H1／canonical／hreflang／JSON-LD／Related Tools／UI／計算邏輯／其他工具。
+validate-seo-head PASS · validate-sitemap PASS · npm run build PASS · git diff --check PASS
+Commit：268c11c
+Push：Success · Cloudflare Pages auto-deploy · Production metadata Verified
+無 manual deploy
+此修改不代表已證實提高搜尋排名。
+
+D. SEO Observation Plan（獨立追蹤；非 Year Progress 2.0 前置阻擋）
+
+Date Range 修改前三個月 GSC 基準：
+  ZH：Impressions 390 · Clicks 1 · Average Position 8.2
+  EN：Impressions 559 · Clicks 0 · Average Position 35.4
+
+建議檢查節點（非自動提醒）：
+  2026-11-20：約 4 週後第一次觀察
+  2026-12-18：約 8 週後第二次觀察
+追蹤：Impressions／Clicks／CTR／Average Position
+不保證 SEO 修改一定提升排名。
+觀察時需注意時間區間、搜尋需求波動與 GSC 資料限制。
+不要求每天檢查 GSC。
+
+下一步產品階段：Year Progress 2.0（尚未開始實作）。
+首頁視覺與動態改版仍安排在 Year Progress 2.0 之後。
+Production verified commit／origin/main：268c11c
+```
+
+### 影響
+
+```text
+docs/project/current-status.md
+docs/project/decision-log.md
+docs/core/roadmap.md
+docs/project/seo-technical-audit.md（僅後續追蹤參照，不覆寫 2026-07 結案）
+```
+
+---
+
 ## 2026-10-11 — TYAR Production Complete／Deployed · Close V1.6
 
 ### 背景

@@ -688,3 +688,17 @@ Cloudflare Managed robots 與 Timiva Sitemap declaration：正常
 | V1 SEO technical closeout 是否完成？ | **是** |
 | Production baseline | `b5b150f` |
 | 下一步 | C 級非阻擋優化（OG、schema 等）另開任務；Preview legacy cleanup 另案決定 |
+
+---
+
+## 28. Later search / index follow-up（not this audit）
+
+本文件只記錄 **2026-07 V1 technical SEO closeout**。上表歷史結果不覆寫。
+
+2026-10 Search／Index 全站總檢、Search Strategy Decision Gate、Date Range 第一輪 SEO Optimize 見：
+
+```text
+docs/project/decision-log.md（2026-10-23 entry）
+docs/project/current-status.md
+docs/core/roadmap.md
+```

@@ -307,8 +307,14 @@ timiva/
 | Taiwan Year & Age Reference | **Production Complete／Deployed** · HEAD：`47f3c3d` · V1.6 第二支 |
 | Pet Age Calculator | **deferred**（不屬於 V1.5／不移入 V1.6） |
 
+**V1.5 Search Foundation：** closed／Production Complete
 **V1.6 Taiwan Local Tools：** closed／Production Complete（TALC＋TYAR deployed）
-**Current Next Action：** Timiva Search／Index 全站總檢 → Search Strategy Decision Gate → Year Progress 2.0（非立刻開始）
+**Search／Index Audit：** Completed
+**Search Strategy Decision Gate：** Completed
+**Date Range ZH／EN First SEO Optimize：** Production Deployed（`268c11c`）
+**Current Next Action：** Year Progress 2.0（尚未開始實作）
+**Homepage Visual／Motion Refresh：** Year Progress 2.0 之後
+**SEO 成效觀察：** 獨立追蹤，不阻擋 Year Progress 2.0
 
 Canonical docs：`docs/tools/<tool>/README.md`、`docs/tools/<tool>/product-spec.md`
 （含 `taiwan-year-age-reference`、`taiwan-annual-leave-calculator`、`lunar-date-converter`、`japanese-era-converter`、`hours-calculator`、`date-calculator`、`age-calculator` 等）
