@@ -1,7 +1,7 @@
 # Timiva V1 Roadmap
 
-> Updated: 2026-10-23
-> Main changes: V1.6 Taiwan Local Tools＝closed／Production Complete。Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。Date Range ZH／EN First SEO Optimize＝Production Deployed（HEAD `268c11c`）。下一步：Year Progress 2.0（尚未開始實作）。首頁視覺與動態改版在 Year Progress 2.0 之後。
+> Updated: 2026-11-28
+> Main changes: V1.6 Taiwan Local Tools＝closed／Production Complete。Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。Date Range ZH／EN First SEO Optimize＝Production Deployed（HEAD `268c11c`）。Year Progress 2.0 Canvas Season Lab＝視覺 checkpoint（非正式整合）。首頁視覺與動態改版在 Year Progress 2.0 正式整合之後。
 
 ---
 
@@ -114,7 +114,7 @@ Link integration: Complete
 Production: Deployed on timiva.app
 ```
 
-Year Progress 2.0 為 **Next**（尚未開始實作），**不屬 V1.6 scope**。Search Strategy Decision Gate 已完成，不阻擋進入此階段。
+Year Progress 2.0 為 **Next**：Canvas Season Lab 四季 Mesh 已達**視覺 checkpoint**（非正式頁整合），**不屬 V1.6 scope**。Search Strategy Decision Gate 已完成，不阻擋此階段。視覺基準見 [`docs/tools/year-progress/canvas-season-lab.md`](../tools/year-progress/canvas-season-lab.md)。
 
 ---
 
@@ -225,8 +225,8 @@ V1.6 完成後正式順序：
 ```text
 1. Timiva Search／Index 全站總檢 — Completed
 2. Search Strategy Decision Gate — Completed
-3. Year Progress 2.0 — Next（尚未開始實作）
-4. Homepage Visual／Motion Refresh — after Year Progress 2.0
+3. Year Progress 2.0 — Lab visual checkpoint（非正式整合）
+4. Homepage Visual／Motion Refresh — after Year Progress 2.0 production integration
 5. 後續產品階段依既有 Roadmap 規劃
 SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
 ```
@@ -239,7 +239,7 @@ SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
 
 | Order | Tool | Category | Purpose |
 |---:|---|---|---|
-| — | Year Progress 2.0 | Life Progress | **Next** · 尚未開始實作 |
+| — | Year Progress 2.0 | Life Progress | **Next** · Lab visual checkpoint（非正式整合） |
 | 13 | Breathing Timer | Daily Rhythm | Calm rhythm / rest use case |
 | 14 | Fasting / Recovery Timer | Daily Rhythm | Time tracking only; no health advice |
 | 15 | Stopwatch | Timers & Focus | Complete basic timer line |
@@ -316,9 +316,9 @@ V1.6 Taiwan Local Tools: closed / Production Complete
 Search / Index 全站總檢: Completed
 Search Strategy Decision Gate: Completed
 Date Range ZH／EN First SEO Optimize: Production Deployed（HEAD：268c11c）
-Repo production HEAD: 268c11c
+Repo production HEAD: 2496a96
 V1 SEO technical closeout: complete
-Current Next Action: Year Progress 2.0（尚未開始實作）
+Current Next Action: Year Progress 2.0 Lab visual checkpoint（非正式整合）
 ```
 
 Post–Year Progress optional follow-up:
@@ -363,8 +363,8 @@ Pet Age：deferred
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（HEAD：268c11c）
-Current Next Action：Year Progress 2.0（尚未開始實作）
-Homepage Visual／Motion Refresh：Year Progress 2.0 之後
+Current Next Action：Year Progress 2.0 Lab visual checkpoint（Owner Review；非正式整合）
+Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤，非 Year Progress 2.0 前置阻擋
-本輪不開始 Year Progress 2.0 實作。
+正式頁 Canvas 整合尚未開始。
 ```

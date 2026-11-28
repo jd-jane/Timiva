@@ -312,8 +312,8 @@ timiva/
 **Search／Index Audit：** Completed
 **Search Strategy Decision Gate：** Completed
 **Date Range ZH／EN First SEO Optimize：** Production Deployed（`268c11c`）
-**Current Next Action：** Year Progress 2.0（尚未開始實作）
-**Homepage Visual／Motion Refresh：** Year Progress 2.0 之後
+**Current Next Action：** Year Progress 2.0 Lab visual checkpoint（非正式整合）
+**Homepage Visual／Motion Refresh：** Year Progress 2.0 正式整合之後
 **SEO 成效觀察：** 獨立追蹤，不阻擋 Year Progress 2.0
 
 Canonical docs：`docs/tools/<tool>/README.md`、`docs/tools/<tool>/product-spec.md`

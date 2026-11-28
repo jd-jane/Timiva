@@ -5,6 +5,53 @@
 
 ---
 
+## 2026-11-28 — Year Progress 2.0 Canvas Season Lab Visual Checkpoint
+
+### 背景
+
+```text
+Year Progress 2.0 在 preview Lab 完成四季 Mesh 實驗（Batch 1–19）。
+正式 /en/year-progress/ · /zh/year-progress/ 仍為 V2，未整合 Canvas。
+本輪只記錄視覺 checkpoint，不改配色、knots、插值或動畫。
+```
+
+### 決策
+
+```text
+Lab 視覺候選（非正式採用）：
+  Spring 4/15、Summer 7/15、Autumn 10/15 靜態 Anchor
+  Winter 1/15 WRB（暖色右下）＝Lab 預設冬季 Anchor 與秋冬插值
+  全年日期插值（Batch 16；春夏＝Batch 11）
+  Batch 17 夏秋短弧
+  Batch 19 秋冬：90% 凍結後線性走向 WRB
+  Lab 開啟日期仍為既有控制（預設 4/15），不強制 1/15
+
+歷史比較（保留可切換，非候選）：
+  Winter 1/15 原版（暖色右上）
+  Batch 18 秋冬 knots 起伏（95%／99% 水平色帶）
+
+尚未確認：
+  Batch 12 pulse、Batch 13 directional
+  全年動畫視覺與效能
+  正式頁整合
+
+保護：
+  不再改四季配色與控制點
+  不補丁修現有畫面
+  不改正式 Year Progress、共用元件、其他 Lab
+  不 push／deploy，除非 Owner 另授權
+  Lab checkpoint 可本機 commit；Winter WRB 為預設冬季候選
+```
+
+### 依據
+
+```text
+docs/tools/year-progress/canvas-season-lab.md
+src/scripts/lab/year-progress-canvas-mesh-field.ts
+```
+
+---
+
 ## 2026-10-23 — Search / Index Audit Closeout & First SEO Optimize
 
 ### 背景

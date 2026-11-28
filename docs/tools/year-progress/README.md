@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
-> 更新日期：2026-06-27  
-> 狀態：**實作完成** · **站內連結整合完成（rebuild/main 本地 commit）** · **尚未 push / deploy**
+> 更新日期：2026-11-28
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0 Canvas Season Lab＝**視覺 checkpoint**（非正式整合）。
 
 ---
 
@@ -63,9 +63,22 @@ Owner 授權後 push / deploy
 HTTPS 環境下 Share 成功驗證
 ```
 
+## Year Progress 2.0（Lab only）
+
+```text
+正式 /en/year-progress/ · /zh/year-progress/ 仍為 V2 Theme Layer，本輪不改。
+Canvas Season Lab：四季 Mesh 視覺 checkpoint。非正式整合。
+候選：春夏秋 Anchor、Winter WRB（Lab 預設冬季）、全年插值、Batch 17 短弧、Batch 19 秋冬過渡。
+比較：Winter 原版、Batch 18 秋冬 bump。
+尚未確認：Batch 12／13 動態、全年動畫、正式頁整合。
+```
+
+視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)
+
 ## 相關文件
 
-- [product-spec.md](./product-spec.md) — 完整產品規格與產品流程
+- [product-spec.md](./product-spec.md) — V1／V2 產品規格與產品流程
+- [canvas-season-lab.md](./canvas-season-lab.md) — Year Progress 2.0 Lab 視覺 checkpoint
 - [產品架構](../../core/product-architecture.md)
 - [站內連結整合](../../workflow/tool-link-integration.md)
 - [專案現況](../../project/current-status.md)

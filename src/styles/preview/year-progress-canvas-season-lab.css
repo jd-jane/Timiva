@@ -1,0 +1,615 @@
+/**
+ * Year Progress 2.0 — Canvas Season Lab（preview only · Batch 16）
+ * Mode E 全年循環日期插值。四季 Anchor 凍結。春夏段沿用 Batch 11。Batch 12／13 動態保留。
+ * 不修改 BaseLayout、Header.astro、Year Progress 正式頁或共用 baseline。
+ */
+
+/* 本 Lab 專用回首頁：維持輕透膠囊，比 production white/5 稍清楚，避免深實心底 */
+.site-header nav a.inline-flex {
+	background-color: rgb(255 255 255 / 0.12);
+	border-color: rgb(255 255 255 / 0.22);
+	color: rgb(255 255 255);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+.site-header nav a.inline-flex:hover,
+.site-header nav a.inline-flex:focus-visible {
+	background-color: rgb(255 255 255 / 0.18);
+	border-color: rgb(255 255 255 / 0.3);
+	color: rgb(255 255 255);
+}
+
+[data-yp-canvas-lab] {
+	--yp-csl-partial: 50%;
+	position: relative;
+	min-height: 100dvh;
+	color: rgb(255 255 255);
+	isolation: isolate;
+}
+
+/* Canvas 舞台覆蓋全站 indigo，JS 繪製前先用春季主色占位 */
+[data-yp-canvas-lab] .yp-csl-stage {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+	background-color: rgb(122 156 74);
+}
+
+[data-yp-canvas-lab][data-yp-csl-season="summer"] .yp-csl-stage {
+	background-color: rgb(76 150 148);
+}
+
+[data-yp-canvas-lab][data-yp-csl-season="blend"] .yp-csl-stage {
+	background-color: rgb(96 154 110);
+}
+
+[data-yp-canvas-lab][data-yp-csl-season="autumn"] .yp-csl-stage {
+	background-color: rgb(121 80 62);
+}
+
+[data-yp-canvas-lab][data-yp-csl-season="winter"] .yp-csl-stage {
+	background-color: rgb(116 128 140);
+}
+
+[data-yp-canvas-lab] .yp-csl-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+[data-yp-canvas-lab] .yp-csl-page {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	min-height: 100dvh;
+	place-items: center;
+	padding: 5.5rem 1.25rem 6.5rem;
+}
+
+/* Contrast Test：白字參考層，字級對齊正式 Year Progress V2 */
+[data-yp-canvas-lab] .yp-csl-contrast {
+	width: min(28rem, 100%);
+	text-align: center;
+	color: rgb(255 255 255);
+	pointer-events: none;
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-kicker {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.25rem;
+	color: rgb(255 255 255 / 0.82);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-year {
+	margin: 1.5rem 0 0;
+	min-height: 1.125rem;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	color: rgb(255 255 255 / 0.72);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-percent {
+	display: inline-flex;
+	align-items: flex-end;
+	justify-content: center;
+	min-height: 4.75rem;
+	margin-top: 0.5rem;
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-percent-value {
+	font-size: clamp(3.5rem, 16vw, 6.25rem);
+	line-height: 1;
+	color: rgb(255 255 255);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-percent-symbol {
+	font-size: clamp(1.5rem, 6vw, 2.75rem);
+	line-height: 1;
+	margin-inline-start: 0.02em;
+	transform: translateY(-0.06em);
+	color: rgb(255 255 255);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-days {
+	display: block;
+	margin-top: 0.25rem;
+	min-height: 1.125rem;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	white-space: nowrap;
+	color: rgb(255 255 255 / 0.72);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-divider {
+	display: none;
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-rhythm {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	max-width: 22rem;
+	margin-top: 1.75rem;
+	margin-inline: auto;
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-note {
+	margin: 0;
+	width: 100%;
+	max-width: 18rem;
+	min-height: 1.375rem;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	text-wrap: balance;
+	color: rgb(255 255 255 / 0.78);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-segments {
+	display: flex;
+	align-items: stretch;
+	gap: 0.3125rem;
+	width: 100%;
+	margin-top: 1rem;
+	min-height: 0.4375rem;
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-segment {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 0.4375rem;
+	overflow: hidden;
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.22);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-segment.is-full {
+	background: rgb(255 255 255 / 0.92);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-segment.is-partial {
+	background-image: linear-gradient(
+		to right,
+		rgb(255 255 255 / 0.92) var(--yp-csl-partial),
+		rgb(255 255 255 / 0.22) var(--yp-csl-partial)
+	);
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 2rem;
+	pointer-events: none;
+}
+
+[data-yp-canvas-lab] .yp-csl-contrast-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.5rem;
+	padding: 0.5rem 1rem;
+	border: 1px solid rgb(255 255 255 / 0.28);
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.08);
+	color: rgb(255 255 255);
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.25rem;
+}
+
+@media (min-width: 768px) {
+	[data-yp-canvas-lab] .yp-csl-contrast {
+		width: min(32rem, 100%);
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-kicker {
+		font-size: 1rem;
+		line-height: 1.5rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-year {
+		margin-top: 2.5rem;
+		font-size: 0.875rem;
+		line-height: 1.4;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent {
+		min-height: 13rem;
+		margin-top: 0.75rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent-value {
+		font-size: 13rem;
+		line-height: 1;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent-symbol {
+		font-size: 3.75rem;
+		line-height: 1;
+		transform: translateY(-0.55rem);
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-days {
+		margin-top: 1rem;
+		min-height: 1.25rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-divider {
+		display: block;
+		width: 3rem;
+		height: 1px;
+		margin-inline: auto;
+		margin-top: 1.5rem;
+		margin-bottom: 1.5rem;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.18);
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-rhythm {
+		max-width: none;
+		width: 100%;
+		margin-top: 0;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-note {
+		max-width: none;
+		width: auto;
+		font-size: 1rem;
+		line-height: 1.5;
+		white-space: nowrap;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-segments {
+		gap: 0.25rem;
+		min-height: 0.25rem;
+		margin-top: 1.125rem;
+		margin-inline: auto;
+		max-width: 24rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-segment {
+		height: 0.25rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-actions {
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-btn {
+		min-height: 2.75rem;
+		padding: 0.625rem 1.25rem;
+	}
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+	[data-yp-canvas-lab] .yp-csl-contrast-percent {
+		min-height: clamp(7.5rem, 41vw, 10rem);
+		margin-top: 0.5rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent-value {
+		font-size: clamp(7.5rem, 41vw, 10rem);
+		line-height: 1;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent-symbol {
+		font-size: clamp(2.125rem, 11.75vw, 2.875rem);
+		line-height: 1;
+		transform: translateY(-0.12em);
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-divider {
+		display: block;
+		width: 3rem;
+		height: 1px;
+		margin-inline: auto;
+		margin-top: 1.25rem;
+		margin-bottom: 1.25rem;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.18);
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-rhythm {
+		margin-top: 0;
+		width: 100%;
+		max-width: 100%;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-note {
+		width: 100%;
+		max-width: none;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		white-space: normal;
+		text-wrap: pretty;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-segments {
+		width: min(100%, 17.5rem);
+		max-width: 17.5rem;
+		gap: 0.25rem;
+		min-height: 0.25rem;
+		margin-top: 1rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-segment {
+		height: 0.25rem;
+	}
+}
+
+@media (orientation: landscape) and (max-height: 700px) and (max-width: 1200px) {
+	[data-yp-canvas-lab] .yp-csl-contrast-kicker {
+		margin-top: 0;
+		font-size: 0.8125rem;
+		line-height: 1.125rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-year {
+		margin-top: 0.125rem;
+		font-size: 0.6875rem;
+		line-height: 1rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent {
+		margin-top: 0.125rem;
+		min-height: 6.5rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent-value {
+		font-size: 6.5rem;
+		line-height: 1;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-percent-symbol {
+		font-size: 2rem;
+		transform: translateY(-0.18rem);
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-days {
+		margin-top: 0.125rem;
+		font-size: 0.6875rem;
+		line-height: 1rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-divider,
+	[data-yp-canvas-lab] .yp-csl-contrast-rhythm {
+		display: none;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-actions {
+		margin-top: 0;
+		gap: 0.5rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-contrast-btn {
+		min-height: 2rem;
+		padding: 0.375rem 0.75rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+	}
+}
+
+/* Lab 控制：低干擾、可收合 */
+[data-yp-canvas-lab] .yp-csl-dock {
+	position: fixed;
+	z-index: 20;
+	inset-inline-end: 0.75rem;
+	inset-block-start: 4.35rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.5rem;
+	max-width: min(18.5rem, calc(100vw - 1.5rem));
+}
+
+[data-yp-canvas-lab] .yp-csl-toggle {
+	min-height: 2.5rem;
+	padding: 0.5rem 1rem;
+	border: 1px solid rgb(255 255 255 / 0.18);
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.1);
+	color: rgb(248 250 252);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+[data-yp-canvas-lab] .yp-csl-toggle:focus-visible,
+[data-yp-canvas-lab] .yp-csl-panel button:focus-visible,
+[data-yp-canvas-lab] .yp-csl-panel input:focus-visible {
+	outline: 2px solid rgb(255 255 255 / 0.72);
+	outline-offset: 2px;
+}
+
+[data-yp-canvas-lab] .yp-csl-panel {
+	box-sizing: border-box;
+	width: min(18.5rem, calc(100vw - 1.5rem));
+	max-height: calc(100dvh - 5.5rem);
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 0.85rem 0.95rem 0.95rem;
+	border: 1px solid rgb(255 255 255 / 0.14);
+	border-radius: 1.25rem;
+	background: rgb(15 23 42 / 0.42);
+	color: rgb(226 232 240);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+}
+
+[data-yp-canvas-lab][data-yp-csl-panel="closed"] .yp-csl-panel {
+	display: none;
+}
+
+[data-yp-canvas-lab] .yp-csl-panel h2 {
+	margin: 0;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: rgb(248 250 252);
+}
+
+[data-yp-canvas-lab] .yp-csl-panel p {
+	margin: 0.35rem 0 0;
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	color: rgb(203 213 225);
+}
+
+[data-yp-canvas-lab] .yp-csl-date,
+[data-yp-canvas-lab] .yp-csl-stage-label,
+[data-yp-canvas-lab] .yp-csl-mode-label {
+	margin-top: 0.7rem;
+	font-size: 0.75rem;
+	line-height: 1.4;
+	color: rgb(248 250 252);
+}
+
+[data-yp-canvas-lab] .yp-csl-stage-label,
+[data-yp-canvas-lab] .yp-csl-mode-label {
+	margin-top: 0.2rem;
+	color: rgb(226 232 240);
+}
+
+[data-yp-canvas-lab] .yp-csl-reduced {
+	margin-top: 0.55rem;
+	padding: 0.4rem 0.5rem;
+	border-radius: 0.6rem;
+	background: rgb(255 255 255 / 0.08);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	color: rgb(253 224 171);
+}
+
+[data-yp-canvas-lab] .yp-csl-mesh-note {
+	margin-top: 0.4rem;
+	padding: 0.4rem 0.5rem;
+	border-radius: 0.6rem;
+	background: rgb(255 255 255 / 0.08);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	color: rgb(186 230 253);
+}
+
+[data-yp-canvas-lab][data-yp-csl-mesh="summer"] .yp-csl-mesh-note {
+	color: rgb(165 243 252);
+}
+
+[data-yp-canvas-lab][data-yp-csl-mesh="blend"] .yp-csl-mesh-note {
+	color: rgb(167 243 208);
+}
+
+[data-yp-canvas-lab][data-yp-csl-mesh="autumn"] .yp-csl-mesh-note {
+	color: rgb(253 230 198);
+}
+
+[data-yp-canvas-lab][data-yp-csl-mesh="winter"] .yp-csl-mesh-note {
+	color: rgb(226 232 240);
+}
+
+[data-yp-canvas-lab] .yp-csl-flow-note {
+	margin-top: 0.35rem;
+	font-size: 0.6875rem;
+	line-height: 1.4;
+	color: rgb(186 230 253);
+}
+
+[data-yp-canvas-lab] .yp-csl-date-block {
+	display: grid;
+	gap: 0.28rem;
+	margin-top: 0.85rem;
+}
+
+[data-yp-canvas-lab] .yp-csl-date-label {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.6875rem;
+	color: rgb(226 232 240);
+}
+
+[data-yp-canvas-lab] .yp-csl-date-slider {
+	width: 100%;
+	accent-color: rgb(226 232 240);
+}
+
+[data-yp-canvas-lab] .yp-csl-jumps,
+[data-yp-canvas-lab] .yp-csl-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 0.75rem;
+}
+
+[data-yp-canvas-lab] .yp-csl-jump,
+[data-yp-canvas-lab] .yp-csl-action {
+	min-height: 2.25rem;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid rgb(255 255 255 / 0.16);
+	border-radius: 9999px;
+	background: rgb(255 255 255 / 0.08);
+	color: rgb(248 250 252);
+	font-size: 0.75rem;
+	font-weight: 500;
+}
+
+[data-yp-canvas-lab] .yp-csl-jump[aria-pressed="true"],
+[data-yp-canvas-lab] .yp-csl-action[aria-pressed="true"] {
+	background: rgb(255 255 255 / 0.16);
+}
+
+[data-yp-canvas-lab] .yp-csl-jump-legacy {
+	border-color: rgb(255 255 255 / 0.1);
+	background: rgb(255 255 255 / 0.04);
+	color: rgb(203 213 225);
+	font-size: 0.6875rem;
+}
+
+[data-yp-canvas-lab] .yp-csl-jump[data-yp-csl-md] {
+	padding: 0.3rem 0.55rem;
+	font-size: 0.6875rem;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+	[data-yp-canvas-lab] .yp-csl-dock {
+		inset-inline-end: 0.65rem;
+		inset-block-start: auto;
+		inset-block-end: 0.85rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-page {
+		padding-bottom: 5.25rem;
+	}
+}
+
+@media (orientation: landscape) and (max-height: 700px) {
+	[data-yp-canvas-lab] .yp-csl-dock {
+		inset-inline-end: 0.65rem;
+		inset-block-start: auto;
+		inset-block-end: 0.55rem;
+		max-width: min(20rem, calc(100vw - 1.2rem));
+	}
+
+	[data-yp-canvas-lab] .yp-csl-panel {
+		width: min(20rem, calc(100vw - 1.2rem));
+		padding: 0.7rem 0.85rem 0.8rem;
+	}
+
+	[data-yp-canvas-lab] .yp-csl-page {
+		padding: 4.25rem 1rem 4.5rem;
+	}
+}

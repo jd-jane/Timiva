@@ -1,0 +1,295 @@
+---
+/**
+ * Year Progress 2.0 — Canvas Season Lab（Batch 19：Winter WRB 構圖試驗）
+ * Mode E 四季循環日期插值。春夏秋 Anchor 凍結。Winter 原版與右下暖色試驗可切換。
+ * noindex · 不進 catalog／sitemap。不修改正式 Year Progress、既有單層 Lab、BaseLayout、Header／Footer。
+ */
+import "../../../styles/tools/timiva-tokens.css";
+import "../../../styles/tools/tool-utility-control-v2-baseline.css";
+import "../../../styles/preview/year-progress-canvas-season-lab.css";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Lab — Year Progress Canvas Season"
+	description="Isolated Canvas 2D multi-layer season lab for Year Progress 2.0 background experiments."
+	robots="noindex, nofollow"
+	headerVariant="inner"
+	locale="en"
+	showFooter={false}
+>
+	<div
+		data-yp-canvas-lab
+		data-yp-csl-season="spring"
+		data-yp-csl-mode="pure"
+		data-yp-csl-motion="pause"
+		data-yp-csl-intensity="preview"
+		data-yp-csl-reduced="off"
+		data-yp-csl-mesh="off"
+		data-yp-csl-winter="wrb"
+		data-yp-csl-panel="open"
+	>
+		<!-- Canvas 背景層：覆蓋全站 indigo，不修改 BaseLayout -->
+		<div class="yp-csl-stage" aria-hidden="true">
+			<canvas class="yp-csl-canvas" data-yp-csl-canvas></canvas>
+		</div>
+
+		<div class="yp-csl-page">
+			<section class="yp-csl-contrast" aria-label="Contrast Test">
+				<p class="yp-csl-contrast-kicker">Year Progress</p>
+				<p class="yp-csl-contrast-year" data-yp-csl-year-line>2026 has unfolded</p>
+				<p class="yp-csl-contrast-percent">
+					<span class="yp-csl-contrast-percent-value" data-yp-csl-percent>28</span><span
+						class="yp-csl-contrast-percent-symbol"
+						aria-hidden="true">%</span
+					>
+				</p>
+				<p class="yp-csl-contrast-days" data-yp-csl-days>104 days passed / 261 days remaining</p>
+				<span class="yp-csl-contrast-divider" aria-hidden="true"></span>
+				<div class="yp-csl-contrast-rhythm">
+					<p class="yp-csl-contrast-note">Let today be a little lighter than yesterday.</p>
+					<div class="yp-csl-contrast-segments" aria-hidden="true">
+						<span class="yp-csl-contrast-segment is-full" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment is-full" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment is-full" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment is-partial" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+						<span class="yp-csl-contrast-segment" data-yp-csl-segment></span>
+					</div>
+				</div>
+				<div class="yp-csl-contrast-actions">
+					<span class="yp-csl-contrast-btn">Theme</span>
+					<span class="yp-csl-contrast-btn">Share</span>
+				</div>
+			</section>
+		</div>
+
+		<div class="yp-csl-dock">
+			<button
+				type="button"
+				class="yp-csl-toggle tool-utility-control"
+				data-yp-csl-panel-toggle
+				aria-expanded="true"
+				aria-controls="yp-csl-panel"
+			>
+				隱藏控制
+			</button>
+
+			<section id="yp-csl-panel" class="yp-csl-panel" aria-label="Canvas Season Lab controls">
+				<h2>Canvas Season Lab</h2>
+				<p>四季 Mesh 視覺 checkpoint。春夏秋凍結。Winter 原版／右下暖色可切換。非正式整合。</p>
+				<p class="yp-csl-date" data-yp-csl-date>模擬日期：2026/04/15</p>
+				<p class="yp-csl-stage-label" data-yp-csl-stage-label>目前階段：春季基準</p>
+				<p class="yp-csl-mode-label" data-yp-csl-mode-label>Mode A｜Pure Color</p>
+				<p class="yp-csl-reduced" data-yp-csl-reduced>動畫暫停 · 畫面為該日期原始靜態 Mesh</p>
+				<p class="yp-csl-mesh-note" data-yp-csl-mesh-note hidden>Mode E｜春季 Mesh Anchor · 4/15</p>
+				<p class="yp-csl-flow-note" data-yp-csl-flow-note hidden>取樣 —</p>
+
+				<div class="yp-csl-date-block">
+					<label class="yp-csl-date-label" for="yp-csl-date-slider">
+						<span>日期 1/1–12/31</span>
+						<span data-yp-csl-slider-value>04/15</span>
+					</label>
+					<input
+						id="yp-csl-date-slider"
+						class="yp-csl-date-slider"
+						type="range"
+						min="0"
+						max="364"
+						step="1"
+						value="104"
+						data-yp-csl-slider
+					/>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Current comparison">
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-mode="pure"
+						aria-pressed="true"
+					>
+						Mode A：Pure Color
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-mode="mesh"
+						aria-pressed="false"
+					>
+						Mode E：Mesh Color Field
+					</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Legacy experiments">
+					<button
+						type="button"
+						class="yp-csl-jump yp-csl-jump-legacy tool-utility-control"
+						data-yp-csl-mode="warp"
+						aria-pressed="false"
+					>
+						Mode B：舊 Warp
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump yp-csl-jump-legacy tool-utility-control"
+						data-yp-csl-mode="smooth"
+						aria-pressed="false"
+					>
+						Mode D：舊 Smooth Warp
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump yp-csl-jump-legacy tool-utility-control"
+						data-yp-csl-mode="grain"
+						aria-pressed="false"
+					>
+						Mode C：舊 Grain
+					</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Season anchors">
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-season="spring"
+						aria-pressed="true"
+					>
+						Spring 4/15
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-season="summer"
+						aria-pressed="false"
+					>
+						Summer 7/15
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-season="autumn"
+						aria-pressed="false"
+					>
+						Autumn 10/15
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-season="winter"
+						aria-pressed="false"
+					>
+						Winter 1/15
+					</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Winter Anchor comparison">
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-winter="original"
+						aria-pressed="false"
+					>
+						Winter 原版
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-winter="wrb"
+						aria-pressed="true"
+					>
+						Winter 右下暖色
+					</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Year mesh date jumps">
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="1-1" aria-pressed="false">1/1</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="1-8" aria-pressed="false">1/8</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="1-15" aria-pressed="false">1/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="2-15" aria-pressed="false">2/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="4-15" aria-pressed="false">4/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="5-15" aria-pressed="false">5/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="7-15" aria-pressed="false">7/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="8-15" aria-pressed="false">8/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="10-15" aria-pressed="false">10/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="11-15" aria-pressed="false">11/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="12-15" aria-pressed="false">12/15</button>
+					<button type="button" class="yp-csl-jump tool-utility-control" data-yp-csl-md="12-31" aria-pressed="false">12/31</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Mesh flow playback">
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-play="play"
+						aria-pressed="false"
+					>
+						Play
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-play="pause"
+						aria-pressed="true"
+					>
+						Pause
+					</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Batch 12 pulse comparison">
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-intensity="normal"
+						aria-pressed="false"
+					>
+						B12 Normal
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-intensity="debug"
+						aria-pressed="false"
+					>
+						B12 Debug
+					</button>
+				</div>
+
+				<div class="yp-csl-jumps" role="group" aria-label="Batch 13 directional flow">
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-intensity="preview"
+						aria-pressed="true"
+					>
+						Flow Preview
+					</button>
+					<button
+						type="button"
+						class="yp-csl-jump tool-utility-control"
+						data-yp-csl-intensity="subtle"
+						aria-pressed="false"
+					>
+						Flow Subtle
+					</button>
+				</div>
+
+				<div class="yp-csl-actions">
+					<button type="button" class="yp-csl-action tool-utility-control" data-yp-csl-reset>
+						Reset
+					</button>
+				</div>
+			</section>
+		</div>
+	</div>
+
+	<script>
+		import "../../../scripts/lab/year-progress-canvas-season-lab";
+	</script>
+</BaseLayout>
