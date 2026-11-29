@@ -1,6 +1,9 @@
 /**
  * Canvas Season Lab Batch 16–19 — 全年 Mesh 日期插值輕量驗證。
  * Batch 19：WRB 為 Lab 預設冬季；原版 Winter 與 Batch 18 可切回比較。
+ * Batch 20：冬春單 waypoint 可切換比較。Batch 21：雙 waypoint＝Lab 預設冬春插值。
+ * Batch 22：Directional Flow 關閉時回到靜態 Mesh；可作用於 B21。
+ * Batch 23：預設冬春＝B21、動態候選＝Flow Subtle；原版／B20／Preview 可切回。
  * 不修改正式 Year Progress 計算邏輯。
  * Run: node scripts/validate-year-progress-canvas-year-mesh.mjs
  */
@@ -25,7 +28,11 @@ import {
 	sampleWinterMesh,
 	sampleWinterWrbMesh,
 	getWinterMeshVariant,
+	getWinterSpringSpatial,
+	getWinterSpringSpatialMode,
 	setWinterMeshVariant,
+	setWinterSpringSpatial,
+	setWinterSpringSpatialMode,
 	sliderIndexFromDate,
 	yearMeshProgress,
 } from "../src/scripts/lab/year-progress-canvas-mesh-field.ts";
@@ -360,6 +367,156 @@ assertRgbMatch(sampleDate(d(2026, 6, 3)), jul3Mix, "50% date still matches Batch
 	assertRgbMatch(sampleDate(d(2026, 0, 15)), sampleStatic(sampleWinterMesh), "original Winter still switchable after WRB tests");
 	setWinterMeshVariant("wrb");
 	assert(getWinterMeshVariant() === "wrb", "default winter variant restored to WRB");
+}
+
+{
+	setWinterSpringSpatialMode("off");
+	assert(getWinterSpringSpatial() === false, "Winter→Spring linear path remains switchable");
+	const linearFeb = sampleDate(d(2026, 1, 15));
+	const linearMar = sampleDate(d(2026, 2, 1));
+	setWinterSpringSpatial(true);
+	assertRgbMatch(sampleDate(d(2026, 0, 15)), sampleStatic(sampleWinterWrbMesh), "spatial on: 1/15 still WRB");
+	assertRgbMatch(sampleDate(d(2026, 3, 15)), sampleStatic(sampleSpringMesh), "spatial on: 4/15 still Spring");
+	const spatialMay = sampleDate(d(2026, 4, 15));
+	setWinterSpringSpatial(false);
+	assertRgbMatch(sampleDate(d(2026, 4, 15)), spatialMay, "spatial on did not change 5/15");
+	setWinterSpringSpatial(true);
+	const spatialFeb = sampleDate(d(2026, 1, 15));
+	const spatialMar = sampleDate(d(2026, 2, 1));
+	let febDelta = 0;
+	let marDelta = 0;
+	for (let i = 0; i < UVS.length; i += 1) {
+		febDelta = Math.max(febDelta, rgbDelta(linearFeb[i], spatialFeb[i]));
+		marDelta = Math.max(marDelta, rgbDelta(linearMar[i], spatialMar[i]));
+	}
+	assert(febDelta >= 8, `spatial 2/15 differs from linear Δ${febDelta}`);
+	assert(marDelta >= 10, `spatial 3/1 differs from linear Δ${marDelta}`);
+	const sa = sampleDate(d(2026, 1, 28));
+	const sb = sampleDate(d(2026, 2, 1));
+	for (let i = 0; i < UVS.length; i += 1) {
+		assert(
+			rgbDelta(sa[i], sb[i]) <= 28,
+			`spatial adjacent 2/28 → 3/1 UV ${UVS[i].join(",")} Δ${rgbDelta(sa[i], sb[i])}`,
+		);
+	}
+	setWinterSpringSpatial(false);
+	assertRgbMatch(sampleDate(d(2026, 1, 15)), linearFeb, "spatial off restores linear 2/15");
+	assert(getWinterSpringSpatial() === false, "linear winter-spring still switchable");
+	setWinterSpringSpatialMode("b21");
+	assert(getWinterSpringSpatialMode() === "b21", "B20 tests restored B21 default");
+}
+
+{
+	assert(getWinterSpringSpatialMode() === "b21", "Winter→Spring spatial default is B21");
+	const defaultMar1 = sampleDate(d(2026, 2, 1));
+	setWinterSpringSpatialMode("off");
+	let defaultVsLinear = 0;
+	const linearMar1 = sampleDate(d(2026, 2, 1));
+	for (let i = 0; i < UVS.length; i += 1) {
+		defaultVsLinear = Math.max(defaultVsLinear, rgbDelta(defaultMar1[i], linearMar1[i]));
+	}
+	assert(defaultVsLinear >= 10, `default 3/1 follows B21, not linear Δ${defaultVsLinear}`);
+	setWinterSpringSpatialMode("b21");
+	assertRgbMatch(sampleDate(d(2026, 2, 1)), defaultMar1, "default 3/1 matches explicit B21");
+	setWinterSpringSpatialMode("b20");
+	const b20Feb1 = sampleDate(d(2026, 1, 1));
+	const b20Mar1 = sampleDate(d(2026, 2, 1));
+	const b20Apr1 = sampleDate(d(2026, 3, 1));
+	setWinterSpringSpatialMode("b21");
+	assertRgbMatch(sampleDate(d(2026, 0, 15)), sampleStatic(sampleWinterWrbMesh), "B21: 1/15 still WRB");
+	assertRgbMatch(sampleDate(d(2026, 3, 15)), sampleStatic(sampleSpringMesh), "B21: 4/15 still Spring");
+	const b21May = sampleDate(d(2026, 4, 15));
+	setWinterSpringSpatialMode("off");
+	assertRgbMatch(sampleDate(d(2026, 4, 15)), b21May, "B21 did not change 5/15");
+	setWinterSpringSpatialMode("b21");
+	const winter = sampleStatic(sampleWinterWrbMesh);
+	const spring = sampleStatic(sampleSpringMesh);
+	const b21Feb1 = sampleDate(d(2026, 1, 1));
+	const b21Mar1 = sampleDate(d(2026, 2, 1));
+	const b21Mar15 = sampleDate(d(2026, 2, 15));
+	const b21Apr1 = sampleDate(d(2026, 3, 1));
+	let b21FebVsWinter = 0;
+	let b20FebVsWinter = 0;
+	for (let i = 0; i < UVS.length; i += 1) {
+		b21FebVsWinter = Math.max(b21FebVsWinter, rgbDelta(b21Feb1[i], winter[i]));
+		b20FebVsWinter = Math.max(b20FebVsWinter, rgbDelta(b20Feb1[i], winter[i]));
+	}
+	assert(
+		b21FebVsWinter <= b20FebVsWinter,
+		`B21 2/1 stays at least as close to winter as B20 (Δ${b21FebVsWinter} vs Δ${b20FebVsWinter})`,
+	);
+	assert(b21FebVsWinter <= 32, `B21 2/1 remains near winter Δ${b21FebVsWinter}`);
+	let b21VsSpring = 0;
+	let b20VsSpring = 0;
+	let b21VsB20 = 0;
+	let b21AprVsSpring = 0;
+	let b21MarVsApr = 0;
+	for (let i = 0; i < UVS.length; i += 1) {
+		b21VsSpring = Math.max(b21VsSpring, rgbDelta(b21Mar1[i], spring[i]));
+		b20VsSpring = Math.max(b20VsSpring, rgbDelta(b20Mar1[i], spring[i]));
+		b21VsB20 = Math.max(b21VsB20, rgbDelta(b21Mar1[i], b20Mar1[i]));
+		b21AprVsSpring = Math.max(b21AprVsSpring, rgbDelta(b21Apr1[i], spring[i]));
+		b21MarVsApr = Math.max(b21MarVsApr, rgbDelta(b21Mar15[i], b21Apr1[i]));
+	}
+	assert(b21VsB20 >= 10, `B21 3/1 differs from B20 Δ${b21VsB20}`);
+	assert(
+		rgbDelta(b21Mar1[2], spring[2]) > rgbDelta(b20Mar1[2], spring[2]),
+		`B21 3/1 center stays farther from Spring than B20 (${rgbDelta(b21Mar1[2], spring[2])} vs ${rgbDelta(b20Mar1[2], spring[2])})`,
+	);
+	assert(b21AprVsSpring >= 8, `B21 4/1 still differs from Spring Δ${b21AprVsSpring}`);
+	assert(b21MarVsApr >= 6, `B21 3/15 → 4/1 still changes Δ${b21MarVsApr}`);
+	const pairs = [
+		[d(2026, 1, 14), d(2026, 1, 15)],
+		[d(2026, 1, 28), d(2026, 2, 1)],
+		[d(2026, 2, 14), d(2026, 2, 15)],
+		[d(2026, 2, 31), d(2026, 3, 1)],
+	];
+	for (const [a, b] of pairs) {
+		const sa = sampleDate(a);
+		const sb = sampleDate(b);
+		for (let i = 0; i < UVS.length; i += 1) {
+			assert(
+				rgbDelta(sa[i], sb[i]) <= 28,
+				`B21 adjacent ${a.getMonth() + 1}/${a.getDate()} → ${b.getMonth() + 1}/${b.getDate()} UV ${UVS[i].join(",")} Δ${rgbDelta(sa[i], sb[i])}`,
+			);
+		}
+	}
+	setWinterSpringSpatialMode("b21");
+	assert(getWinterSpringSpatialMode() === "b21", "B21 default restored");
+}
+
+{
+	function sampleFlow(date, time, amount, kind) {
+		prepareYearMesh(yearMeshProgress(date));
+		applyMeshFlow(time, amount, kind);
+		return UVS.map(([u, v]) => samplePreparedMesh(u, v));
+	}
+	function maxDelta(a, b) {
+		let n = 0;
+		for (let i = 0; i < UVS.length; i += 1) n = Math.max(n, rgbDelta(a[i], b[i]));
+		return n;
+	}
+	const springPaused = sampleDate(d(2026, 3, 15));
+	const springFlow = sampleFlow(d(2026, 3, 15), 8, 1, "directional");
+	assert(maxDelta(springPaused, springFlow) >= 2, `directional Preview moves Spring mesh Δ${maxDelta(springPaused, springFlow)}`);
+	applyMeshFlow(0, 0);
+	assertRgbMatch(sampleDate(d(2026, 3, 15)), springPaused, "directional amount 0 restores Spring");
+
+	setWinterSpringSpatialMode("b21");
+	const b21Paused = sampleDate(d(2026, 2, 1));
+	const b21Flow = sampleFlow(d(2026, 2, 1), 8, 1, "directional");
+	assert(maxDelta(b21Paused, b21Flow) >= 2, `directional Preview moves B21 3/1 mesh Δ${maxDelta(b21Paused, b21Flow)}`);
+	applyMeshFlow(0, 0);
+	assertRgbMatch(sampleDate(d(2026, 2, 1)), b21Paused, "B21 pause restores after directional");
+	const b21Subtle = sampleFlow(d(2026, 2, 1), 8, 0.5, "directional");
+	assert(
+		maxDelta(b21Paused, b21Subtle) <= maxDelta(b21Paused, b21Flow),
+		"Flow Subtle displacement is not stronger than Preview on B21 3/1",
+	);
+	applyMeshFlow(0, 0);
+	setWinterSpringSpatialMode("b21");
+	assertRgbMatch(sampleDate(d(2026, 3, 15)), springPaused, "flow tests did not change default Spring");
+	assert(getWinterSpringSpatialMode() === "b21", "flow tests restored B21 default");
 }
 
 const jan15Snap = calculateYearProgress(d(2026, 0, 15));

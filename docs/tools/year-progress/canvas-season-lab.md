@@ -1,8 +1,8 @@
 # Year Progress 2.0 — Canvas Season Lab Visual Checkpoint
 
-> 日期：2026-11-28
+> 日期：2026-11-29
 > 範圍：`/preview/year-progress-canvas-season-lab/`（noindex · 不進 sitemap）
-> 狀態：**Lab 四季 Mesh 視覺 checkpoint**。非正式頁面整合，不代表 Year Progress 2.0 完成。
+> 狀態：**Lab 階段性視覺與動態 checkpoint**。非正式頁面整合，不代表 Year Progress 2.0 完成、上線或正式 QA 通過。
 
 來源：`src/scripts/lab/year-progress-canvas-mesh-field.ts`。Mode E＝4×5 Catmull-Rom 雙三次、OKLab。
 
@@ -17,12 +17,19 @@
 | **Lab 視覺候選** | 全年日期插值 | Batch 16 循環；春夏沿用 Batch 11 |
 | **Lab 視覺候選** | Batch 17 夏秋短弧 | 避免 60–70% 紫紅 |
 | **Lab 視覺候選** | Batch 19 秋冬過渡 | 90% 凍結後線性走向 WRB，**不用** Batch 18 knots 起伏 |
+| **Lab 視覺候選** | Batch 21 冬春雙 waypoint | **Lab 預設**冬春插值；Owner 已完成視覺確認 |
+| **Lab 動態候選** | Flow Subtle（Batch 13 Directional × 0.5） | **Lab 預設**動態強度；開啟時不自動播放 |
 | **歷史比較** | Winter 1/15 原版（暖色右上） | Lab 可切回；含 Batch 18 秋冬 bump |
 | **歷史比較** | Batch 18 秋冬 late bump | 原版插值路徑；95%／99% 水平色帶 |
-| **尚未確認** | Batch 12 pulse、Batch 13 directional | 實驗保留；未過全年視覺與效能 |
-| **未開始** | 正式 `/en/year-progress/`、`/zh/year-progress/` 整合 | 正式頁仍為 V2 Theme Layer |
+| **歷史比較** | 冬春原版線性 | 同格混色；構圖接近原地換色 |
+| **歷史比較** | Batch 20 冬春單 waypoint | 16% 已接近春構圖；可切換比較 |
+| **歷史比較** | Flow Preview | 部分日期會放大 Mesh 折角，不作主方案 |
+| **歷史比較** | Batch 12 pulse | Normal／Debug 保留作歷史實驗 |
+| **未開始** | 正式 `/en/year-progress/`、`/zh/year-progress/` 整合 | 正式頁仍為 V2 Theme Layer；尚未部署或正式 QA |
 
-Lab 預設 `Winter 右下暖色`（WRB）。開啟 Lab 仍停在既有日期（預設 4/15），不是強制 1/15。歷史比較請切 **Winter 原版**。
+Lab 預設：Winter WRB、冬春 Batch 21、動態 Flow Subtle。開啟 Lab 仍停在既有日期（預設 4/15），Play／Pause 初始為 Pause。歷史比較請切對應按鈕。
+
+本檔記錄的是 **Lab 視覺確認**，不是正式產品驗收。
 
 ---
 
@@ -49,10 +56,13 @@ WRB 相對原版只改四點：R0C3 灰米、R1C3 冷灰、R3C3 柔杏、R3C4 �
 
 | 段 | 混色 | 備註 |
 |---|---|---|
-| 冬春、春夏 | OKLab + prefer 弧；knots 線性 | 春夏 prefer 春季 well（Batch 11） |
+| 冬春 · **預設 B21** | `mixWinterSpringSpatialB21` | Mid A＝2/15、Mid B＝3/15；Owner 已視覺確認 |
+| 冬春 · 原版 | OKLab + prefer 弧；knots 線性 | 可切換比較 |
+| 冬春 · B20 | `mixWinterSpringSpatial` | 單 waypoint 於 50%；可切換比較 |
+| 春夏 | OKLab + prefer 弧；knots 線性 | prefer 春季 well（Batch 11） |
 | 夏秋 | **短弧**（Batch 17） | prefer 金色會長弧穿紫紅 |
 | 秋冬 · 原版 | `mixAutumnWinterLate` | 90% 前線性；之後 Batch 18 bump |
-| 秋冬 · WRB | `mixAutumnWinterWrb` | 90% 前與原版相同；之後線性走向 WRB、無 bump |
+| 秋冬 · **WRB 預設** | `mixAutumnWinterWrb` | 90% 前與原版相同；之後線性走向 WRB、無 bump |
 
 百分比對照（2026）：90%≈11/26、95%≈12/15、99%=12/31。秋冬跨度 Oct 15→Jan 15＝92 天；90% 凍結 `t=44/92`。
 
@@ -67,30 +77,37 @@ Mode A 橢圓 IDW：色塊呈橢圓，已由 Mode E Mesh 取代。
 夏秋長弧 prefer：60–70% 右下出現紫紅。
 Batch 18 上下壓縮 knots：95%／99% 呈水平兩層漸層。
 繼續加大 Batch 18 變形：不改善構圖，只加深色帶。
+Flow Preview 作主方案：部分日期會放大 Mesh 折角、折線或機械式色界。
+加大 Flow 幅度：不需要；Subtle 已足夠自然。
 ```
 
 ---
 
-## 5. 動態（尚未確認）
+## 5. 動態（Lab 候選）
 
 ```text
-Batch 12 pulse：零均值正弦；t=0 回到靜態構圖。易呈原地呼吸。
-Batch 13 directional：只動內部 knots 相位，不改控制點顏色。
-限制：tensor-product 無法發明第三種空間布局；未做全年日期＋動態聯驗；
-      未做低階手機效能與 reduced-motion 全年驗收。
-Lab 仍可 Play／Pause、B12 Normal／Debug、Flow Preview／Subtle。
+Flow Subtle：目前採用的 Lab 動態候選（Batch 13 Directional × 0.5）。
+  Owner 觀看多個日期後，確認比 Preview 自然，較不易出現直角／折線。
+  Lab 預設選中 Subtle；Play／Pause 初始仍為 Pause，不自動播放。
+Flow Preview：保留測試與比較。部分日期會放大 Mesh 折角，不作主方案。
+Batch 12 pulse：零均值正弦；t=0 回到靜態構圖。易呈原地呼吸。歷史實驗。
+Batch 13 directional：只動內部 knots 相位，不改控制點顏色。演算法凍結。
+Pause／amount=0：回到該日期靜態 Mesh。Flow 不改日期插值。
+prefers-reduced-motion：停用自動動畫，維持靜態。
+正式頁是否自動播放：留待正式整合階段決定。
 ```
 
 ---
 
-## 6. 未完成
+## 6. 未完成（正式產品，非 Lab）
 
 ```text
-全年動畫視覺與效能（含 Batch 13 Directional Flow）
 正式 Year Progress 頁整合（Theme Layer／Canvas 背景）
+正式頁 QA、效能與產品級 reduced-motion 驗收
+部署（本 checkpoint 不 push、不 deploy）
 首頁視覺與動態改版（排在 Year Progress 2.0 正式整合之後）
 ```
 
-保護：不改四季配色與 knots；不改已確認插值；保留原版／WRB 與 Batch 18／19 比較；不補丁修畫面；不改正式頁與其他 Lab。
+保護：不改四季配色與 knots；不改 Batch 21 waypoint 與 Flow 幅度；保留原版／WRB、冬春原版／B20、Preview／B12 比較；不補丁修畫面；不改正式頁與其他 Lab。
 
 Lab：`/preview/year-progress-canvas-season-lab/`（preview · noindex）

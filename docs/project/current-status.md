@@ -1,8 +1,8 @@
 # Timiva 專案現況
 
 > 用途：每次開新討論串、給 Cursor 任務、或請 ChatGPT 判斷專案狀態時的主要事實來源。
-> 更新日期：2026-11-28
-> 狀態來源：**V1.5 Search Foundation＝closed／Production Complete。V1.6 Taiwan Local Tools＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN 第一輪 SEO Optimize＝**Production Deployed**（commit：`268c11c`）。Home Featured 維持 4 張（不含 TALC／TYAR）。Pet Age＝deferred。**Year Progress 2.0 Canvas Season Lab＝視覺 checkpoint**（Lab only，非正式頁整合）。首頁視覺與動態改版仍在 Year Progress 2.0 正式整合之後。origin/main＝`2496a96`。
+> 更新日期：2026-11-29
+> 狀態來源：**V1.5 Search Foundation＝closed／Production Complete。V1.6 Taiwan Local Tools＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN 第一輪 SEO Optimize＝**Production Deployed**（commit：`268c11c`）。Home Featured 維持 4 張（不含 TALC／TYAR）。Pet Age＝deferred。**Year Progress 2.0 Canvas Season Lab＝階段性視覺與動態 checkpoint**（Lab only；B21＋Flow Subtle＝Lab 候選；非正式頁整合、非正式上線）。首頁視覺與動態改版仍在 Year Progress 2.0 正式整合之後。origin/main＝`2496a96`。
 ---
 
 ## 1. Project snapshot
@@ -20,7 +20,7 @@
 | Business model | Search traffic + future Google AdSense |
 | Maintenance direction | Pure frontend first, low maintenance |
 | Owner phase | Phase A：Owner 主導確認期 |
-| Current session status | **V1.5／V1.6＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN First SEO Optimize＝**Production Deployed**（`268c11c`）。**Year Progress 2.0 Lab＝視覺 checkpoint**（非正式整合）。Home Featured 維持 4 張。Pet Age：deferred。 |
+| Current session status | **V1.5／V1.6＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN First SEO Optimize＝**Production Deployed**（`268c11c`）。**Year Progress 2.0 Lab＝階段性視覺與動態 checkpoint**（非正式整合）。Home Featured 維持 4 張。Pet Age：deferred。 |
 
 ### 1.1 Current work tracks（2026-08-05）
 
@@ -191,7 +191,7 @@ V1.6 scope（固定兩支；皆已 deployed）：
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（268c11c）
-Current Next Action：Year Progress 2.0 Lab visual checkpoint（Owner Review；非正式整合）
+Current Next Action：Year Progress 2.0 正式頁整合（尚未開始；Lab checkpoint 已完成）
 Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤（建議 2026-11-20、2026-12-18）；非 Year Progress 2.0 前置阻擋
 Repo production HEAD／origin/main：2496a96
@@ -344,7 +344,7 @@ V1.5 Search Foundation：Production Complete／closed（含 Lunar）
 V1.6 Taiwan Local Tools：closed／Production Complete
 TALC／特休天數試算：Production Complete／Deployed（HEAD：e1d0634；Owner Production QA＝PASS）
 TYAR／台灣年歲對照：Production Complete／Deployed（HEAD：47f3c3d；Link Integration：c84cc81；Owner Production Smoke QA＝PASS）
-Current Next Action：Year Progress 2.0 Lab visual checkpoint（非正式整合）
+Current Next Action：Year Progress 2.0 正式頁整合（尚未開始；Lab checkpoint 已完成）
 Pet Age Calculator：deferred（不屬於 V1.5；不移入 V1.6）
 Date Calculator／日期加減計算：已正式上線（當次 Production HEAD：df2d82b）；catalog available:true；Home Featured 不含 DC
   Desktop Calendar＝popover-compact
@@ -587,7 +587,7 @@ Cloudflare Pages 線上驗收：通過
 ## 6. Year Progress current status
 
 **V2 正式頁：實作完成 · 站內連結整合完成 · 已部署。**
-**Year Progress 2.0：Canvas Season Lab 四季 Mesh＝視覺 checkpoint（非正式整合）。**
+**Year Progress 2.0：Canvas Season Lab＝階段性視覺與動態 checkpoint（非正式整合、非正式上線）。**
 
 Routes:
 
@@ -602,7 +602,7 @@ Commits:
 ```text
 f39f8bc — feat: add Year Progress V2
 20c379d — feat: integrate Year Progress links
-2.0 Lab visual checkpoint · Winter WRB＝Lab 預設冬季（原版可切回）
+2.0 Lab checkpoint · Winter WRB＋冬春 B21＋Flow Subtle＝Lab 候選（非正式上線）
 ```
 
 Current status:
@@ -613,8 +613,9 @@ Link Integration: complete · validate-tool-link-integration.mjs passed · Owner
 Catalog / Home / All Tools / Related Tools: integrated
 Deployed to timiva.app
 HTTPS Share success verification: optional follow-up（non-blocking）
-Year Progress 2.0 Lab visual checkpoint：docs/tools/year-progress/canvas-season-lab.md
-正式頁 Canvas 背景：未開始
+Year Progress 2.0 Lab checkpoint：docs/tools/year-progress/canvas-season-lab.md
+候選：四季 Anchor、全年四段插值（冬春＝B21）、Flow Subtle
+正式頁 Canvas 背景：未開始 · 尚未正式 QA／部署
 ```
 
 Core MVP:
@@ -631,7 +632,7 @@ Primary specification:
 ```text
 docs/tools/year-progress/product-spec.md（V1／V2 產品流程）
 docs/tools/year-progress/README.md
-docs/tools/year-progress/canvas-season-lab.md（2.0 Lab 視覺 checkpoint）
+docs/tools/year-progress/canvas-season-lab.md（2.0 Lab 階段性視覺與動態 checkpoint）
 ```
 
 Plans / validation reports（local-only）:
@@ -649,7 +650,8 @@ Tool Theme Layer is tool-specific
 Do not modify BaseLayout or global background
 Do not refactor Event Countdown themes in unrelated tasks
 Do not integrate Canvas Season Lab into the formal page without a new Owner task
-Do not treat Batch 12／13 motion as accepted
+Do not treat Lab Flow Subtle as production-accepted until formal page QA
+Do not mark Year Progress 2.0 as launched from this Lab checkpoint
 ```
 
 ---
@@ -1409,7 +1411,7 @@ Do not push / deploy without Owner confirmation
 ## 17. Current active next step
 
 ```text
-Current Next Action：Year Progress 2.0 Lab visual checkpoint（Owner Review；非正式整合）
+Current Next Action：Year Progress 2.0 正式頁整合（尚未開始；Lab checkpoint 已完成）
 Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤（建議 2026-11-20、2026-12-18）；非 Year Progress 2.0 前置阻擋
 
@@ -1465,7 +1467,7 @@ Pet Age：deferred
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（268c11c）
-Current Next Action：Year Progress 2.0（尚未開始實作）
+Current Next Action：Year Progress 2.0 正式頁整合（尚未開始）
 Production HEAD／origin/main：268c11c
 ```
 
@@ -1493,10 +1495,9 @@ Phase A：重大變更、deploy 或 locked components 修改仍需 Owner 明確�
 Recommended order:
 
 ```text
-1. Year Progress 2.0 — 全年動畫驗證（含 Batch 13 Directional Flow）
-2. Year Progress 2.0 — 正式頁整合（尚未開始）
-3. Homepage Visual／Motion Refresh
-4. 後續產品階段依既有 Roadmap 規劃
+1. Year Progress 2.0 — 正式頁整合（尚未開始；Lab checkpoint 已完成）
+2. Homepage Visual／Motion Refresh
+3. 後續產品階段依既有 Roadmap 規劃
 （V1.5 closed · V1.6 closed／Production Complete · TALC＋TYAR deployed）
 （Search／Index 全站總檢：Completed · Search Strategy Decision Gate：Completed）
 （Date Range ZH／EN First SEO Optimize：Production Deployed · 268c11c）
@@ -1607,7 +1608,7 @@ Timiva V1 已在正式網域 https://timiva.app 提供服務。
 **V1.6 Taiwan Local Tools＝closed／Production Complete。**
 **Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。**
 Date Range ZH／EN First SEO Optimize＝Production Deployed（`268c11c`）。
-Pet Age：deferred。Year Progress 2.0 Canvas Season Lab＝視覺 checkpoint（非正式整合）。首頁視覺與動態改版在 Year Progress 2.0 正式整合之後。
+Pet Age：deferred。Year Progress 2.0 Canvas Season Lab＝階段性視覺與動態 checkpoint（非正式整合、非正式上線）。首頁視覺與動態改版在 Year Progress 2.0 正式整合之後。
 Repo production HEAD／origin/main：`268c11c`。
 GA4 privacy-first Basic Consent 已在 timiva.app 驗證通過。
 V1 SEO technical closeout 已完成（Batch 1–3 production PASS；docs `c5c0a22`）。

@@ -1,7 +1,7 @@
 /**
  * Year Progress 2.0 — Canvas Season Lab boot（Batch 19）
  * Mode E 全年循環日期插值。四季 Anchor 凍結。春夏段沿用 Batch 11。
- * Batch 19：Winter 原版／WRB 試驗可切換。不寫 LocalStorage。
+ * Batch 19：Winter 原版／WRB 可切換。Batch 23：冬春預設 B21、動態預設 Flow Subtle；原版／B20／Preview 可切回。
  */
 import { calculateYearProgress } from "../../lib/yearProgressMath";
 import {
@@ -10,10 +10,12 @@ import {
 	MESH_FLOW,
 	dateFromSliderIndex,
 	setWinterMeshVariant,
+	setWinterSpringSpatialMode,
 	sliderIndexFromDate,
 	yearMeshProgress,
 	type MeshFlowKind,
 	type WinterMeshVariant,
+	type WinterSpringSpatialMode,
 	type YearMeshProgress,
 } from "./year-progress-canvas-mesh-field";
 import {
@@ -59,7 +61,11 @@ function formatShort(date: Date): string {
 	return `${pad2(date.getMonth() + 1)}/${pad2(date.getDate())}`;
 }
 
-function stageLabel(progress: YearMeshProgress, winter: WinterMeshVariant): string {
+function stageLabel(
+	progress: YearMeshProgress,
+	winter: WinterMeshVariant,
+	spatial: WinterSpringSpatialMode,
+): string {
 	if (progress.t <= 0) {
 		if (progress.from === "winter") {
 			return winter === "wrb" ? "冬季試驗（右下暖）" : "冬季基準";
@@ -68,13 +74,21 @@ function stageLabel(progress: YearMeshProgress, winter: WinterMeshVariant): stri
 		if (progress.from === "summer") return "夏季基準";
 		return "秋季基準";
 	}
-	if (progress.segment === "winter-spring") return "冬春過渡";
+	if (progress.segment === "winter-spring") {
+		if (spatial === "b21") return "冬春過渡（B21 雙點）";
+		if (spatial === "b20") return "冬春過渡（B20 單點）";
+		return "冬春過渡";
+	}
 	if (progress.segment === "spring-summer") return "春夏過渡";
 	if (progress.segment === "summer-autumn") return "夏秋過渡";
 	return winter === "wrb" ? "秋冬過渡（WRB 試驗）" : "秋冬過渡";
 }
 
-function meshNote(progress: YearMeshProgress, winter: WinterMeshVariant): string {
+function meshNote(
+	progress: YearMeshProgress,
+	winter: WinterMeshVariant,
+	spatial: WinterSpringSpatialMode,
+): string {
 	const wrb = winter === "wrb";
 	if (progress.t <= 0) {
 		if (progress.from === "winter") {
@@ -86,6 +100,8 @@ function meshNote(progress: YearMeshProgress, winter: WinterMeshVariant): string
 	}
 	const pct = Math.round(progress.t * 100);
 	if (progress.segment === "winter-spring") {
+		if (spatial === "b21") return `Mode E｜冬春 B21 雙點插值 · ${pct}%`;
+		if (spatial === "b20") return `Mode E｜冬春 B20 單點插值 · ${pct}%`;
 		return wrb
 			? `Mode E｜冬春 WRB 試驗插值 · ${pct}%`
 			: `Mode E｜冬春 Mesh 日期插值 · ${pct}%`;
@@ -119,7 +135,7 @@ function boot(): void {
 	let dateIndex = SPRING_INDEX;
 	let reduced = reducedQuery.matches;
 	let playing = false;
-	let intensity: FlowIntensity = "preview";
+	let intensity: FlowIntensity = "subtle";
 	let elapsed = 0;
 	let lastFrame = 0;
 	let raf = 0;
@@ -145,8 +161,12 @@ function boot(): void {
 	const resetBtn = root.querySelector<HTMLButtonElement>("[data-yp-csl-reset]");
 	const dateJumpBtns = root.querySelectorAll<HTMLButtonElement>("[data-yp-csl-md]");
 	const winterBtns = root.querySelectorAll<HTMLButtonElement>("[data-yp-csl-winter]");
+	const spatialBtns = root.querySelectorAll<HTMLButtonElement>("[data-yp-csl-ws-spatial]");
 	const segments = root.querySelectorAll<HTMLElement>("[data-yp-csl-segment]");
 	let winterVariant: WinterMeshVariant = "wrb";
+	let winterSpringSpatial: WinterSpringSpatialMode = "b21";
+	setWinterMeshVariant(winterVariant);
+	setWinterSpringSpatialMode(winterSpringSpatial);
 
 	if (slider) slider.max = String(SLIDER_MAX);
 
@@ -182,7 +202,7 @@ function boot(): void {
 		}
 		if (yearEl) yearEl.textContent = `${YEAR} has unfolded`;
 		if (dateEl) dateEl.textContent = `模擬日期：${formatDisplay(date)}`;
-		if (stageEl) stageEl.textContent = `目前階段：${stageLabel(progress, winterVariant)}`;
+		if (stageEl) stageEl.textContent = `目前階段：${stageLabel(progress, winterVariant, winterSpringSpatial)}`;
 		if (modeEl) modeEl.textContent = MODE_LABEL[mode];
 		if (sliderValue) sliderValue.textContent = formatShort(date);
 		if (slider && Number(slider.value) !== dateIndex) slider.value = String(dateIndex);
@@ -191,7 +211,7 @@ function boot(): void {
 				meshNoteEl.hidden = true;
 			} else {
 				meshNoteEl.hidden = false;
-				meshNoteEl.textContent = meshNote(progress, winterVariant);
+				meshNoteEl.textContent = meshNote(progress, winterVariant, winterSpringSpatial);
 			}
 		}
 		const partialIndex = snap.segmentFills.findIndex((fill) => fill > 0 && fill < 1);
@@ -227,6 +247,10 @@ function boot(): void {
 				btn.dataset.ypCslWinter === winterVariant ? "true" : "false",
 			);
 		});
+		spatialBtns.forEach((btn) => {
+			const id = parseSpatialMode(btn.dataset.ypCslWsSpatial);
+			btn.setAttribute("aria-pressed", id === winterSpringSpatial ? "true" : "false");
+		});
 		modeBtns.forEach((btn) => {
 			btn.setAttribute("aria-pressed", btn.dataset.ypCslMode === mode ? "true" : "false");
 		});
@@ -254,6 +278,7 @@ function boot(): void {
 		root.dataset.ypCslMesh = mode !== "mesh" ? "off" : season;
 		root.dataset.ypCslDateIndex = String(dateIndex);
 		root.dataset.ypCslWinter = winterVariant;
+		root.dataset.ypCslWsSpatial = winterSpringSpatial;
 		if (reducedEl) {
 			reducedEl.hidden = false;
 			if (reduced) {
@@ -433,11 +458,13 @@ function boot(): void {
 		mode = "pure";
 		dateIndex = SPRING_INDEX;
 		playing = false;
-		intensity = "preview";
+		intensity = "subtle";
 		elapsed = 0;
 		adaptiveInterval = FRAME_MS_DIR;
 		winterVariant = "wrb";
+		winterSpringSpatial = "b21";
 		setWinterMeshVariant("wrb");
+		setWinterSpringSpatialMode("b21");
 		stopLoop();
 		renderer.setSeason("spring");
 		renderer.setMode("pure");
@@ -497,6 +524,28 @@ function boot(): void {
 		btn.addEventListener("click", () => {
 			const id = btn.dataset.ypCslWinter;
 			if (id === "original" || id === "wrb") setWinterVariant(id);
+		});
+	});
+
+	function parseSpatialMode(value: string | undefined): WinterSpringSpatialMode {
+		if (value === "b20" || value === "on") return "b20";
+		if (value === "b21") return "b21";
+		return "off";
+	}
+
+	function setSpatial(next: WinterSpringSpatialMode): void {
+		winterSpringSpatial = next;
+		setWinterSpringSpatialMode(next);
+		mode = "mesh";
+		renderer.setMode("mesh");
+		applySeasonCopy();
+		if (shouldAnimate()) paintFlow();
+		else paintStatic();
+	}
+
+	spatialBtns.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			setSpatial(parseSpatialMode(btn.dataset.ypCslWsSpatial));
 		});
 	});
 

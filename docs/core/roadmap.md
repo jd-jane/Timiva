@@ -225,7 +225,7 @@ V1.6 完成後正式順序：
 ```text
 1. Timiva Search／Index 全站總檢 — Completed
 2. Search Strategy Decision Gate — Completed
-3. Year Progress 2.0 — Lab visual checkpoint（非正式整合）
+3. Year Progress 2.0 — 正式頁整合（尚未開始；Lab checkpoint 已完成）
 4. Homepage Visual／Motion Refresh — after Year Progress 2.0 production integration
 5. 後續產品階段依既有 Roadmap 規劃
 SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
@@ -239,7 +239,7 @@ SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
 
 | Order | Tool | Category | Purpose |
 |---:|---|---|---|
-| — | Year Progress 2.0 | Life Progress | **Next** · Lab visual checkpoint（非正式整合） |
+| — | Year Progress 2.0 | Life Progress | **Next** · 正式頁整合（尚未開始；Lab checkpoint 已完成） |
 | 13 | Breathing Timer | Daily Rhythm | Calm rhythm / rest use case |
 | 14 | Fasting / Recovery Timer | Daily Rhythm | Time tracking only; no health advice |
 | 15 | Stopwatch | Timers & Focus | Complete basic timer line |
@@ -318,7 +318,7 @@ Search Strategy Decision Gate: Completed
 Date Range ZH／EN First SEO Optimize: Production Deployed（HEAD：268c11c）
 Repo production HEAD: 2496a96
 V1 SEO technical closeout: complete
-Current Next Action: Year Progress 2.0 Lab visual checkpoint（非正式整合）
+Current Next Action: Year Progress 2.0 正式頁整合（尚未開始；Lab checkpoint 已完成）
 ```
 
 Post–Year Progress optional follow-up:
@@ -363,7 +363,7 @@ Pet Age：deferred
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（HEAD：268c11c）
-Current Next Action：Year Progress 2.0 Lab visual checkpoint（Owner Review；非正式整合）
+Current Next Action：Year Progress 2.0 正式頁整合（尚未開始；Lab checkpoint 已完成）
 Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤，非 Year Progress 2.0 前置阻擋
 正式頁 Canvas 整合尚未開始。

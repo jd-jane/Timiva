@@ -11,9 +11,12 @@
  * Batch 18：秋冬 90% 以後局部 knots 起伏＋分區 ease，讓色場重新分布；90% 前與 Winter Anchor 不變。
  * Batch 19：Winter Warm-Right-Bottom。Lab 預設冬季候選；原版 Winter 保留可切換。
  * WRB 秋冬：90% 前沿用原版線性混成；此後線性走向 WRB，不用 Batch 18 knots 起伏。
+ * Batch 20：Winter→Spring 空間過渡實驗。單 waypoint 保留可切換比較。
+ * Batch 21：雙 waypoint 三段節奏。Lab 預設冬春插值候選；原版線性與 Batch 20 可切回。
  */
 
 export type WinterMeshVariant = "original" | "wrb";
+export type WinterSpringSpatialMode = "off" | "b20" | "b21";
 
 export type Rgb = readonly [number, number, number];
 export type MeshSeasonId = "spring" | "summer" | "autumn" | "winter";
@@ -283,6 +286,7 @@ export const WINTER_WRB_MESH = {
 } as const;
 
 let winterVariant: WinterMeshVariant = "wrb";
+let winterSpringSpatialMode: WinterSpringSpatialMode = "b21";
 
 function clampIndex(i: number, max: number): number {
 	if (i < 0) return 0;
@@ -617,9 +621,148 @@ function mixAutumnWinterLate(t: number): { lab: Lab[][]; knotsX: number[]; knots
 }
 
 /**
- * WRB 秋冬：90% 前與原版相同（混向原版 Winter）。
- * 此後由該凍結格線性走向 WRB，不加 Batch 18 起伏。
+ * Batch 20 冬春空間試驗中點。兩端仍是 Winter WRB／Spring。
+ * 黃從下左偏中升起；左上暖米先收斂；R2 提早偏春季 well，讓核心重心左下移。
+ * 只用現有冬／春色，不做 Batch 18 式 knots 壓縮。
  */
+const WS_WAYPOINT_COL = [0, 0.16, 0.44, 0.8, 1] as const;
+const WS_WAYPOINT_ROW = [0, 0.3, 0.56, 1] as const;
+
+const WS_WAYPOINT_RGB: Rgb[][] = [
+	[WINTER.champagne, WINTER.ivory, SPRING.cream, WINTER_WRB_TINT.grayBeige, WINTER.mistBlue],
+	[WINTER.champagne, SPRING.ygMist, SPRING.fill, SPRING.softApricot, SPRING.softBlue],
+	[SPRING.leftYg, SPRING.base, SPRING.well, SPRING.rightYg, SPRING.blue],
+	[WINTER.sand, SPRING.yellow, SPRING.fill, WINTER.apricotPink, WINTER_WRB_TINT.ashSand],
+];
+
+const WS_WAYPOINT_LAB: Lab[][] = WS_WAYPOINT_RGB.map((row) => row.map(rgbToOklab));
+
+/**
+ * Batch 21 Mid A＝2/15。仍偏冬季：下左只改暖奶油，不提早鋪黃綠。
+ * Mid B＝3/15。黃綠在左下／中左展開，右側冷色與頂列暖米仍在；不是提早的 Spring Anchor。
+ */
+const WS21_A_T = 31 / 90;
+const WS21_B_T = 59 / 90;
+
+const WS21_A_COL = [0, 0.21, 0.5, 0.75, 1] as const;
+const WS21_A_ROW = [0, 0.28, 0.48, 1] as const;
+const WS21_B_COL = [0, 0.18, 0.46, 0.77, 1] as const;
+const WS21_B_ROW = [0, 0.26, 0.54, 1] as const;
+
+const WS21_A_RGB: Rgb[][] = [
+	[WINTER.champagne, WINTER.champagne, WINTER.ivory, WINTER_WRB_TINT.grayBeige, WINTER.mistBlue],
+	[WINTER.champagne, WINTER.apricotPink, WINTER.grayBlue, WINTER.coolGray, WINTER.lilac],
+	[WINTER.coolGray, WINTER.grayBlue, WINTER.well, WINTER.grayBlue, WINTER.mistBlue],
+	[SPRING.cream, WINTER.sand, WINTER.sand, WINTER.apricotPink, WINTER_WRB_TINT.ashSand],
+];
+
+const WS21_B_RGB: Rgb[][] = [
+	[WINTER.champagne, WINTER.ivory, SPRING.cream, WINTER_WRB_TINT.grayBeige, WINTER.mistBlue],
+	[WINTER.champagne, SPRING.ygMist, WINTER.grayBlue, WINTER.coolGray, WINTER.lilac],
+	[WINTER.coolGray, SPRING.base, SPRING.well, WINTER.grayBlue, WINTER.mistBlue],
+	[WINTER.sand, SPRING.yellow, SPRING.fill, WINTER.apricotPink, WINTER_WRB_TINT.ashSand],
+];
+
+const WS21_A_LAB: Lab[][] = WS21_A_RGB.map((row) => row.map(rgbToOklab));
+const WS21_B_LAB: Lab[][] = WS21_B_RGB.map((row) => row.map(rgbToOklab));
+
+function mixSpatialStep(
+	fromLab: Lab[][],
+	fromX: readonly number[],
+	fromY: readonly number[],
+	toLab: Lab[][],
+	toX: readonly number[],
+	toY: readonly number[],
+	u: number,
+	prefer: Lab,
+): { lab: Lab[][]; knotsX: number[]; knotsY: number[] } {
+	// Mid A 近似冬季：prefer 弧會讓同色控制點走長弧，2/1 中央井變暖褐。B21 改短弧。
+	return {
+		lab: mixLabGrid(fromLab, toLab, u, prefer, "short"),
+		knotsX: mixKnots(fromX, toX, u),
+		knotsY: mixKnots(fromY, toY, u),
+	};
+}
+
+function mixWinterSpringSpatialB21(t: number): { lab: Lab[][]; knotsX: number[]; knotsY: number[] } {
+	const winter = seasonGrid("winter");
+	const prefer = SPRING_LAB[2][2];
+	if (t <= 0) {
+		return { lab: winter.lab, knotsX: [...winter.knotsX], knotsY: [...winter.knotsY] };
+	}
+	if (t >= 1) {
+		return {
+			lab: SPRING_LAB,
+			knotsX: [...SPRING_COL_KNOTS],
+			knotsY: [...SPRING_ROW_KNOTS],
+		};
+	}
+	if (t <= WS21_A_T) {
+		return mixSpatialStep(
+			winter.lab,
+			winter.knotsX,
+			winter.knotsY,
+			WS21_A_LAB,
+			WS21_A_COL,
+			WS21_A_ROW,
+			t / WS21_A_T,
+			prefer,
+		);
+	}
+	if (t <= WS21_B_T) {
+		return mixSpatialStep(
+			WS21_A_LAB,
+			WS21_A_COL,
+			WS21_A_ROW,
+			WS21_B_LAB,
+			WS21_B_COL,
+			WS21_B_ROW,
+			(t - WS21_A_T) / (WS21_B_T - WS21_A_T),
+			prefer,
+		);
+	}
+	return mixSpatialStep(
+		WS21_B_LAB,
+		WS21_B_COL,
+		WS21_B_ROW,
+		SPRING_LAB,
+		SPRING_COL_KNOTS,
+		SPRING_ROW_KNOTS,
+		(t - WS21_B_T) / (1 - WS21_B_T),
+		prefer,
+	);
+}
+
+function mixWinterSpringSpatial(t: number): { lab: Lab[][]; knotsX: number[]; knotsY: number[] } {
+	const winter = seasonGrid("winter");
+	const prefer = SPRING_LAB[2][2];
+	if (t <= 0) {
+		return { lab: winter.lab, knotsX: [...winter.knotsX], knotsY: [...winter.knotsY] };
+	}
+	if (t >= 1) {
+		return {
+			lab: SPRING_LAB,
+			knotsX: [...SPRING_COL_KNOTS],
+			knotsY: [...SPRING_ROW_KNOTS],
+		};
+	}
+	if (t <= 0.5) {
+		const u = t / 0.5;
+		return {
+			lab: mixLabGrid(winter.lab, WS_WAYPOINT_LAB, u, prefer, "prefer"),
+			knotsX: mixKnots(winter.knotsX, WS_WAYPOINT_COL, u),
+			knotsY: mixKnots(winter.knotsY, WS_WAYPOINT_ROW, u),
+		};
+	}
+	const u = (t - 0.5) / 0.5;
+	return {
+		lab: mixLabGrid(WS_WAYPOINT_LAB, SPRING_LAB, u, prefer, "prefer"),
+		knotsX: mixKnots(WS_WAYPOINT_COL, SPRING_COL_KNOTS, u),
+		knotsY: mixKnots(WS_WAYPOINT_ROW, SPRING_ROW_KNOTS, u),
+	};
+}
+
+/** WRB 秋冬：90% 前混向原版 Winter；此後線性走向 WRB，無 Batch 18 起伏。 */
 function mixAutumnWinterWrb(t: number): { lab: Lab[][]; knotsX: number[]; knotsY: number[] } {
 	const prefer = AUTUMN_LAB[0][0];
 	if (t <= AW_HOLD_T) {
@@ -691,9 +834,10 @@ function hueArcFor(segment: YearMeshSegment): HueArcMode {
 
 function progressKey(progress: YearMeshProgress): string {
 	const variant = winterVariant;
-	if (progress.t <= 0) return `${variant}:${progress.from}`;
-	if (progress.t >= 1) return `${variant}:${progress.to}`;
-	return `${variant}:${progress.segment}:${progress.t.toFixed(8)}`;
+	const spatial = winterSpringSpatialMode;
+	if (progress.t <= 0) return `${variant}:${spatial}:${progress.from}`;
+	if (progress.t >= 1) return `${variant}:${spatial}:${progress.to}`;
+	return `${variant}:${spatial}:${progress.segment}:${progress.t.toFixed(8)}`;
 }
 
 let preparedMesh: PreparedMesh = {
@@ -720,6 +864,16 @@ export function prepareYearMesh(progress: YearMeshProgress): void {
 	if (progress.segment === "autumn-winter") {
 		const mixed =
 			winterVariant === "wrb" ? mixAutumnWinterWrb(progress.t) : mixAutumnWinterLate(progress.t);
+		preparedMesh = { key, lab: mixed.lab, knotsX: mixed.knotsX, knotsY: mixed.knotsY };
+		return;
+	}
+	if (progress.segment === "winter-spring" && winterSpringSpatialMode === "b20") {
+		const mixed = mixWinterSpringSpatial(progress.t);
+		preparedMesh = { key, lab: mixed.lab, knotsX: mixed.knotsX, knotsY: mixed.knotsY };
+		return;
+	}
+	if (progress.segment === "winter-spring" && winterSpringSpatialMode === "b21") {
+		const mixed = mixWinterSpringSpatialB21(progress.t);
 		preparedMesh = { key, lab: mixed.lab, knotsX: mixed.knotsX, knotsY: mixed.knotsY };
 		return;
 	}
@@ -765,6 +919,28 @@ export function setWinterMeshVariant(id: WinterMeshVariant): void {
 		knotsX: preparedMesh.knotsX,
 		knotsY: preparedMesh.knotsY,
 	};
+}
+
+export function getWinterSpringSpatialMode(): WinterSpringSpatialMode {
+	return winterSpringSpatialMode;
+}
+
+export function setWinterSpringSpatialMode(mode: WinterSpringSpatialMode): void {
+	winterSpringSpatialMode = mode === "b20" || mode === "b21" ? mode : "off";
+	preparedMesh = {
+		key: "",
+		lab: preparedMesh.lab,
+		knotsX: preparedMesh.knotsX,
+		knotsY: preparedMesh.knotsY,
+	};
+}
+
+export function getWinterSpringSpatial(): boolean {
+	return winterSpringSpatialMode === "b20";
+}
+
+export function setWinterSpringSpatial(on: boolean): void {
+	setWinterSpringSpatialMode(on ? "b20" : "off");
 }
 
 export function preparedMeshKnots(): { knotsX: number[]; knotsY: number[] } {

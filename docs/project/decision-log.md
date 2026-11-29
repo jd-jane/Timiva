@@ -5,6 +5,55 @@
 
 ---
 
+## 2026-11-29 — Year Progress 2.0 Canvas Season Lab Seasonal Flow Checkpoint
+
+### 背景
+
+```text
+Canvas Season Lab 已完成四季 Anchor、全年日期插值與 Directional Flow 實驗（Batch 1–22）。
+Owner 已視覺確認 Batch 21 冬春雙 waypoint，以及 Flow Subtle 比 Preview 自然。
+正式 /en/year-progress/ · /zh/year-progress/ 仍為 V2 Theme Layer，未整合 Canvas。
+本輪只把已確認候選設為 Lab 預設並記錄 checkpoint，不改配色、knots、waypoint 或動畫演算法。
+```
+
+### 決策
+
+```text
+Lab 視覺／動態候選（非正式採用、非正式上線）：
+  Spring 4/15、Summer 7/15、Autumn 10/15 靜態 Anchor
+  Winter 1/15 WRB（暖色右下）＝Lab 預設冬季
+  春夏＝Batch 11；夏秋＝Batch 17 短弧；秋冬＝Batch 19 WRB
+  冬春＝Batch 21 雙 waypoint（2/15 Mid A、3/15 Mid B）＝Lab 預設
+  Flow Subtle＝Lab 預設動態候選；開啟時不自動播放
+  Lab 開啟日期仍為既有控制（預設 4/15）
+
+歷史比較（保留可切換，非候選）：
+  Winter 1/15 原版（暖色右上）與 Batch 18 秋冬 bump
+  冬春原版線性、Batch 20 單 waypoint
+  Flow Preview（部分日期會放大 Mesh 折角，不作主方案）
+  Batch 12 pulse
+
+尚未開始：
+  正式頁整合、正式頁 QA、部署
+  正式頁是否自動播放
+
+保護：
+  不再改四季配色、knots、Batch 21 waypoint、Flow 幅度
+  不補丁修現有畫面
+  不改正式 Year Progress、共用元件、其他 Lab
+  不 push／deploy，除非 Owner 另授權
+  Lab 階段性視覺確認 ≠ 正式產品驗收 ≠ Year Progress 2.0 已上線
+```
+
+### 依據
+
+```text
+docs/tools/year-progress/canvas-season-lab.md
+src/scripts/lab/year-progress-canvas-mesh-field.ts
+```
+
+---
+
 ## 2026-11-28 — Year Progress 2.0 Canvas Season Lab Visual Checkpoint
 
 ### 背景
