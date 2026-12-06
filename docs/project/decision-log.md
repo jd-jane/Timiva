@@ -5,6 +5,201 @@
 
 ---
 
+## 2026-12-06 — Year Progress 2.0 B1 Static Mesh Integration Completed
+
+### 背景
+
+```text
+正式 EN／ZH Year Progress 已接入靜態四季 Mesh 與 H Early Dark。
+Owner 完成 Browser Review，確認正式頁視覺可接受。
+```
+
+### 決策
+
+```text
+B1 Static Mesh Integration：Completed。
+Implementation PASS · Validators PASS · Design Assistant Gate PASS with notes
+Owner Browser Review PASS。
+H Early Dark 為正式背景過渡（單一 CSS mask，無 Canvas 深色 overlay）。
+四季 Mesh Anchor／knots／插值未變。Stability Fix 保留。
+A～G 為未採用的研究方案。
+B2 Flow Subtle、B3、B5 尚未開始。
+Year Progress 2.0 尚未完成、尚未上線。
+```
+
+### 依據
+
+```text
+B1 Final Checkpoint｜Static Mesh Integration
+Owner Browser Review PASS（正式 /en/year-progress/ · /zh/year-progress/）
+```
+
+---
+
+## 2026-12-06 — Year Progress 2.0 B1 H Early Dark Integration
+
+### 背景
+
+```text
+Fade Compare A～G 均未消除水平分界，也不值得採用。
+D Medium 曾作明暗基準。H 在 Preview 通過 Owner 視覺確認：
+上半屏保留四季、下半屏提早收斂、Related 不再過亮。
+```
+
+### 決策
+
+```text
+H Early Dark 為正式 B1 背景過渡方向。
+單一 CSS mask，完整沿用 Preview H 曲線（44dvh 起至 138dvh）。
+取消 Canvas 尾段深色 overlay。保留 Mesh bitmap、最後一列延伸、Stability Fix。
+不改四季 Anchor／knots／插值。A～G 不採用。
+B1 仍須正式頁 Owner Browser Review。B2 尚未開始。
+```
+
+### 依據
+
+```text
+B1 Final Integration｜H Early Dark Integration
+src/styles/tools/year-progress-v2.css
+src/scripts/year-progress-mesh-background.ts
+/preview/year-progress-fade-compare/?fade=h
+```
+
+---
+
+## 2026-12-05 — Year Progress 2.0 B1 First-screen Fade
+
+### 背景
+
+```text
+Stability Fix 後背景不再隨捲動變色。Owner 確認仍有水平色帶，
+且 You may also need 偏亮。根因是最底列整段延伸＋mask 到首屏底
+才開始淡、中段停在 0.42。
+```
+
+### 決策
+
+```text
+保留 Canvas 本地 destY／header-pull／innerHeight 構圖。
+尾段最後一列仍延伸以保留少量季節色，再用頁面底色做本地 overlay。
+正式頁 mask 從約 88dvh 開始收斂，Related 前降到低不透明，約 138dvh 結束。
+不改 Mesh Anchor／插值。停在 Owner Browser Review。
+```
+
+### 依據
+
+```text
+B1 Visual Polish｜首屏至深色背景的自然過渡
+src/styles/tools/year-progress-v2.css
+src/scripts/year-progress-mesh-background.ts
+```
+
+---
+
+## 2026-12-05 — Year Progress 2.0 B1 Static Mesh Compose Coordinates
+
+### 背景
+
+```text
+B1 Visual Polish 用 window.innerHeight 對齊 Lab 首屏構圖，但 destY 取自
+-getBoundingClientRect().top。正式 Canvas 是文件中的 absolute stage，
+捲動後再 resize 會把 scrollY 寫進繪圖偏移，第一列暖色被垂直拉長。
+```
+
+### 決策
+
+```text
+靜態 Mesh destY 只使用 Canvas／stage 本地座標。
+v=0＝穩定 header-pull（CSS --ypv2-page-backdrop-header-pull）。
+v=1＝當下 innerHeight。不得使用 rect.top／scrollY。
+真正 viewport 尺寸改變仍重繪；捲動不得改變像素。
+不改 Mesh 色彩、mask、Theme／Share。停在 Owner Browser Review。
+```
+
+### 依據
+
+```text
+B1 Stability Fix task（Owner 確認最小修正）
+src/scripts/year-progress-mesh-background.ts
+scripts/validate-year-progress-mesh-compose.mjs
+```
+
+---
+
+## 2026-12-04 — Year Progress 2.0 B1 Static Seasonal Mesh
+
+### 背景
+
+```text
+B0 規格已通過 Owner Review。本輪把 Lab checkpoint eb02123 的四季 Mesh
+接入正式 /en/year-progress/ 與 /zh/year-progress/。
+不開啟動畫、不改 UI 色彩、不移除 Theme、不實作 Download Image。
+```
+
+### 決策
+
+```text
+Mesh 核心抽出至 src/lib/yearProgressMeshField.ts。
+Lab 由 year-progress-canvas-mesh-field.ts re-export，比較 UI 保留。
+正式頁只載入靜態 renderer（amount=0、無 rAF、無 Flow Subtle）。
+日期與既有 year-progress.ts 當地日期生命週期相同；不用 Lab 2026 模擬年。
+背景沿用 Theme Layer 180dvh 淡出；Mesh 就緒後關掉 Theme 漸層圖。
+Theme 按鈕／storage／URL／Share 暫留（B3 再移除）。
+Canvas 失敗或無 JS 時保留既有深色底＋Theme 漸層。
+B1 已知過渡：季節 Mesh 背景＋舊 Theme UI 色彩。
+push／deploy 未授權；完成後停在 Owner Browser Review；不得開始 B2。
+```
+
+### 依據
+
+```text
+docs/tools/year-progress/product-spec.md（§3A、§21 B1）
+docs/tools/year-progress/canvas-season-lab.md
+```
+
+---
+
+## 2026-11-29 — Year Progress 2.0 B0 Formal Integration Spec
+
+### 背景
+
+```text
+Lab checkpoint eb02123 已完成四季 Mesh、B21、Flow Subtle 候選。
+Read-only Audit 指出舊 product-spec 仍列 Theme 為 MVP、Download Image 不納入。
+Owner 確認 2.0 正式整合規格。本輪 docs-only，不開始 B1。
+```
+
+### 決策
+
+```text
+現行 production 仍為 V2 Theme Layer，直到 2.0 部署。
+2.0 目標（尚未實作、非正式上線）：
+  Mesh：Lab eb02123 四季 Anchor＋B11／17／19／21；當地日期
+  動態：Flow Subtle 自動播放；先靜態再 fadeIn；無 Play／Pause
+  背景：首屏完整 Mesh，沿用 Theme Layer 淡出至深色；FAQ 保持可讀
+  UI：移除 Theme；固定白色系；reuse 既有 capsule 基準
+  Share：位置與 Web Share／clipboard 不變；URL 不帶 ?theme=
+  舊 ?theme= 靜默忽略；localStorage Theme 不再使用、不主動清除
+  Download Image：B5 獨立；PNG 1080×1350；靜態 Mesh；原 Theme 位置
+  B3 過渡只留 Share，不放假按鈕
+  文案於正式整合時一次改為 2.0，不公告 Theme 移除
+  不改 yearProgressMath、月誌、Related Tools、SEO 架構、Header／Frame
+
+整合批次：B1 靜態 Mesh → B2 Flow → B3 Theme／白色系／Share／文案
+  → B4 回歸 QA → B5 Download → B6 上線準備
+效能門檻不在 B0 鎖定，列為 B2 技術確認。
+push／deploy 須另授權。
+```
+
+### 依據
+
+```text
+docs/tools/year-progress/product-spec.md（§3A、§21）
+docs/tools/year-progress/canvas-season-lab.md
+```
+
+---
+
 ## 2026-11-29 — Year Progress 2.0 Canvas Season Lab Seasonal Flow Checkpoint
 
 ### 背景

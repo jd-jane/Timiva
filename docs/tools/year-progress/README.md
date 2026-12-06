@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
-> 更新日期：2026-11-29
-> 狀態：**V2 正式頁已部署**。Year Progress 2.0 Canvas Season Lab＝**階段性視覺與動態 checkpoint**（非正式整合、非正式上線）。
+> 更新日期：2026-12-06
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Static Mesh Integration＝Completed**（H Early Dark；非正式上線；B2 尚未開始）。Lab checkpoint＝`eb02123`。
 
 ---
 
@@ -63,21 +63,23 @@ Owner 授權後 push / deploy
 HTTPS 環境下 Share 成功驗證
 ```
 
-## Year Progress 2.0（Lab only）
+## Year Progress 2.0
 
 ```text
-正式 /en/year-progress/ · /zh/year-progress/ 仍為 V2 Theme Layer，本輪不改。
-Canvas Season Lab：四季 Mesh、全年插值與 Flow Subtle＝Lab 階段性 checkpoint。非正式整合。
-候選：春夏秋 Anchor、Winter WRB、春夏 Batch 11、夏秋 Batch 17、秋冬 Batch 19、冬春 Batch 21、動態 Flow Subtle。
-比較：Winter 原版、Batch 18、冬春原版、Batch 20、Flow Preview、Batch 12 pulse。
-尚未開始：正式頁整合、部署、正式頁 QA。Lab 視覺確認 ≠ 產品驗收。
+現行 production：V2 Theme Layer（Theme 切換＋Share ?theme=）。
+已確認目標（B0）：當天季節 Mesh、Flow Subtle 自動播放、
+  固定白色系 UI、移除 Theme、Share 不帶 theme、Download Image（B5）。
+Lab checkpoint eb02123：春夏秋 Anchor、Winter WRB、B11／17／19／21、Flow Subtle。
+比較模式仍留在 Lab：Winter 原版、B18、冬春原版、B20、Flow Preview、B12。
+B1：Completed。正式頁靜態季節 Mesh（當地日期、amount=0）；H Early Dark 單一 CSS mask。
+尚未開始：B2 Flow Subtle、B3 Theme 移除／白色系、B5 Download。非正式上線。
 ```
 
 視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)
 
 ## 相關文件
 
-- [product-spec.md](./product-spec.md) — V1／V2 產品規格與產品流程
+- [product-spec.md](./product-spec.md) — 現行 production 規格＋Year Progress 2.0 目標（§3A）與 B1–B6（§21）
 - [canvas-season-lab.md](./canvas-season-lab.md) — Year Progress 2.0 Lab 階段性視覺與動態 checkpoint
 - [產品架構](../../core/product-architecture.md)
 - [站內連結整合](../../workflow/tool-link-integration.md)

@@ -4,7 +4,7 @@
 > 範圍：`/preview/year-progress-canvas-season-lab/`（noindex · 不進 sitemap）
 > 狀態：**Lab 階段性視覺與動態 checkpoint**。非正式頁面整合，不代表 Year Progress 2.0 完成、上線或正式 QA 通過。
 
-來源：`src/scripts/lab/year-progress-canvas-mesh-field.ts`。Mode E＝4×5 Catmull-Rom 雙三次、OKLab。
+來源：`src/lib/yearProgressMeshField.ts`（正式頁＋Lab 共用）。Lab 相容路徑：`src/scripts/lab/year-progress-canvas-mesh-field.ts` re-export。Mode E＝4×5 Catmull-Rom 雙三次、OKLab。
 
 ---
 
@@ -25,7 +25,7 @@
 | **歷史比較** | Batch 20 冬春單 waypoint | 16% 已接近春構圖；可切換比較 |
 | **歷史比較** | Flow Preview | 部分日期會放大 Mesh 折角，不作主方案 |
 | **歷史比較** | Batch 12 pulse | Normal／Debug 保留作歷史實驗 |
-| **未開始** | 正式 `/en/year-progress/`、`/zh/year-progress/` 整合 | 正式頁仍為 V2 Theme Layer；尚未部署或正式 QA |
+| **B1 Completed** | 正式 `/en/year-progress/`、`/zh/year-progress/` 靜態 Mesh＋H Early Dark | 當地日期、amount=0；單一 CSS mask；Owner Browser Review PASS；尚未 push／deploy |
 
 Lab 預設：Winter WRB、冬春 Batch 21、動態 Flow Subtle。開啟 Lab 仍停在既有日期（預設 4/15），Play／Pause 初始為 Pause。歷史比較請切對應按鈕。
 
@@ -89,12 +89,12 @@ Flow Preview 作主方案：部分日期會放大 Mesh 折角、折線或機械�
 Flow Subtle：目前採用的 Lab 動態候選（Batch 13 Directional × 0.5）。
   Owner 觀看多個日期後，確認比 Preview 自然，較不易出現直角／折線。
   Lab 預設選中 Subtle；Play／Pause 初始仍為 Pause，不自動播放。
+  正式頁目標（B0 已確認、尚未實作）：預設自動播放 Subtle；不顯示 Play／Pause。
 Flow Preview：保留測試與比較。部分日期會放大 Mesh 折角，不作主方案。
 Batch 12 pulse：零均值正弦；t=0 回到靜態構圖。易呈原地呼吸。歷史實驗。
 Batch 13 directional：只動內部 knots 相位，不改控制點顏色。演算法凍結。
 Pause／amount=0：回到該日期靜態 Mesh。Flow 不改日期插值。
 prefers-reduced-motion：停用自動動畫，維持靜態。
-正式頁是否自動播放：留待正式整合階段決定。
 ```
 
 ---
@@ -102,9 +102,12 @@ prefers-reduced-motion：停用自動動畫，維持靜態。
 ## 6. 未完成（正式產品，非 Lab）
 
 ```text
-正式 Year Progress 頁整合（Theme Layer／Canvas 背景）
-正式頁 QA、效能與產品級 reduced-motion 驗收
-部署（本 checkpoint 不 push、不 deploy）
+B0 規格已確認：docs/tools/year-progress/product-spec.md §3A／§21
+B1 正式頁：Completed（靜態 Mesh＋H Early Dark；Owner Browser Review PASS）
+B2–B6：尚未開始
+正式頁 QA、效能門檻、reduced-motion 產品驗收（B4／B6）
+Download Image（B5）
+部署（須另取得 Owner 授權；B1 checkpoint 不代表上線）
 首頁視覺與動態改版（排在 Year Progress 2.0 正式整合之後）
 ```
 

@@ -35,7 +35,7 @@ import {
 	setWinterSpringSpatialMode,
 	sliderIndexFromDate,
 	yearMeshProgress,
-} from "../src/scripts/lab/year-progress-canvas-mesh-field.ts";
+} from "../src/lib/yearProgressMeshField.ts";
 
 let passed = 0;
 let failed = 0;

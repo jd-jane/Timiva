@@ -20,6 +20,7 @@ import {
 	normalizeToolTheme,
 	type ToolThemeId,
 } from "../lib/toolThemes";
+import { YearProgressStaticMeshRenderer } from "./year-progress-mesh-background";
 
 type YearProgressLocale = "en" | "zh";
 
@@ -39,9 +40,11 @@ type YearProgressClientI18n = {
 const initializedRoots = new WeakSet<HTMLElement>();
 const themeBoundRoots = new WeakSet<HTMLElement>();
 const shareBoundRoots = new WeakSet<HTMLElement>();
+const meshRenderers = new WeakMap<HTMLElement, YearProgressStaticMeshRenderer>();
 let globalListenersAttached = false;
 let midnightTimer: ReturnType<typeof setTimeout> | null = null;
 let shareFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
+let meshResizeTimer = 0;
 
 const SHARE_FEEDBACK_MS = 1200;
 
@@ -156,6 +159,53 @@ function renderYearProgressRoot(root: HTMLElement, now = new Date()): void {
 	}
 
 	root.dataset.ypv2Hydrated = "true";
+	paintRootMesh(root, now);
+}
+
+/** 以同一個當地日期繪製靜態 Mesh；尺寸未就緒時略過，等 resize 再畫。 */
+function paintRootMesh(root: HTMLElement, now: Date): void {
+	if (root.dataset.ypv2Mesh === "failed") return;
+
+	const canvas = root.querySelector<HTMLCanvasElement>("[data-ypv2-mesh-canvas]");
+	if (!canvas) {
+		root.dataset.ypv2Mesh = "failed";
+		return;
+	}
+
+	let renderer = meshRenderers.get(root);
+	if (!renderer) {
+		renderer = new YearProgressStaticMeshRenderer(canvas);
+		if (!renderer.isReady()) {
+			root.dataset.ypv2Mesh = "failed";
+			return;
+		}
+		meshRenderers.set(root, renderer);
+	}
+
+	try {
+		const result = renderer.paint(now);
+		if (result === "fail") {
+			root.dataset.ypv2Mesh = "failed";
+			return;
+		}
+		if (result === "ok") {
+			requestAnimationFrame(() => {
+				if (root.dataset.ypv2Mesh !== "failed") {
+					root.dataset.ypv2Mesh = "ready";
+				}
+			});
+		}
+	} catch {
+		root.dataset.ypv2Mesh = "failed";
+	}
+}
+
+function repaintAllMeshes(): void {
+	document.querySelectorAll<HTMLElement>("[data-year-progress-v2]").forEach((root) => {
+		const renderer = meshRenderers.get(root);
+		const date = renderer?.getLastDate() ?? new Date();
+		paintRootMesh(root, date);
+	});
 }
 
 function refreshAllRoots(): void {
@@ -206,6 +256,12 @@ function attachGlobalListeners(): void {
 	globalListenersAttached = true;
 	document.addEventListener("visibilitychange", onVisibilityChange);
 	window.addEventListener("pageshow", onPageShow);
+	const onMeshViewportChange = () => {
+		window.clearTimeout(meshResizeTimer);
+		meshResizeTimer = window.setTimeout(repaintAllMeshes, 80);
+	};
+	window.addEventListener("resize", onMeshViewportChange);
+	window.visualViewport?.addEventListener("resize", onMeshViewportChange);
 }
 
 function getRootTheme(root: HTMLElement): ToolThemeId {

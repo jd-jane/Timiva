@@ -1,16 +1,28 @@
-﻿# Timiva Year Progress Product Spec V1
+﻿# Timiva Year Progress Product Spec
 
-Date: 2026-06-21  
-Last updated: 2026-06-27  
-Owner: Jane / Timiva  
-Status: Implementation complete · Link integration complete（rebuild/main local commits `f39f8bc`, `20c379d`）· Not pushed · Not deployed
+Date: 2026-06-21
+Last updated: 2026-12-06
+Owner: Jane / Timiva
+
+狀態必須分開讀：
+
+```text
+Production（現行上線）：V2 Theme Layer 已部署於 /en/year-progress/ · /zh/year-progress/
+Year Progress 2.0：B1 Static Mesh Integration＝Completed（H Early Dark）；非正式上線；B2 尚未開始
+Lab checkpoint：eb02123 feat: checkpoint year progress seasonal flow
+```
+
+下文 §3 起的 V1／V2 內容仍描述 **現行 production**。
+§3A 與 §21 為 **Year Progress 2.0 已確認目標規格與開發計畫**，在 B1–B6 完成並部署前不得視為已上線。
 
 Related docs:
 
 ```text
 docs/tools/year-progress/README.md
+docs/tools/year-progress/canvas-season-lab.md
 docs/core/product-architecture.md
 docs/workflow/tool-link-integration.md
+docs/workflow/shared-component-reuse-gate.md
 docs/project/current-status.md
 ```
 
@@ -72,6 +84,8 @@ Year Progress 是 Timiva V1 第四個核心工具，也是 Life Progress 類別�
 切換心情。
 分享當下。
 ```
+
+現行 production 仍包含 Theme 切換。Year Progress 2.0 改為季節 Mesh 背景與固定白色系 UI（§3A），不再「切換心情」。2.0 核心仍為：打開頁面、看見今年走到哪裡、讀當月提醒、感受年度節奏、分享當下。
 
 產品特性：
 
@@ -145,6 +159,168 @@ Month Progress
 Milestone Progress（working name）
 Life Timeline
 Goal Countdown
+```
+
+V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress 2.0（§3A）** 取代。
+現行 production 仍為 Theme Layer，直到 B3／B5 完成部署。
+
+---
+
+## 3A. Year Progress 2.0 — 已確認目標規格（B0 · B1 靜態 Mesh 已接入）
+
+> 2026-11-29 Owner 確認。非正式上線。不改四季 Anchor、插值或 Flow 演算法。
+
+### 狀態區分
+
+| 層 | 現況 |
+|---|---|
+| **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
+| **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
+| **2.0 目標** | 本節；B1 起才開始接入正式頁 |
+| **尚未實作** | Canvas 背景、自動播放、Theme 移除、白色系 UI、文案、Download Image、正式 QA／部署 |
+
+### 四季 Canvas Mesh
+
+沿用 Lab checkpoint `eb02123`，不再重新設計：
+
+```text
+Spring 4/15
+Summer 7/15
+Autumn 10/15
+Winter WRB 1/15
+春夏 Batch 11
+夏秋 Batch 17
+秋冬 Batch 19
+冬春 Batch 21
+```
+
+正式背景依使用者裝置的**當地日期**，與 `src/lib/yearProgressMath.ts` 的當地曆日一致。
+不改百分比、天數、12 段膠囊、月誌內容。
+
+### 即時動態
+
+```text
+Flow Subtle（Batch 13 Directional × 0.5）
+正式頁預設自動播放
+先呈現當天靜態 Mesh，再平順啟動（沿用 Lab fadeIn；t=0 與靜態相同）
+不顯示 Play／Pause
+prefers-reduced-motion → 靜態
+頁面隱藏時停止更新；恢復後自然繼續（不重設 elapsed，若跨日則重算日期）
+效能不足：優先降頻，必要時退回靜態
+Canvas 失敗：安全靜態 CSS 備援（沿用正式頁深色底，不用 Lab 季節色塊）
+```
+
+效能門檻不在 B0 鎖定。B2 依 Lab 現制提出可驗證建議後，由 Owner 確認：
+
+```text
+Lab 現制（僅供 B2 驗證，非正式門檻）：
+  目標間隔 80ms（約 12.5 fps）
+  lastSampleMs > 22 → interval = clamp(85, 200, round(ms × 4))
+建議靜態退回（B2 技術確認，可改）：
+  連續 3 幀 lastSampleMs > 40
+  或 interval 已達 200ms 且連續 5 幀 lastSampleMs > 28
+  → 停 rAF、amount=0 維持該日靜態 Mesh
+不另建複雜 FPS 計數器。
+```
+
+### 背景範圍
+
+不要只在首屏底部切斷 Canvas，也不讓 Mesh 蓋住整個 About／How to／FAQ。
+
+沿用現行 Theme Layer 的淡出概念：
+
+```text
+工具首屏完整呈現當天季節 Mesh
+往下捲動逐漸過渡至原本深色底
+避免明顯水平分界
+About／How to／FAQ 維持可讀深色背景
+B1 淡出：H Early Dark（單一 CSS mask，44→138dvh）為正式方案。取消 Canvas overlay。Owner Browser Review PASS。
+```
+
+不修改 Header、Footer、BaseLayout、全站背景。不順便遷移 ToolPageFrame。
+
+### 介面視覺
+
+Theme 功能正式移除。UI 改固定白色系，不隨 Theme 或季節變色：
+
+```text
+主百分比：白色為主
+次要文字：白色透明度區分層級
+12 段膠囊：既有白色系視覺
+操作按鈕：沿用既有尺寸、圓角、.tool-utility-control 互動基準
+```
+
+reuse-first：不得自創新的 Hover／Focus／Active／Disabled。
+若 `tool-utility-control-v2-baseline.css` 在白色疊字下對比不足，標記待 Owner 確認，不另寫一套。
+B3 必須在四季代表日期檢查文字對比。
+
+### 操作區
+
+維持原本兩個按鈕的配置與位置：
+
+```text
+原 Theme 位置 → Download Image（B5 才實作）
+原 Share 位置 → Share（B3 起網址不再帶 ?theme=）
+```
+
+B3 過渡：Theme 已移除、Download 尚未實作時，**只留 Share 一顆可用按鈕**。
+保留原操作區容器與 Share 的第二顆位置語意；不新增無功能的 Download 假按鈕；不把 Share 拉成雙槽寬度。
+現有 `flex flex-wrap justify-center` 下單顆 Share 會自然置中。B3 Owner Review 確認過渡版面；B5 再於左側加回 Download。
+
+### Theme 移除（B3）
+
+```text
+移除 Year Progress 專屬 Theme 切換
+舊 ?theme= 靜默忽略，頁面仍可開啟
+舊 localStorage（timiva.yearProgress.state）不再讀寫；不主動清除
+不修改其他工具或共用 Theme 元件
+```
+
+### Share（B3）
+
+```text
+保留既有位置與 Web Share → Clipboard fallback
+分享網址不再附帶 ?theme=
+不重新設計 Share UI
+```
+
+### Download Image（B5 · 獨立批次）
+
+```text
+PNG 1080×1350、4:5
+當天靜態 Mesh（amount=0），不擷取動畫幀
+以手機版視覺語言重排，不截取頁面
+左上 Timiva 品牌
+中央大面積留白
+左下日期、已過天數、剩餘天數
+右下大尺寸年度百分比
+底部細進度條
+不提供自訂文字、日期或多種版型
+重用 yearMeshProgress／prepareYearMesh／samplePreparedMesh 與 yearProgressMath
+```
+
+B0／B1–B4 不設計卡片、不實作下載。
+
+### 文案與 SEO（B3 與正式整合一併更新）
+
+直接改為 2.0 文案，不公告 Theme 移除，不保留舊功能說明：
+
+```text
+EN／ZH 工具說明、About、How to、FAQ
+必要的 metadata／FAQ JSON-LD 一致性
+```
+
+保留既有 SEO 架構與索引，不堆疊關鍵字、不全面重寫。
+
+### 保護範圍
+
+```text
+yearProgressMath.ts 計算邏輯
+年度百分比、已過／剩餘天數、12 段膠囊、月誌
+Related Tools、EN／ZH、現有 SEO／索引
+不遷移 ToolPageFrame
+不擴大修改其他工具
+不改四季 Anchor、knots、B21 waypoint、Flow Subtle 幅度
 ```
 
 ---
@@ -382,6 +558,9 @@ Easy annual review by editing one file
 
 ## 10. Theme direction
 
+> **Production（現行）：** 本節描述已上線的 Tool Theme Layer。
+> **Year Progress 2.0：** Theme 切換已確認移除（§3A）。B3 起改固定白色系疊字；本節不再作為 2.0 目標。
+
 Theme should extend Timiva’s existing Event Countdown visual language.
 
 ### Year Progress additions
@@ -554,6 +733,10 @@ Exact dimensions belong to the B1B static-visual task.
 ---
 
 ## 13. Controls and persistence
+
+> **Production（現行）：** Theme＋Share；Share URL 含 `?theme=`。
+> **Year Progress 2.0：** 見 §3A。B3 起 Theme 移除、Share 不帶 theme；B5 才在原 Theme 位置加入 Download Image。
+> V1「No image download in MVP」已被 2.0 Download Image（B5）取代。
 
 ### Controls
 
@@ -862,7 +1045,7 @@ Cursor must inspect the repository and propose these before editing files.
 
 ## 產品流程
 
-> 本章節整合自原 `timiva-year-progress-product-flow-v1.md`，作為實作與 QA 的流程參考。  
+> 本章節整合自原 `timiva-year-progress-product-flow-v1.md`，作為實作與 QA 的流程參考。
 > 狀態：產品流程已確認 · B0–B3 與 Link Integration 已於 rebuild/main 完成本地 commit。
 
 ### 主要使用流程
@@ -1056,14 +1239,120 @@ flowchart TD
     S --> T[Push / deploy readiness]
 ```
 
-目前進度（2026-06-27）：
+目前進度（V2 production · 2026-06-27 起）：
 
 ```text
 B0–B3 standalone：完成（commit f39f8bc）
 Post-tool Link Integration：完成（commit 20c379d）
 Automated validation：node scripts/validate-tool-link-integration.mjs — passed
-Push / deploy：待 Owner 授權
-HTTPS Share 成功驗證：deploy 後 non-blocking follow-up
+Production deployed on timiva.app
+HTTPS Share 成功驗證：non-blocking follow-up
+```
+
+---
+
+## 21. Year Progress 2.0 正式整合計畫（B1–B6）
+
+任務層級：**L**。B0（本文件）確認後才可開始 B1。每批結束停在指定 Review Gate。
+互動或視覺有變：Design Assistant 先對既有 baseline，再 Owner Browser Review。
+不複製整個 Lab；不改 Header／Footer／BaseLayout／全站背景；不遷移 ToolPageFrame。
+
+### B1｜靜態季節 Mesh 接入
+
+```text
+目標：抽出正式頁可重用的 Mesh 核心；依當地日期畫靜態背景；
+      沿用 H Early Dark 單一 CSS mask 漸退至深色；不啟用自動動畫。
+涉及：mesh-field 抽出或正式 import（Lab 改 re-export）、瘦 renderer、
+      YearProgressV2.astro、year-progress.ts、year-progress-v2.css（backdrop）。
+      不改 Anchor／插值／Flow 幅度。不移除 Theme 程式，除非 B1 畫面無法完成。
+前置：Owner 核准 B0。
+風險：層級、首屏閃底、Mesh 與數字日期不同步、淡出水平分界、FAQ 對比。
+Validators：year-progress-math（不得被改壞）、year-mesh（核心抽出後仍過）、build。
+Review：Brand Guardian＋Experience Lead → Owner Browser（1280×800／390×844；
+        代表日期 1/15、4/15、7/15、10/15、12/31、1/1）。
+Owner 產品決定：淡出是否夠自然（重用現有 dvh 比例後實看）。
+```
+
+### B2｜Flow Subtle 自動播放
+
+```text
+目標：靜態首幀平順進入 Subtle；reduced-motion 靜態；
+      visibility／pageshow／跨日；降頻；Canvas 失敗 CSS 備援。
+涉及：正式頁 boot（參考 Lab loop，不搬 Lab 面板）。
+前置：B1 靜態 Mesh 與日期已同步。
+風險：跳色、耗電、低階機、門檻過嚴／過寬。
+Validators：year-mesh flow identity（amount=0）；build。
+Review：Experience Lead＋Tech Architect → Owner Browser。
+Owner 產品決定：B2 實測後鎖定降頻與靜態退回門檻（B0 僅建議，不鎖數值）。
+```
+
+### B3｜介面與操作功能整合
+
+```text
+目標：移除 Theme；固定白色系 UI；Share 留在原第二顆位置且 URL 不帶 theme；
+      更新 EN／ZH About／How to／FAQ／必要 metadata；調整 theme-url validator。
+      不實作 Download；不放假按鈕。
+涉及：YearProgressV2.astro、year-progress.ts、theme storage／url 引用、
+      tool-theme-layer.css 的 YP 使用處、year-progress-v2.css 控制項 token、
+      i18n en.ts／zh.ts、product-spec 文案對齊、validate-year-progress-theme-url.mjs。
+前置：B1 疊字已能在 Mesh 上閱讀（B3 再收成固定白色系）。
+風險：單顆 Share 版面、舊 ?theme=、對比不足、自創新 hover。
+Validators：theme-url（改為忽略 theme）、seo-head、monthly-notes、build。
+Review：Design Assistant 基準 QA（必須）→ Owner Browser。
+Owner 產品決定：單顆 Share 過渡版面是否可接受；baseline 對比若不足才允許例外。
+```
+
+### B4｜正式頁面回歸 QA
+
+```text
+目標：不改演算法；Desktop／Mobile、日期／跨年／閏年、文字與互動、
+      SEO、效能與備援、適用 validators。
+涉及：正式頁既有檔案；不大改。
+前置：B1–B3。
+風險：B3 文案與 JSON-LD 不一致；淡出在真機與模擬不同。
+Validators：year-progress-math、monthly-notes、tool-link-integration、
+            sitemap、seo-head、year-mesh、build。
+Review：Experience＋Brand＋Growth → Owner。
+Owner 產品決定：無新功能決策；只做接受／退回。
+```
+
+### B5｜Download Image（獨立）
+
+```text
+目標：確認 1080×1350 PNG 版型；重用靜態 Mesh 與日期資料；
+      Download 放回原 Theme 位置；驗證輸出與按鈕狀態。
+涉及：新下載模組、YearProgressV2 控制列、i18n、可能的 offscreen canvas。
+前置：B1 靜態 Mesh API 穩定。不擋 B4。
+風險：圖面與頁面不一致、截到動畫、新按鈕破壞 capsule 基準。
+Validators：build；下載輸出尺寸／靜態（B5 若新增輕量檢查）。
+Review：Design Assistant（必須）→ Owner Browser（圖面＋按鈕）。
+Owner 產品決定：卡片排版細節（B0 只鎖資訊位置，不鎖像素稿）。
+```
+
+### B6｜最終 QA 與上線準備
+
+```text
+目標：完整回歸；Design Assistant 視覺與互動基準；Owner Browser Review；
+      本機 checkpoint。push／deploy 必須另取得 Owner 明確確認。
+涉及：pre-deploy checklist、必要文件狀態。
+前置：B4 通過；B5 可同發或明確延後（Owner 選）。
+風險：把 Lab checkpoint 誤標為已上線。
+Validators：pre-deploy 適用項。
+Review：四代理人完整（pre-deploy）→ Owner Final Approval。
+Owner 產品決定：是否同發 Download；是否授權 commit／push／deploy。
+```
+
+Year Progress 2.0 進度（2026-12-06）：
+
+```text
+Lab checkpoint：eb02123（完成）
+B0 規格與計畫：本節（Owner 已確認）
+B1 靜態 Mesh＋H Early Dark：Completed
+  Implementation PASS · Validators PASS
+  Design Assistant Gate PASS with notes · Owner Browser Review PASS
+B2–B6：尚未開始
+push／deploy：未授權
+Year Progress 2.0 尚未完成、尚未上線
 ```
 
 Link Integration 規則與 checklist：`docs/workflow/tool-link-integration.md`

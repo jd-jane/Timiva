@@ -165,7 +165,12 @@ const clientI18n = getYearProgressClientI18n(locale);
 			}
 		})();
 	</script>
-	<div class="ypv2-page-theme-backdrop" aria-hidden="true"></div>
+	<div class="ypv2-page-theme-backdrop" aria-hidden="true">
+		<!-- 季節 Mesh 只覆蓋首屏與既有淡出高度，不延伸進 FAQ -->
+		<div class="ypv2-mesh-stage">
+			<canvas class="ypv2-mesh-canvas" data-ypv2-mesh-canvas></canvas>
+		</div>
+	</div>
 	<section data-ypv2-main-tool class="preview-tool-main-section px-6">
 		<div class="preview-tool-first-screen">
 			<div class="preview-tool-stage tool-stage mx-auto w-full max-w-md md:max-w-lg">
