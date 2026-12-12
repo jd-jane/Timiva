@@ -8,7 +8,7 @@ Owner: Jane / Timiva
 
 ```text
 Production（現行上線）：V2 Theme Layer 已部署於 /en/year-progress/ · /zh/year-progress/
-Year Progress 2.0：B1 Completed；B2 Completed；非正式上線；B3 尚未開始
+Year Progress 2.0：B1 Completed；B2 Completed；B3 Completed；非正式上線
 Lab checkpoint：eb02123 feat: checkpoint year progress seasonal flow
 ```
 
@@ -176,8 +176,8 @@ V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress
 |---|---|
 | **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
 | **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
-| **2.0 目標** | 本節；B1／B2 已接入正式頁 |
-| **尚未實作** | Theme 移除、白色系 UI、文案、Download Image、正式 QA／部署 |
+| **2.0 目標** | 本節；B1／B2／B3 已接入正式頁 |
+| **尚未實作** | Download Image、正式 QA／部署；B4 尚未開始 |
 
 ### 四季 Canvas Mesh
 
@@ -255,6 +255,19 @@ reuse-first：不得自創新的 Hover／Focus／Active／Disabled。
 若 `tool-utility-control-v2-baseline.css` 在白色疊字下對比不足，標記待 Owner 確認，不另寫一套。
 B3 必須在四季代表日期檢查文字對比。
 
+B3 對比決策（Owner Visual Acceptance＝PASS；非 WCAG 完整判定）：
+
+```text
+Contrast Compare 採用 A Current；不採用 B Subtle。
+正式頁不加入局部 Canvas 暗化／sRGB multiply。
+主結果維持 rgb(248 250 252)。
+已知限制：春夏部分背景區域的白色主結果取樣
+  （特定 viewport／日期／Flow 相位）可低於大字 3:1 參考門檻
+  （Spring A 最低約 2.35:1；Summer A 最低約 2.34:1）。
+不得宣稱 WCAG AA 已通過或所有季節皆達 3:1。
+後續正式無障礙檢查須保留此項。
+```
+
 ### 操作區
 
 維持原本兩個按鈕的配置與位置：
@@ -266,7 +279,7 @@ B3 必須在四季代表日期檢查文字對比。
 
 B3 過渡：Theme 已移除、Download 尚未實作時，**只留 Share 一顆可用按鈕**。
 保留原操作區容器與 Share 的第二顆位置語意；不新增無功能的 Download 假按鈕；不把 Share 拉成雙槽寬度。
-現有 `flex flex-wrap justify-center` 下單顆 Share 會自然置中。B3 Owner Review 確認過渡版面；B5 再於左側加回 Download。
+現有 `flex flex-wrap justify-center` 下單顆 Share 會自然置中。B3 Owner Review 已接受過渡版面；B5 再於左側加回 Download。
 
 ### Theme 移除（B3）
 
@@ -1300,7 +1313,8 @@ Owner 產品決定：採用 80ms 自適應降頻（最大 200ms）；A／B 靜�
 風險：單顆 Share 版面、舊 ?theme=、對比不足、自創新 hover。
 Validators：theme-url（改為忽略 theme）、seo-head、monthly-notes、build。
 Review：Design Assistant 基準 QA（必須）→ Owner Browser。
-Owner 產品決定：單顆 Share 過渡版面是否可接受；baseline 對比若不足才允許例外。
+Owner 產品決定：單顆 Share 過渡版面接受；Contrast Compare 選 A，不採用局部暗化。
+      春夏部分取樣低於大字 3:1 為已知限制，不是 WCAG 完整判定。
 ```
 
 ### B4｜正式頁面回歸 QA
@@ -1350,7 +1364,8 @@ Lab checkpoint：eb02123（完成）
 B0 規格與計畫：本節（Owner 已確認）
 B1 靜態 Mesh＋H Early Dark：Completed
 B2 Flow Subtle：Completed
-B3–B6：尚未開始
+B3 Theme Removal & Fixed White UI：Completed
+B4–B6：尚未開始
 push／deploy：未授權
 Year Progress 2.0 尚未完成、尚未上線
 ```

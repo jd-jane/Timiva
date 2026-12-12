@@ -8,7 +8,6 @@ import { getRelatedTools, type CatalogToolId } from "../../../data/toolsCatalog"
 import { getLocalizedPath, type Locale } from "../../../i18n/config";
 import { getYearProgressClientI18n } from "../../../i18n/clientMessages";
 import { getMessages } from "../../../i18n/messages";
-import { TOOL_THEMES } from "../../../lib/toolThemes";
 import { buildYearProgressMonthlyNotesRegistry } from "../../../lib/yearProgressMonthlyNotes";
 
 const rawMonthlyNoteModules = import.meta.glob(
@@ -60,111 +59,10 @@ const clientI18n = getYearProgressClientI18n(locale);
 
 <div
 	data-year-progress-v2
-	data-tool-theme="mist"
 	data-ypv2-locale={locale}
-	data-ypv2-storage-key="timiva.yearProgress.state"
 	data-ypv2-monthly-notes={JSON.stringify(monthlyNotesRegistry)}
 	data-ypv2-client-i18n={JSON.stringify(clientI18n)}
 >
-	<script
-		is:inline
-		define:vars={{
-			ypv2ValidThemesJson: JSON.stringify(TOOL_THEMES),
-			ypv2FallbackStorageKey: "timiva.yearProgress.state",
-		}}
-	>
-		(function () {
-			var root = document.currentScript && document.currentScript.parentElement;
-			if (!root || root.getAttribute("data-year-progress-v2") === null) return;
-
-			var storageKey =
-				root.getAttribute("data-ypv2-storage-key") || ypv2FallbackStorageKey;
-			var validThemes = JSON.parse(ypv2ValidThemesJson);
-
-			function isValidThemeId(value) {
-				return (
-					typeof value === "string" &&
-					validThemes.indexOf(value) !== -1
-				);
-			}
-
-			function isValidIsoDateString(value) {
-				return (
-					typeof value === "string" && Number.isFinite(Date.parse(value))
-				);
-			}
-
-			function parseStoredState(raw) {
-				var parsed;
-
-				try {
-					parsed = JSON.parse(raw);
-				} catch (error) {
-					return null;
-				}
-
-				if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-					return null;
-				}
-
-				if (!isValidThemeId(parsed.theme)) {
-					return null;
-				}
-
-				if (
-					typeof parsed.updatedAt !== "string" ||
-					!isValidIsoDateString(parsed.updatedAt)
-				) {
-					return null;
-				}
-
-				return parsed;
-			}
-
-			function readThemeFromUrl() {
-				try {
-					var params = new URLSearchParams(window.location.search);
-					var theme = params.get("theme");
-
-					if (theme === null || theme === "") {
-						return null;
-					}
-
-					if (validThemes.indexOf(theme) !== -1) {
-						return theme;
-					}
-
-					return null;
-				} catch (error) {
-					return null;
-				}
-			}
-
-			var urlTheme = readThemeFromUrl();
-			var storageTheme = null;
-
-			try {
-				var raw = localStorage.getItem(storageKey);
-
-				if (raw !== null) {
-					var state = parseStoredState(raw);
-
-					if (state) {
-						storageTheme = state.theme;
-					}
-				}
-			} catch (error) {
-				/* Storage unavailable — URL theme may still apply. */
-			}
-
-			var initialTheme = urlTheme || storageTheme;
-
-			if (initialTheme) {
-				root.setAttribute("data-tool-theme", initialTheme);
-				root.setAttribute("data-ypv2-theme-bootstrapped", "true");
-			}
-		})();
-	</script>
 	<div class="ypv2-page-theme-backdrop" aria-hidden="true">
 		<!-- 季節 Mesh 只覆蓋首屏與既有淡出高度，不延伸進 FAQ -->
 		<div class="ypv2-mesh-stage">
@@ -249,13 +147,6 @@ const clientI18n = getYearProgressClientI18n(locale);
 					class="ypv2-controls preview-tool-controls flex flex-wrap justify-center gap-3 md:gap-4"
 					aria-label={m.controlsAriaLabel}
 				>
-					<button
-						type="button"
-						data-ypv2-theme-button
-						class="preview-tool-control-btn tool-utility-control ypv2-control-btn inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-sm font-medium md:min-h-11 md:px-5 md:py-2.5"
-					>
-						{m.theme}
-					</button>
 					<button
 						type="button"
 						data-ypv2-share-button

@@ -5,6 +5,46 @@
 
 ---
 
+## 2026-12-12 — Year Progress 2.0 B3 Theme Removal & Fixed White UI Completed
+
+### 背景
+
+```text
+B1／B2 已 Completed（99976b7／eb8ac46）。
+Owner Browser Review 接受固定白色系與單顆 Share 置中。
+Contrast Compare：採用 A Current；不採用 B Subtle。
+```
+
+### 決策
+
+```text
+B3 Theme Removal & Fixed White UI＝Completed。
+Implementation／Validators／Build／Design Assistant Gate PASS with notes／
+Owner Browser Review PASS。
+只移除 Year Progress 專屬 Theme；不改 Event Countdown 或其他工具 Theme。
+舊 ?theme= 靜默忽略；不讀寫、不清除 timiva.yearProgress.state。
+Share URL 不再附帶 ?theme=；單顆 Share 過渡版面接受。
+固定白色系：主結果 rgb(248 250 252)；不加入局部 Canvas 暗化。
+Contrast Compare 選 A；不採用 B 的 sRGB multiply。
+Owner Visual Acceptance＝PASS。
+WCAG Contrast Conformance＝尚未完整驗證，不得宣稱 PASS。
+已知限制：春夏部分背景區域的白色主結果取樣
+  （特定 viewport／日期／Flow 相位；非完整頁面判定）
+  可低於大字 3:1 參考門檻（Spring A 最低約 2.35:1；Summer A 最低約 2.34:1）。
+後續正式無障礙檢查須保留此項；本次不另做背景處理。
+B4／B5／B6 尚未開始。Year Progress 2.0 尚未完成、尚未上線。
+```
+
+### 依據
+
+```text
+B3 Final Closeout & Checkpoint
+Owner 確認：固定白色系、單顆 Share、Contrast Compare 選 A
+docs/tools/year-progress/product-spec.md §3A／§21 B3
+```
+
+---
+
 ## 2026-12-12 — Year Progress 2.0 B2 Flow Subtle Completed
 
 ### 背景

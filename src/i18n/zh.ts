@@ -25,7 +25,7 @@ export const zh: Messages = {
     yearProgress: {
       title: "今年進度－查看今年已過與剩餘比例 | Timiva",
       description:
-        "快速查看今年已經走過多少、還剩多少天，以及 12 個月份的年度節奏。依照你的本地時間自動更新。",
+        "快速查看今年已經走過多少、還剩多少天，以及 12 個月份的年度節奏與柔和季節背景。依照你的本地時間自動更新。",
     },
     ageCalculator: {
       title: "年齡計算｜精準年齡與生活總天數 | Timiva",
@@ -508,7 +508,6 @@ export const zh: Messages = {
     staticDaysSeparator: " / ",
     daysPassedLabel: "已過天數",
     daysRemainingLabel: "剩餘天數",
-    theme: "主題",
     share: "分享",
     shareTitle: "今年進度 | Timiva",
     copied: "已複製",
@@ -519,11 +518,11 @@ export const zh: Messages = {
     toggleRelatedToolsDrawerAriaLabel: "切換相關工具抽屜",
     about: {
       heading: "關於今年進度",
-      body: "今年進度讓你快速看見今年已經走過多少、還剩多少。頁面會依照裝置的本地時間自動更新，不需要輸入日期或設定目標。",
+      body: "今年進度讓你快速看見今年已經走過多少、還剩多少。頁面會依照裝置的本地時間自動更新，並以季節色彩背景與柔和流動呈現，不需要輸入日期或設定目標。",
     },
     howTo: {
       heading: "如何使用今年進度",
-      body: "打開頁面即可查看今年進度、已過天數與剩餘天數。當月提醒和 12 段月份進度會自動更新。你也可以切換主題，或分享目前的年度進度。",
+      body: "打開頁面即可查看今年進度、已過天數與剩餘天數。當月提醒和 12 段月份進度會自動更新。背景會依照本地日期呈現當季色彩。你也可以分享目前的年度進度。",
     },
     tags: {
       heading: "今年進度標籤",
@@ -555,6 +554,11 @@ export const zh: Messages = {
           question: "可以在手機上使用嗎？",
           answer:
             "可以。手機直式會顯示完整年度資訊；手機橫式會保留主要數字與控制，減少畫面擁擠。",
+        },
+        {
+          question: "背景會隨季節改變嗎？",
+          answer:
+            "會。季節色彩會依照裝置的本地日期呈現，並帶有柔和的流動。若你開啟減少動態效果，背景會保持靜態。",
         },
       ],
     },

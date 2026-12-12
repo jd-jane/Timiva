@@ -1,49 +1,15 @@
-import { DEFAULT_TOOL_THEME, isToolThemeId, type ToolThemeId } from "./toolThemes.ts";
+/**
+ * Year Progress 2.0 B3 — 分享網址不再帶 theme。
+ * 舊 ?theme= 由頁面靜默忽略，不在此解析、寫回或同步到 history。
+ */
 
-export function readThemeSearchParam(search: string): ToolThemeId | null {
-	if (!search) {
-		return null;
-	}
-
-	const params = new URLSearchParams(search.startsWith("?") ? search : `?${search}`);
-	const theme = params.get("theme");
-
-	if (theme === null || theme === "") {
-		return null;
-	}
-
-	return isToolThemeId(theme) ? theme : null;
-}
-
-export function resolveInitialTheme(
-	urlTheme: ToolThemeId | null,
-	storedTheme: ToolThemeId | null,
-): ToolThemeId {
-	if (urlTheme !== null) {
-		return urlTheme;
-	}
-
-	if (storedTheme !== null) {
-		return storedTheme;
-	}
-
-	return DEFAULT_TOOL_THEME;
-}
-
-export function buildThemeShareUrl(
-	origin: string,
-	pathname: string,
-	theme: ToolThemeId,
-): string {
+export function buildYearProgressShareUrl(origin: string, pathname: string): string {
 	const url = new URL(pathname, origin);
 	url.search = "";
 	url.hash = "";
-	url.searchParams.set("theme", theme);
 	return url.toString();
 }
 
-export function buildCurrentThemeUrl(currentUrl: string, theme: ToolThemeId): string {
-	const url = new URL(currentUrl);
-	url.searchParams.set("theme", theme);
-	return `${url.pathname}${url.search}${url.hash}`;
+export function shareUrlHasThemeParam(shareUrl: string): boolean {
+	return new URL(shareUrl).searchParams.has("theme");
 }

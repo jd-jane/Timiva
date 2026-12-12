@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
 > 更新日期：2026-12-12
-> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed**（非正式上線；B3 尚未開始）。Lab checkpoint＝`eb02123`。
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed；B3 Completed**（非正式上線；B4 尚未開始）。Lab checkpoint＝`eb02123`。
 
 ---
 
@@ -31,9 +31,8 @@ Zero-input、full-bleed 的年度進度工具。打開頁面即可看見今年�
 Days passed / days remaining
 12 monthly pill segments
 每月一句提醒（Markdown 遷移完成）
-Theme（含 Mist / 霧光、Forest / 森光及既有 Timiva themes）
-Share（含 theme URL 分享）
-Tool Theme Layer（不修改 BaseLayout / global background）
+Share（2.0 B3：URL 不帶 theme；舊 ?theme= 靜默忽略）
+固定白色系 UI（B3 Completed）
 EN / ZH · About / How to / FAQ / JSON-LD · Related Tools
 B0–B3 standalone QA 完成
 ```
@@ -73,7 +72,9 @@ Lab checkpoint eb02123：春夏秋 Anchor、Winter WRB、B11／17／19／21、Fl
 比較模式仍留在 Lab：Winter 原版、B18、冬春原版、B20、Flow Preview、B12。
 B1：Completed。正式頁靜態季節 Mesh；H Early Dark 單一 CSS mask。
 B2：Completed。Flow Subtle directional ×0.5；80ms 自適應降頻；A／B 暫緩。
-尚未開始：B3 Theme 移除／白色系、B5 Download。非正式上線。
+B3：Completed。Theme 已移除；固定白色系；Share 不帶 theme；Contrast Compare 選 A。
+已知限制：春夏部分白色主結果取樣可低於大字 3:1（非 WCAG 完整判定）。
+尚未開始：B4 QA、B5 Download。非正式上線。
 ```
 
 視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)

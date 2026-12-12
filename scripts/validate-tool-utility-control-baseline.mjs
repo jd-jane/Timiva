@@ -118,8 +118,8 @@ assert(
 	"Event Countdown Share includes .tool-utility-control",
 );
 assert(
-	buttonHasUtilityClass(ypAstro, "data-ypv2-theme-button"),
-	"Year Progress Theme includes .tool-utility-control",
+	!ypAstro.includes("data-ypv2-theme-button"),
+	"Year Progress Theme button is removed",
 );
 assert(
 	buttonHasUtilityClass(ypAstro, "data-ypv2-share-button"),

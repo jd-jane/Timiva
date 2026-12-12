@@ -1,12 +1,11 @@
 /**
- * Validates yearProgressThemeUrl pure helpers.
+ * B3 — Year Progress Share URL 不再帶 theme；舊 ?theme= 靜默忽略。
  * Run: node scripts/validate-year-progress-theme-url.mjs
  */
+import { readFileSync } from "node:fs";
 import {
-	buildCurrentThemeUrl,
-	buildThemeShareUrl,
-	readThemeSearchParam,
-	resolveInitialTheme,
+	buildYearProgressShareUrl,
+	shareUrlHasThemeParam,
 } from "../src/lib/yearProgressThemeUrl.ts";
 
 let passed = 0;
@@ -22,92 +21,57 @@ function assert(condition, message) {
 	console.error(`FAIL: ${message}`);
 }
 
-console.log("validate-year-progress-theme-url");
-
-const validThemes = ["mist", "forest", "aurora", "sunset", "midnight"];
-
-for (const theme of validThemes) {
-	assert(readThemeSearchParam(`?theme=${theme}`) === theme, `?theme=${theme} → ${theme}`);
+function read(relPath) {
+	return readFileSync(new URL(relPath, import.meta.url), "utf8");
 }
 
-assert(readThemeSearchParam("?theme=Forest") === null, "?theme=Forest → null");
-assert(readThemeSearchParam("?theme=FOREST") === null, "?theme=FOREST → null");
-assert(readThemeSearchParam("?theme=blue") === null, "?theme=blue → null");
-assert(readThemeSearchParam("?theme=") === null, "?theme= → null");
-assert(readThemeSearchParam("") === null, "no theme → null");
-assert(
-	readThemeSearchParam("?theme=forest&theme=sunset") === "forest",
-	"duplicate theme uses first URLSearchParams.get() value",
-);
+console.log("validate-year-progress-theme-url");
 
-console.log("URL parsing: pass");
+const enShare = buildYearProgressShareUrl("https://timiva.app", "/en/year-progress/");
+const zhShare = buildYearProgressShareUrl("https://timiva.app", "/zh/year-progress/");
+assert(enShare === "https://timiva.app/en/year-progress/", "EN share URL has no query");
+assert(zhShare === "https://timiva.app/zh/year-progress/", "ZH share URL has no query");
+assert(!shareUrlHasThemeParam(enShare), "EN share URL has no theme param");
+assert(!shareUrlHasThemeParam(zhShare), "ZH share URL has no theme param");
 
-assert(
-	resolveInitialTheme("sunset", "forest") === "sunset",
-	"URL valid > storage valid",
-);
-assert(resolveInitialTheme(null, "forest") === "forest", "storage valid > Mist");
-assert(resolveInitialTheme(null, null) === "mist", "absent URL and storage → mist");
-assert(
-	resolveInitialTheme(null, "sunset") === "sunset",
-	"invalid/absent URL does not block valid storage",
-);
-assert(
-	resolveInitialTheme("forest", null) === "forest",
-	"valid URL without storage → URL theme",
-);
-
-console.log("Initial precedence: pass");
-
-const shareUrl = buildThemeShareUrl(
+const dirtyShare = buildYearProgressShareUrl(
 	"https://timiva.app",
-	"/en/year-progress/",
-	"forest",
+	"/en/year-progress/?theme=forest&utm=1#faq",
 );
 assert(
-	shareUrl === "https://timiva.app/en/year-progress/?theme=forest",
-	"clean Share URL strips unrelated query and hash",
+	dirtyShare === "https://timiva.app/en/year-progress/",
+	"share URL strips theme, unrelated query, and hash",
 );
 
-const mistShareUrl = buildThemeShareUrl("https://timiva.app", "/zh/year-progress/", "mist");
-assert(
-	mistShareUrl === "https://timiva.app/zh/year-progress/?theme=mist",
-	"Mist Share URL includes explicit ?theme=mist",
-);
+console.log("Share URL: pass");
 
-const currentUrl = buildCurrentThemeUrl(
-	"https://timiva.app/en/year-progress/?source=test&theme=forest#faq",
-	"sunset",
-);
-assert(
-	currentUrl === "/en/year-progress/?source=test&theme=sunset#faq",
-	"current URL sync preserves unrelated query and hash",
-);
+const boot = read("../src/scripts/year-progress.ts");
+const astro = read("../src/components/tools/year-progress-v2/YearProgressV2.astro");
+const enPage = read("../src/pages/en/year-progress/index.astro");
+const zhPage = read("../src/pages/zh/year-progress/index.astro");
+const storage = read("../src/lib/yearProgressThemeStorage.ts");
 
-const appendedThemeUrl = buildCurrentThemeUrl(
-	"https://timiva.app/en/year-progress/?source=test#faq",
-	"forest",
-);
+assert(boot.includes("buildYearProgressShareUrl"), "production share uses theme-free helper");
+assert(!boot.includes("buildThemeShareUrl"), "production no longer builds theme share URLs");
+assert(!boot.includes("readYearProgressStoredTheme"), "production does not read theme storage");
+assert(!boot.includes("writeYearProgressStoredTheme"), "production does not write theme storage");
+assert(!boot.includes("localStorage"), "production does not touch localStorage");
+assert(!boot.includes("data-ypv2-theme-button"), "production has no theme button handler");
+assert(!boot.includes("history.replaceState"), "production does not rewrite URL for theme");
+assert(!astro.includes("data-ypv2-theme-button"), "markup has no Theme button");
+assert(!astro.includes("data-tool-theme"), "markup does not set a tool theme");
+assert(!astro.includes("ypv2-theme-bootstrapped"), "markup has no theme bootstrap");
+assert(!astro.includes("localStorage"), "inline boot does not read localStorage");
+assert(!astro.includes("timiva.yearProgress.state"), "markup does not reference theme storage key");
+assert(!enPage.includes("tool-theme-layer.css"), "EN page no longer imports YP theme layer");
+assert(!zhPage.includes("tool-theme-layer.css"), "ZH page no longer imports YP theme layer");
 assert(
-	appendedThemeUrl === "/en/year-progress/?source=test&theme=forest#faq",
-	"missing theme param is appended",
+	storage.includes("removeYearProgressStoredState"),
+	"storage helper still exists but production must not call it",
 );
+assert(!boot.includes("removeYearProgressStoredState"), "production does not clear old storage");
 
-const replacedThemeUrl = buildCurrentThemeUrl(
-	"https://timiva.app/en/year-progress/?theme=mist&source=test",
-	"aurora",
-);
-assert(
-	replacedThemeUrl === "/en/year-progress/?theme=aurora&source=test",
-	"existing theme param is replaced",
-);
-assert(
-	(new URL(`https://timiva.app${replacedThemeUrl}`).search.match(/theme=/g) ?? []).length === 1,
-	"no duplicate theme params after update",
-);
-
-console.log("Current URL sync: pass");
-console.log("Clean Share URL: pass");
+console.log("Ignore-theme contract: pass");
 console.log(`Results: ${passed} passed, ${failed} failed`);
 
 if (failed > 0) {

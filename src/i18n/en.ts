@@ -23,7 +23,7 @@ export const en = {
     yearProgress: {
       title: "Year Progress — See How Much of the Year Has Passed | Timiva",
       description:
-        "See the current year's progress, days passed, days remaining, monthly rhythm, and a calm reminder—automatically based on your local time.",
+        "See the current year's progress, days passed, days remaining, monthly rhythm, and a calm seasonal background—automatically based on your local time.",
     },
     ageCalculator: {
       title: "Age Calculator – Exact Age and Days Lived | Timiva",
@@ -533,7 +533,6 @@ export const en = {
     staticDaysSeparator: " / ",
     daysPassedLabel: "Days passed",
     daysRemainingLabel: "Days remaining",
-    theme: "Theme",
     share: "Share",
     shareTitle: "Year Progress | Timiva",
     copied: "Copied",
@@ -544,11 +543,11 @@ export const en = {
     toggleRelatedToolsDrawerAriaLabel: "Toggle related tools drawer",
     about: {
       heading: "About Year Progress",
-      body: "Year Progress gives you a quiet glance at how much of the current year has passed and how much remains. It updates from your device's local time with no setup required.",
+      body: "Year Progress gives you a quiet glance at how much of the current year has passed and how much remains. It updates from your device's local time, with a seasonal color background and a gentle flowing motion. No setup required.",
     },
     howTo: {
       heading: "How to use Year Progress",
-      body: "Open the page to see the current year percentage, days passed, and days remaining. The monthly note and 12-month progress update automatically. You can also change the theme or share the current progress.",
+      body: "Open the page to see the current year percentage, days passed, and days remaining. The monthly note and 12-month progress update automatically. The background follows the season of your local date. You can share the current progress.",
     },
     tags: {
       heading: "Year Progress tags",
@@ -581,6 +580,11 @@ export const en = {
           question: "Can I use this on mobile?",
           answer:
             "Yes. Mobile portrait shows the full year view, while mobile landscape keeps the primary result and controls compact.",
+        },
+        {
+          question: "Does the background change with the seasons?",
+          answer:
+            "Yes. The seasonal colors follow your device's local date, with a gentle flowing motion. If you prefer reduced motion, the background stays still.",
         },
       ],
     },

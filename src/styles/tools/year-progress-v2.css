@@ -2,6 +2,21 @@
 
 [data-year-progress-v2] {
 	--ypv2-page-backdrop-header-pull: 3.75rem;
+	/* 固定白色系：Primary Result slate-50；次要文字用白色透明度；膠囊沿用既有 0.14／0.58 */
+	--ypv2-result-number: rgb(248 250 252);
+	--ypv2-result-symbol: rgb(248 250 252 / 0.92);
+	--ypv2-secondary-text: rgb(248 250 252 / 0.72);
+	--ypv2-note: rgb(248 250 252 / 0.88);
+	--ypv2-segment-active: rgb(248 250 252 / 0.58);
+	--ypv2-segment-future: rgb(248 250 252 / 0.14);
+	/* 沿用既有 Mist 預設控制項色與互動結構，不另寫一套 Hover／Focus／Active */
+	--ypv2-control-surface: rgb(28 34 46);
+	--ypv2-control-surface-hover: rgb(36 42 56);
+	--ypv2-control-surface-active: rgb(32 38 52);
+	--ypv2-control-border: rgb(148 163 184 / 0.22);
+	--ypv2-control-accent: rgb(148 163 184 / 0.42);
+	--ypv2-control-text: rgb(203 213 225);
+	--ypv2-control-text-hover: rgb(226 232 240);
 	position: relative;
 	background-color: rgb(2 6 23);
 }
@@ -134,172 +149,7 @@
 	z-index: 1;
 }
 
-[data-year-progress-v2][data-tool-theme="mist"] .ypv2-page-theme-backdrop {
-	background-image:
-		radial-gradient(
-			ellipse 140% min(90dvh, 720px) at 50% -4%,
-			var(--tool-theme-glow-top) 0%,
-			transparent 58%
-		),
-		radial-gradient(
-			circle at 88% min(18dvh, 180px),
-			var(--tool-theme-glow-side) 0%,
-			transparent 46%
-		),
-		radial-gradient(
-			circle at 12% min(58dvh, 520px),
-			var(--tool-theme-bg-accent) 0%,
-			transparent 42%
-		),
-		linear-gradient(
-			180deg,
-			var(--tool-theme-page-base) 0,
-			var(--tool-theme-page-mid) min(55dvh, 55vh),
-			var(--tool-theme-page-fade) min(110dvh, 110vh),
-			var(--tool-theme-page-end) min(180dvh, 180vh)
-		),
-		radial-gradient(
-			ellipse 120% min(80dvh, 640px) at 50% min(42dvh, 420px),
-			transparent 52%,
-			var(--tool-theme-bg-vignette) 100%
-		);
-}
-
-[data-year-progress-v2][data-tool-theme="forest"] .ypv2-page-theme-backdrop {
-	background-image:
-		radial-gradient(
-			ellipse 140% min(90dvh, 720px) at 48% -3%,
-			var(--tool-theme-glow-top) 0%,
-			transparent 56%
-		),
-		radial-gradient(
-			circle at 92% min(22dvh, 220px),
-			var(--tool-theme-glow-side) 0%,
-			transparent 44%
-		),
-		radial-gradient(
-			circle at 8% min(60dvh, 540px),
-			var(--tool-theme-bg-accent) 0%,
-			transparent 40%
-		),
-		linear-gradient(
-			180deg,
-			var(--tool-theme-page-base) 0,
-			var(--tool-theme-page-mid) min(55dvh, 55vh),
-			var(--tool-theme-page-fade) min(110dvh, 110vh),
-			var(--tool-theme-page-end) min(180dvh, 180vh)
-		),
-		radial-gradient(
-			ellipse 120% min(80dvh, 640px) at 50% min(44dvh, 440px),
-			transparent 54%,
-			var(--tool-theme-bg-vignette) 100%
-		);
-}
-
-[data-year-progress-v2][data-tool-theme="aurora"] .ypv2-page-theme-backdrop {
-	background-image:
-		radial-gradient(
-			circle at 78% min(6dvh, 60px),
-			var(--tool-theme-glow-side) 0%,
-			transparent 44%
-		),
-		radial-gradient(
-			ellipse 140% min(90dvh, 720px) at 50% -3%,
-			var(--tool-theme-glow-top) 0%,
-			transparent 54%
-		),
-		radial-gradient(
-			circle at 14% min(62dvh, 560px),
-			var(--tool-theme-bg-accent) 0%,
-			transparent 40%
-		),
-		linear-gradient(
-			152deg,
-			var(--tool-theme-bg-band) 0%,
-			transparent min(72dvh, 72vh)
-		),
-		linear-gradient(
-			180deg,
-			var(--tool-theme-page-base) 0,
-			var(--tool-theme-page-mid) min(55dvh, 55vh),
-			var(--tool-theme-page-fade) min(110dvh, 110vh),
-			var(--tool-theme-page-end) min(180dvh, 180vh)
-		),
-		radial-gradient(
-			ellipse 120% min(80dvh, 640px) at 50% min(42dvh, 420px),
-			transparent 52%,
-			var(--tool-theme-bg-vignette) 100%
-		);
-}
-
-[data-year-progress-v2][data-tool-theme="sunset"] .ypv2-page-theme-backdrop {
-	background-image:
-		radial-gradient(
-			circle at 88% min(72dvh, 640px),
-			var(--tool-theme-bg-accent) 0%,
-			transparent 42%
-		),
-		radial-gradient(
-			circle at 76% min(62dvh, 560px),
-			var(--tool-theme-glow-side) 0%,
-			transparent 44%
-		),
-		radial-gradient(
-			circle at 12% min(68dvh, 600px),
-			var(--tool-theme-bg-band) 0%,
-			transparent 38%
-		),
-		radial-gradient(
-			ellipse 140% min(90dvh, 720px) at 50% 0%,
-			var(--tool-theme-glow-top) 0%,
-			transparent 52%
-		),
-		linear-gradient(
-			180deg,
-			var(--tool-theme-page-base) 0,
-			var(--tool-theme-page-mid) min(55dvh, 55vh),
-			var(--tool-theme-page-fade) min(110dvh, 110vh),
-			var(--tool-theme-page-end) min(180dvh, 180vh)
-		),
-		radial-gradient(
-			ellipse 120% min(80dvh, 640px) at 50% min(46dvh, 460px),
-			transparent 50%,
-			var(--tool-theme-bg-vignette) 100%
-		);
-}
-
-[data-year-progress-v2][data-tool-theme="midnight"] .ypv2-page-theme-backdrop {
-	background-image:
-		radial-gradient(
-			circle at 96% min(14dvh, 140px),
-			var(--tool-theme-glow-side) 0%,
-			transparent 30%
-		),
-		radial-gradient(
-			circle at 96% min(68dvh, 600px),
-			var(--tool-theme-bg-accent) 0%,
-			transparent 26%
-		),
-		radial-gradient(
-			ellipse 140% min(90dvh, 720px) at 50% -2%,
-			var(--tool-theme-glow-top) 0%,
-			transparent 48%
-		),
-		linear-gradient(
-			180deg,
-			var(--tool-theme-page-base) 0,
-			var(--tool-theme-page-mid) min(55dvh, 55vh),
-			var(--tool-theme-page-fade) min(110dvh, 110vh),
-			var(--tool-theme-page-end) min(180dvh, 180vh)
-		),
-		radial-gradient(
-			ellipse 120% min(80dvh, 640px) at 50% min(44dvh, 440px),
-			transparent 48%,
-			var(--tool-theme-bg-vignette) 100%
-		);
-}
-
-/* Mesh 就緒後關掉 Theme 漸層，避免蓋住季節背景；失敗時保留 Theme／深色底 */
+/* Canvas 失敗時沿用頁面深色底 rgb(2 6 23)，不再套 Theme 漸層 */
 [data-year-progress-v2][data-ypv2-mesh="ready"] .ypv2-page-theme-backdrop {
 	background-image: none;
 }
@@ -312,6 +162,7 @@
 [data-year-progress-v2] .ypv2-year-headline {
 	margin-top: 1.5rem;
 	min-height: 1.125rem;
+	color: var(--ypv2-secondary-text);
 }
 
 [data-year-progress-v2] .ypv2-noscript-notice {
@@ -335,7 +186,7 @@
 [data-year-progress-v2] .ypv2-percent-value {
 	font-size: clamp(3.5rem, 16vw, 6.25rem);
 	line-height: 1;
-	color: var(--tool-theme-result-number);
+	color: var(--ypv2-result-number);
 }
 
 [data-year-progress-v2] .ypv2-percent-symbol {
@@ -343,7 +194,7 @@
 	line-height: 1;
 	margin-inline-start: 0.02em;
 	transform: translateY(-0.06em);
-	color: var(--tool-theme-result-symbol);
+	color: var(--ypv2-result-symbol);
 }
 
 [data-year-progress-v2] .ypv2-days-row {
@@ -352,6 +203,7 @@
 	min-height: 1.125rem;
 	text-align: center;
 	white-space: nowrap;
+	color: var(--ypv2-secondary-text);
 }
 
 [data-year-progress-v2] .ypv2-days-separator {
@@ -380,7 +232,7 @@
 	min-height: 1.375rem;
 	font-size: 0.875rem;
 	line-height: 1.55;
-	color: var(--tool-theme-note);
+	color: var(--ypv2-note);
 	text-wrap: balance;
 }
 
@@ -399,7 +251,7 @@
 	height: 0.4375rem;
 	border-radius: 9999px;
 	overflow: hidden;
-	background-color: var(--tool-theme-segment-future);
+	background-color: var(--ypv2-segment-future);
 }
 
 [data-year-progress-v2] .ypv2-segment-fill {
@@ -407,7 +259,7 @@
 	height: 100%;
 	width: 0;
 	border-radius: inherit;
-	background-color: var(--tool-theme-segment-active);
+	background-color: var(--ypv2-segment-active);
 }
 
 [data-year-progress-v2][data-ypv2-hydrated="true"] .ypv2-segment-fill {
@@ -420,29 +272,29 @@
 }
 
 [data-year-progress-v2] .tool-utility-control {
-	border: 1px solid var(--tool-theme-control-border);
-	background-color: var(--tool-theme-control-surface);
-	color: var(--tool-theme-control-text);
+	border: 1px solid var(--ypv2-control-border);
+	background-color: var(--ypv2-control-surface);
+	color: var(--ypv2-control-text);
 }
 
 [data-year-progress-v2] .tool-utility-control:focus-visible {
-	outline: 2px solid var(--tool-theme-control-accent);
+	outline: 2px solid var(--ypv2-control-accent);
 	outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
 	[data-year-progress-v2] .tool-utility-control:hover {
-		border-color: var(--tool-theme-control-accent);
-		background-color: var(--tool-theme-control-surface-hover);
-		color: var(--tool-theme-control-text-hover);
+		border-color: var(--ypv2-control-accent);
+		background-color: var(--ypv2-control-surface-hover);
+		color: var(--ypv2-control-text-hover);
 	}
 }
 
 @media (hover: none) {
 	[data-year-progress-v2] .tool-utility-control:active {
-		border-color: var(--tool-theme-control-accent);
-		background-color: var(--tool-theme-control-surface-active);
-		color: var(--tool-theme-control-text-hover);
+		border-color: var(--ypv2-control-accent);
+		background-color: var(--ypv2-control-surface-active);
+		color: var(--ypv2-control-text-hover);
 	}
 }
 
@@ -591,7 +443,7 @@
 		line-height: 1.55;
 		white-space: normal;
 		text-wrap: pretty;
-		color: var(--tool-theme-note);
+		color: var(--ypv2-note);
 	}
 
 	[data-year-progress-v2] .ypv2-segments {
@@ -622,7 +474,6 @@
 		-webkit-tap-highlight-color: transparent;
 	}
 
-	[data-year-progress-v2] [data-ypv2-theme-button]::after,
 	[data-year-progress-v2] [data-ypv2-share-button]::after {
 		content: "";
 		position: absolute;

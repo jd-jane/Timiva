@@ -1,25 +1,10 @@
 import { calculateYearProgress } from "../lib/yearProgressMath";
-import {
-	readYearProgressStoredTheme,
-	writeYearProgressStoredTheme,
-	YEAR_PROGRESS_STORAGE_KEY,
-} from "../lib/yearProgressThemeStorage";
-import {
-	buildCurrentThemeUrl,
-	buildThemeShareUrl,
-	readThemeSearchParam,
-	resolveInitialTheme,
-} from "../lib/yearProgressThemeUrl";
+import { buildYearProgressShareUrl } from "../lib/yearProgressThemeUrl";
 import {
 	getYearProgressMonthlyNote,
 	resolveYearProgressNotes,
 	type YearProgressMonthlyNotesRegistry,
 } from "../lib/yearProgressMonthlyNotes";
-import {
-	getNextToolTheme,
-	normalizeToolTheme,
-	type ToolThemeId,
-} from "../lib/toolThemes";
 import {
 	FLOW_FRAME_MS_DIR,
 	flowFrameDeltaSec,
@@ -56,7 +41,6 @@ type YearProgressClientI18n = {
 };
 
 const initializedRoots = new WeakSet<HTMLElement>();
-const themeBoundRoots = new WeakSet<HTMLElement>();
 const shareBoundRoots = new WeakSet<HTMLElement>();
 const meshSessions = new Map<HTMLElement, MeshFlowSession>();
 let globalListenersAttached = false;
@@ -66,19 +50,6 @@ let meshResizeTimer = 0;
 let reducedQuery: MediaQueryList | null = null;
 
 const SHARE_FEEDBACK_MS = 1200;
-
-function getStorageKey(root: HTMLElement): string {
-	const key = root.dataset.ypv2StorageKey?.trim();
-	return key && key.length > 0 ? key : YEAR_PROGRESS_STORAGE_KEY;
-}
-
-function readStoredTheme(storageKey: string): ToolThemeId {
-	return readYearProgressStoredTheme(storageKey);
-}
-
-function writeStoredTheme(storageKey: string, theme: ToolThemeId): void {
-	writeYearProgressStoredTheme(storageKey, theme);
-}
 
 function fillTemplate(template: string, values: Record<string, string | number>): string {
 	return template.replace(/\{(\w+)\}/g, (_, key: string) => {
@@ -453,36 +424,6 @@ function attachGlobalListeners(): void {
 	}
 }
 
-function getRootTheme(root: HTMLElement): ToolThemeId {
-	return normalizeToolTheme(root.dataset.toolTheme);
-}
-
-function applyRootTheme(root: HTMLElement, theme: ToolThemeId): void {
-	root.dataset.toolTheme = theme;
-}
-
-function resolveRootInitialTheme(storageKey: string): ToolThemeId {
-	const urlTheme = readThemeSearchParam(window.location.search);
-	const storedTheme = readStoredTheme(storageKey);
-	return resolveInitialTheme(urlTheme, storedTheme);
-}
-
-function applyInitialThemeIfNeeded(root: HTMLElement, storageKey: string): ToolThemeId {
-	const initialTheme = resolveRootInitialTheme(storageKey);
-	const bootstrapped = root.dataset.ypv2ThemeBootstrapped === "true";
-
-	if (bootstrapped && getRootTheme(root) === initialTheme) {
-		return initialTheme;
-	}
-
-	applyRootTheme(root, initialTheme);
-	return initialTheme;
-}
-
-function syncThemeUrl(theme: ToolThemeId): void {
-	history.replaceState(null, "", buildCurrentThemeUrl(window.location.href, theme));
-}
-
 function canUseWebShare(): boolean {
 	return typeof navigator.share === "function" && window.isSecureContext;
 }
@@ -521,23 +462,6 @@ function showShareButtonFeedback(
 	}, SHARE_FEEDBACK_MS);
 }
 
-function bindThemeButton(root: HTMLElement, storageKey: string): void {
-	if (themeBoundRoots.has(root)) return;
-
-	const themeButton = root.querySelector<HTMLButtonElement>("[data-ypv2-theme-button]");
-	if (!themeButton) return;
-
-	themeBoundRoots.add(root);
-
-	themeButton.addEventListener("click", (event) => {
-		event.preventDefault();
-		const nextTheme = getNextToolTheme(getRootTheme(root));
-		applyRootTheme(root, nextTheme);
-		writeStoredTheme(storageKey, nextTheme);
-		syncThemeUrl(nextTheme);
-	});
-}
-
 function bindShareButton(root: HTMLElement, i18n: YearProgressClientI18n): void {
 	if (shareBoundRoots.has(root)) return;
 
@@ -550,11 +474,9 @@ function bindShareButton(root: HTMLElement, i18n: YearProgressClientI18n): void 
 	shareButton.addEventListener("click", async (event) => {
 		event.preventDefault();
 
-		const activeTheme = getRootTheme(root);
-		const shareUrl = buildThemeShareUrl(
+		const shareUrl = buildYearProgressShareUrl(
 			window.location.origin,
 			window.location.pathname,
-			activeTheme,
 		);
 
 		if (canUseWebShare()) {
@@ -592,16 +514,14 @@ function bindShareButton(root: HTMLElement, i18n: YearProgressClientI18n): void 
 	});
 }
 
-function initYearProgressRoot(root: HTMLElement, storageKey: string): void {
+function initYearProgressRoot(root: HTMLElement): void {
 	if (initializedRoots.has(root)) return;
 
 	const i18n = parseClientI18n(root);
 	if (!i18n) return;
 
 	initializedRoots.add(root);
-	applyInitialThemeIfNeeded(root, storageKey);
 	renderYearProgressRoot(root);
-	bindThemeButton(root, storageKey);
 	bindShareButton(root, i18n);
 	attachGlobalListeners();
 	scheduleMidnightRefresh();
@@ -609,8 +529,7 @@ function initYearProgressRoot(root: HTMLElement, storageKey: string): void {
 
 export function initYearProgress(): void {
 	document.querySelectorAll<HTMLElement>("[data-year-progress-v2]").forEach((root) => {
-		const storageKey = getStorageKey(root);
-		initYearProgressRoot(root, storageKey);
+		initYearProgressRoot(root);
 	});
 }
 
