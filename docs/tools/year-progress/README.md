@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
 > 更新日期：2026-12-12
-> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed；B3 Completed**（非正式上線；B4 尚未開始）。Lab checkpoint＝`eb02123`。
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed；B3 Completed；B4 Completed**（非正式上線；B5／B6 尚未開始）。Lab checkpoint＝`eb02123`。
 
 ---
 
@@ -73,8 +73,11 @@ Lab checkpoint eb02123：春夏秋 Anchor、Winter WRB、B11／17／19／21、Fl
 B1：Completed。正式頁靜態季節 Mesh；H Early Dark 單一 CSS mask。
 B2：Completed。Flow Subtle directional ×0.5；80ms 自適應降頻；A／B 暫緩。
 B3：Completed。Theme 已移除；固定白色系；Share 不帶 theme；Contrast Compare 選 A。
-已知限制：春夏部分白色主結果取樣可低於大字 3:1（非 WCAG 完整判定）。
-尚未開始：B4 QA、B5 Download。非正式上線。
+B4：Completed。Owner Browser Review PASS。
+  Share 對齊 Event Countdown 線框；Mobile Landscape 已加 hover: none。
+已知限制：春夏部分白色主結果取樣可低於 3:1（非 WCAG 完整判定）；
+  HTTPS Web Share 未實測；跨午夜／長時間停留未完整實時測試。
+尚未開始：B5 Download。非正式上線。
 ```
 
 視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)

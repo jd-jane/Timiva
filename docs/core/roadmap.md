@@ -114,7 +114,7 @@ Link integration: Complete
 Production: Deployed on timiva.app
 ```
 
-Year Progress 2.0 為 **Next**：B1 Completed；B2 Completed；B3 Completed（尚未 push／deploy），**不屬 V1.6 scope**。B4–B6 尚未開始。視覺基準見 [`docs/tools/year-progress/canvas-season-lab.md`](../tools/year-progress/canvas-season-lab.md)。
+Year Progress 2.0 為 **Next**：B1 Completed；B2 Completed；B3 Completed；B4 Completed（尚未 push／deploy），**不屬 V1.6 scope**。B5／B6 尚未開始。視覺基準見 [`docs/tools/year-progress/canvas-season-lab.md`](../tools/year-progress/canvas-season-lab.md)。
 
 ---
 
@@ -225,7 +225,7 @@ V1.6 完成後正式順序：
 ```text
 1. Timiva Search／Index 全站總檢 — Completed
 2. Search Strategy Decision Gate — Completed
-3. Year Progress 2.0 — B4 尚未開始（B3 Completed；等待 Owner 授權）
+3. Year Progress 2.0 — B5 尚未開始（B4 Completed；等待 Owner 授權）
 4. Homepage Visual／Motion Refresh — after Year Progress 2.0 production integration
 5. 後續產品階段依既有 Roadmap 規劃
 SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
@@ -318,7 +318,7 @@ Search Strategy Decision Gate: Completed
 Date Range ZH／EN First SEO Optimize: Production Deployed（HEAD：268c11c）
 Repo production HEAD: 2496a96
 V1 SEO technical closeout: complete
-Current Next Action: Year Progress 2.0 B4 尚未開始（B3 Completed；等待 Owner 授權）
+Current Next Action: Year Progress 2.0 B5 尚未開始（B4 Completed；等待 Owner 授權）
 ```
 
 Post–Year Progress optional follow-up:
@@ -363,8 +363,8 @@ Pet Age：deferred
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（HEAD：268c11c）
-Current Next Action：Year Progress 2.0 B4 尚未開始（B3 Completed；等待 Owner 授權）
+Current Next Action：Year Progress 2.0 B5 尚未開始（B4 Completed；等待 Owner 授權）
 Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤，非 Year Progress 2.0 前置阻擋
-B1 Completed。B2 Completed。B3 Completed。Year Progress 2.0 尚未完成、尚未上線。
+B1 Completed。B2 Completed。B3 Completed。B4 Completed。Year Progress 2.0 尚未完成、尚未上線。
 ```

@@ -223,6 +223,20 @@ assert(
 	"Year Progress has no transition on .ypv2-control-btn blocks",
 );
 
+const ypCssNoComments = stripComments(ypCss);
+assert(
+	/@media\s*\(\s*orientation:\s*landscape\s*\)\s+and\s*\(\s*max-height:\s*700px\s*\)\s+and\s*\(\s*max-width:\s*1200px\s*\)\s+and\s*\(\s*hover:\s*none\s*\)/.test(
+		ypCssNoComments,
+	),
+	"Year Progress Mobile Landscape compact includes hover: none",
+);
+assert(
+	!/@media\s*\(\s*orientation:\s*landscape\s*\)\s+and\s*\(\s*max-height:\s*700px\s*\)\s+and\s*\(\s*max-width:\s*1200px\s*\)\s*\{/.test(
+		ypCssNoComments,
+	),
+	"Year Progress has no bare landscape+700+1200 compact rule",
+);
+
 assert(
 	!ecCss.includes("preview-tool-control-btn") ||
 		!/\[data-event-countdown-v2\][^{]*\.preview-tool-control-btn[^{]*\{[^}]*\btransition(?:-[a-z]+)?\s*:/s.test(

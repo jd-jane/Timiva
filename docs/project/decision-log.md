@@ -5,6 +5,154 @@
 
 ---
 
+## 2026-12-12 — Year Progress 2.0 B4 Regression QA Completed
+
+### 背景
+
+```text
+B1／B2／B3 checkpoints 完整：99976b7／eb8ac46／37ab564。
+B4 技術 QA、Targeted Agent Review、Design Assistant Gate
+均 PASS with notes。
+Owner Final Browser Review PASS。
+```
+
+### 決策
+
+```text
+B4 Full Regression QA＝Completed。
+Implementation／Regression＝PASS with notes。
+Validators／Build＝PASS；另有已知全站 validator failure。
+Targeted Agent Review＝PASS with notes。
+Design Assistant Gate＝PASS with notes（Share 線框＋RWD 兩項）。
+Owner Browser Review＝PASS。
+
+B4 兩項 Targeted Fix 納入本 checkpoint：
+1. Share 對齊 Event Countdown 線框基準
+   （Default bg-white/5 · border-white/10；Desktop 44px；
+    Mobile Landscape 32px；單顆置中；URL 不含 theme）。
+2. Mobile Landscape compact 增加 hover: none
+   （layout-system §6.0.3；寬桌面低高度維持 Desktop；
+    真機橫式維持 compact；直式不變）。
+
+已知限制（non-blocking，不得寫成已通過）：
+- 春夏白色主結果部分取樣低於 3:1；Owner Visual Acceptance PASS；
+  不可宣稱 WCAG AA 完整通過。
+- validate-preview-indexability sitemap count expected 18 / actual 36
+  （全站既有問題；B4 不處理）。
+- HTTPS 原生 Web Share 尚未實際驗證。
+- 跨午夜 hidden／visible、長時間停留尚未完整實時測試。
+
+B5 Download Image 尚未開始。
+B6 尚未開始。
+Year Progress 2.0 尚未完成、尚未正式上線。
+本 checkpoint 不 push、不 deploy。
+```
+
+### 依據
+
+```text
+B4 Final Closeout & Checkpoint
+Owner Final Browser Review PASS
+  （手機直式／橫式、Share 線框、寬桌面低高度 RWD）
+docs/tools/year-progress/product-spec.md §3A／§21 B4
+local-docs/reports/year-progress/b4-regression-qa.md
+```
+
+---
+
+## 2026-12-12 — Year Progress Mobile Landscape 對齊 §6.0.3 hover: none
+
+### 背景
+
+```text
+Owner B4 Browser Review：寬桌面高度約 700px 以下時，
+Year Progress 誤進手機橫式精簡版面（百分比縮小、月誌／膠囊隱藏、Share 32px）。
+原因是 tool-local compact MQ 使用 bare
+orientation + max-height:700 + max-width:1200，缺少 hover: none。
+```
+
+### 決策
+
+```text
+Year Progress 精簡 compact 改用 Timiva 已確認的 Mobile Landscape gate：
+orientation:landscape + max-height:700px + max-width:1200px + hover: none。
+對齊 Date Range V2／layout-system §6.0.3；不新增工具專屬 breakpoint。
+寬桌面短高度維持 Desktop；允許捲動，不隱藏內容。
+真機 hover:none 橫式維持既有精簡。
+B4 仍等待 Owner Browser Review；尚未 Completed。
+```
+
+### 依據
+
+```text
+Owner B4 Targeted Fix｜Wide Desktop / Short Viewport RWD
+docs/standards/layout-system.md §6.0.3
+Date Range V2 canonical landscape MQ
+```
+
+---
+
+## 2026-12-12 — Year Progress Share 對齊 Event Countdown 線框膠囊
+
+### 背景
+
+```text
+Owner B4 Browser Review：Share 仍有深色填色。
+來源是 B3 留下的 Mist tool-local tokens，不是共用 baseline。
+```
+
+### 決策
+
+```text
+Year Progress Share 採用 Event Countdown 已確認的線框膠囊視覺。
+Default：border-white/10 · bg-white/5 · text-slate-300 · backdrop-blur-sm。
+Hover／Focus-visible 使用與 Event Countdown 相同的色值。
+不複製 Event Countdown 全部 tool-local CSS。
+不修改 shared Utility Capsule baseline。
+保留 Year Progress 單顆置中與既有尺寸／橫式 compact 幾何。
+B4 仍等待 Owner Browser Review；尚未 Completed。
+```
+
+### 依據
+
+```text
+Owner B4 Targeted Fix｜Share Button Visual Baseline Alignment
+```
+
+---
+
+## 2026-12-12 — Year Progress 2.0 B4 Full Regression QA submitted for Owner Browser Review
+
+### 背景
+
+```text
+B1／B2／B3 checkpoints 完整：99976b7／eb8ac46／37ab564。
+Owner 授權開始 B4。B4 是 QA，不是新功能。
+```
+
+### 決策
+
+```text
+B4 技術 QA 完成，無 blocking issue。
+尚未標記 B4 Completed。尚未建立 B4 checkpoint。
+提交 Owner Final Browser Review。
+本輪不改產品規格；不暗化、不補季節文字配色、不採用 Contrast Compare B。
+已知限制維持：春夏部分白色主結果取樣可低於大字 3:1；非 WCAG AA 宣稱。
+既有 validate-preview-indexability sitemap URL count 18 vs 36
+  為全站歷史問題，B4 不修正。
+B5／B6 尚未開始。不 commit／不 push／不 deploy。
+```
+
+### 依據
+
+```text
+B4 Full Regression QA
+local-docs/reports/year-progress/b4-regression-qa.md
+docs/tools/year-progress/product-spec.md §3A／§21 B4
+```
+
+---
+
 ## 2026-12-12 — Year Progress 2.0 B3 Theme Removal & Fixed White UI Completed
 
 ### 背景

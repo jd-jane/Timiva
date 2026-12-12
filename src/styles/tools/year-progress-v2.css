@@ -9,14 +9,6 @@
 	--ypv2-note: rgb(248 250 252 / 0.88);
 	--ypv2-segment-active: rgb(248 250 252 / 0.58);
 	--ypv2-segment-future: rgb(248 250 252 / 0.14);
-	/* 沿用既有 Mist 預設控制項色與互動結構，不另寫一套 Hover／Focus／Active */
-	--ypv2-control-surface: rgb(28 34 46);
-	--ypv2-control-surface-hover: rgb(36 42 56);
-	--ypv2-control-surface-active: rgb(32 38 52);
-	--ypv2-control-border: rgb(148 163 184 / 0.22);
-	--ypv2-control-accent: rgb(148 163 184 / 0.42);
-	--ypv2-control-text: rgb(203 213 225);
-	--ypv2-control-text-hover: rgb(226 232 240);
 	position: relative;
 	background-color: rgb(2 6 23);
 }
@@ -271,30 +263,17 @@
 	margin-top: 2rem;
 }
 
-[data-year-progress-v2] .tool-utility-control {
-	border: 1px solid var(--ypv2-control-border);
-	background-color: var(--ypv2-control-surface);
-	color: var(--ypv2-control-text);
-}
-
+/* Share 視覺對齊 Event Countdown 已確認線框膠囊；Default 由既有 Tailwind shell 負責 */
 [data-year-progress-v2] .tool-utility-control:focus-visible {
-	outline: 2px solid var(--ypv2-control-accent);
+	outline: 2px solid rgb(255 255 255 / 0.45);
 	outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
 	[data-year-progress-v2] .tool-utility-control:hover {
-		border-color: var(--ypv2-control-accent);
-		background-color: var(--ypv2-control-surface-hover);
-		color: var(--ypv2-control-text-hover);
-	}
-}
-
-@media (hover: none) {
-	[data-year-progress-v2] .tool-utility-control:active {
-		border-color: var(--ypv2-control-accent);
-		background-color: var(--ypv2-control-surface-active);
-		color: var(--ypv2-control-text-hover);
+		background-color: rgb(255 255 255 / 0.1);
+		border-color: rgb(255 255 255 / 0.22);
+		color: rgb(255 255 255 / 0.96);
 	}
 }
 
@@ -482,8 +461,9 @@
 	}
 }
 
-/* Mobile landscape — compact; hide note and segments */
-@media (orientation: landscape) and (max-height: 700px) and (max-width: 1200px) {
+/* Mobile landscape — compact; hide note and segments.
+   必須含 hover: none；不得以 bare landscape／short height 誤切 Desktop。 */
+@media (orientation: landscape) and (max-height: 700px) and (max-width: 1200px) and (hover: none) {
 	[data-year-progress-v2] .preview-tool-first-screen {
 		place-items: center;
 	}

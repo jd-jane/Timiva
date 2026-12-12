@@ -2,7 +2,7 @@
 
 > 用途：每次開新討論串、給 Cursor 任務、或請 ChatGPT 判斷專案狀態時的主要事實來源。
 > 更新日期：2026-12-12
-> 狀態來源：**V1.5 Search Foundation＝closed／Production Complete。V1.6 Taiwan Local Tools＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN 第一輪 SEO Optimize＝**Production Deployed**（commit：`268c11c`）。Home Featured 維持 4 張（不含 TALC／TYAR）。Pet Age＝deferred。**Year Progress 2.0＝B1 Completed；B2 Completed；B3 Completed**（非正式上線；Lab checkpoint `eb02123`；B4 尚未開始）。首頁視覺與動態改版仍在 Year Progress 2.0 正式整合之後。origin/main＝`2496a96`。
+> 狀態來源：**V1.5 Search Foundation＝closed／Production Complete。V1.6 Taiwan Local Tools＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN 第一輪 SEO Optimize＝**Production Deployed**（commit：`268c11c`）。Home Featured 維持 4 張（不含 TALC／TYAR）。Pet Age＝deferred。**Year Progress 2.0＝B1 Completed；B2 Completed；B3 Completed；B4 Completed**（非正式上線；Lab checkpoint `eb02123`；B5／B6 尚未開始）。首頁視覺與動態改版仍在 Year Progress 2.0 正式整合之後。origin/main＝`2496a96`。
 ---
 
 ## 1. Project snapshot
@@ -20,7 +20,7 @@
 | Business model | Search traffic + future Google AdSense |
 | Maintenance direction | Pure frontend first, low maintenance |
 | Owner phase | Phase A：Owner 主導確認期 |
-| Current session status | **V1.5／V1.6＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN First SEO Optimize＝**Production Deployed**（`268c11c`）。**Year Progress 2.0＝B1 Completed；B2 Completed；B3 Completed**。Home Featured 維持 4 張。Pet Age：deferred。 |
+| Current session status | **V1.5／V1.6＝closed／Production Complete。** Search／Index 全站總檢＝**Completed**。Search Strategy Decision Gate＝**Completed**。Date Range ZH／EN First SEO Optimize＝**Production Deployed**（`268c11c`）。**Year Progress 2.0＝B1 Completed；B2 Completed；B3 Completed；B4 Completed**。Home Featured 維持 4 張。Pet Age：deferred。 |
 
 ### 1.1 Current work tracks（2026-08-05）
 
@@ -191,7 +191,7 @@ V1.6 scope（固定兩支；皆已 deployed）：
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（268c11c）
-Current Next Action：Year Progress 2.0 B4 尚未開始（B3 Completed；等待 Owner 授權；非正式上線）
+Current Next Action：Year Progress 2.0 B5 尚未開始（B4 Completed；等待 Owner 授權；非正式上線）
 Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤（建議 2026-11-20、2026-12-18）；非 Year Progress 2.0 前置阻擋
 Repo production HEAD／origin/main：2496a96
@@ -344,7 +344,7 @@ V1.5 Search Foundation：Production Complete／closed（含 Lunar）
 V1.6 Taiwan Local Tools：closed／Production Complete
 TALC／特休天數試算：Production Complete／Deployed（HEAD：e1d0634；Owner Production QA＝PASS）
 TYAR／台灣年歲對照：Production Complete／Deployed（HEAD：47f3c3d；Link Integration：c84cc81；Owner Production Smoke QA＝PASS）
-Current Next Action：Year Progress 2.0 B4 尚未開始（B3 Completed；等待 Owner 授權；非正式上線）
+Current Next Action：Year Progress 2.0 B5 尚未開始（B4 Completed；等待 Owner 授權；非正式上線）
 Pet Age Calculator：deferred（不屬於 V1.5；不移入 V1.6）
 Date Calculator／日期加減計算：已正式上線（當次 Production HEAD：df2d82b）；catalog available:true；Home Featured 不含 DC
   Desktop Calendar＝popover-compact
@@ -587,7 +587,7 @@ Cloudflare Pages 線上驗收：通過
 ## 6. Year Progress current status
 
 **V2 正式頁：實作完成 · 站內連結整合完成 · 已部署。**
-**Year Progress 2.0：B1 Completed。B2 Completed。B3 Completed。非正式上線。B4 尚未開始。**
+**Year Progress 2.0：B1 Completed。B2 Completed。B3 Completed。B4 Completed。非正式上線。B5／B6 尚未開始。**
 
 Routes:
 
@@ -605,6 +605,8 @@ f39f8bc — feat: add Year Progress V2
 2.0 Lab checkpoint · Winter WRB＋冬春 B21＋Flow Subtle＝Lab 候選（非正式上線）
 B1 checkpoint：99976b7 feat: complete Year Progress 2.0 static mesh integration
 B2 checkpoint：eb8ac46 feat: complete Year Progress 2.0 subtle flow
+B3 checkpoint：37ab564 feat: complete Year Progress 2.0 fixed white UI
+B4 checkpoint：本 commit — fix: complete Year Progress 2.0 B4 regression QA
 ```
 
 Current status:
@@ -626,8 +628,17 @@ B3：Completed（Implementation／Validators／Build／Design Assistant Gate PAS
   Theme 移除；固定白色系；Share 不帶 theme；單顆 Share 過渡接受
   Contrast Compare 選 A；不採用局部 Canvas 暗化
   已知限制：春夏部分白色主結果取樣可低於大字 3:1（非 WCAG 完整判定）
+B4：Completed（Implementation／Regression PASS with notes／
+  Validators／Build PASS with known site-wide validator failure／
+  Targeted Agent Review PASS with notes／
+  Design Assistant Gate PASS with notes／Owner Browser Review PASS）
+  Share 對齊 Event Countdown 線框基準（Desktop 44px／Landscape 32px）
+  Mobile Landscape compact 增加 hover: none（§6.0.3）
+  已知限制：春夏部分白色主結果取樣可低於 3:1（非 WCAG 完整判定）；
+    preview-indexability sitemap 18 vs 36（全站既有）；
+    HTTPS Web Share 未實測；跨午夜／長時間停留未完整實時測試
 目標：當天 Mesh、Flow Subtle 自動播放、白色系 UI、移除 Theme、Download Image（B5）
-正式頁 Canvas：B1／B2／B3 完成 · 尚未 push／deploy
+正式頁 Canvas：B1／B2／B3／B4 完成 · 尚未 push／deploy
 ```
 
 Core MVP（現行 production）：
@@ -640,7 +651,7 @@ Share · EN / ZH · About / How to / FAQ / JSON-LD / Related Tools
 ```
 
 2.0 目標（B0 已確認）：當天季節 Mesh、Flow Subtle 自動播放、固定白色系、移除 Theme、Share 不帶 theme、Download Image（B5）
-B1 Completed。B2 Completed。B3 Completed。B4–B6 尚未開始。Year Progress 2.0 尚未完成。
+B1 Completed。B2 Completed。B3 Completed。B4 Completed。B5／B6 尚未開始。Year Progress 2.0 尚未完成。
 
 Primary specification:
 
@@ -664,8 +675,8 @@ Protected boundary:
 Tool Theme Layer is tool-specific
 Do not modify BaseLayout or global background
 Do not refactor Event Countdown themes in unrelated tasks
-Do not start B4 until Owner authorizes
-Do not mark Year Progress 2.0 as launched from B0、B1、B2、B3 or the Lab checkpoint
+Do not start B5／B6 until Owner authorizes
+Do not mark Year Progress 2.0 as launched from B0、B1、B2、B3、B4 or the Lab checkpoint
 ```
 
 ---
@@ -1425,7 +1436,7 @@ Do not push / deploy without Owner confirmation
 ## 17. Current active next step
 
 ```text
-Current Next Action：Year Progress 2.0 B4 尚未開始（B3 Completed；等待 Owner 授權；非正式上線）
+Current Next Action：Year Progress 2.0 B5 尚未開始（B4 Completed；等待 Owner 授權；非正式上線）
 Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
 SEO 觀察：獨立追蹤（建議 2026-11-20、2026-12-18）；非 Year Progress 2.0 前置阻擋
 
@@ -1481,7 +1492,7 @@ Pet Age：deferred
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（268c11c）
-Current Next Action：Year Progress 2.0 B4 尚未開始（B3 Completed；等待 Owner 授權；非正式上線）
+Current Next Action：Year Progress 2.0 B5 尚未開始（B4 Completed；等待 Owner 授權；非正式上線）
 Production HEAD／origin/main：268c11c
 ```
 
@@ -1509,7 +1520,7 @@ Phase A：重大變更、deploy 或 locked components 修改仍需 Owner 明確�
 Recommended order:
 
 ```text
-1. Year Progress 2.0 — B4 尚未開始（B3 Completed；等待 Owner 授權；非正式上線）
+1. Year Progress 2.0 — B5 尚未開始（B4 Completed；等待 Owner 授權；非正式上線）
 2. Homepage Visual／Motion Refresh
 3. 後續產品階段依既有 Roadmap 規劃
 （V1.5 closed · V1.6 closed／Production Complete · TALC＋TYAR deployed）
@@ -1622,7 +1633,7 @@ Timiva V1 已在正式網域 https://timiva.app 提供服務。
 **V1.6 Taiwan Local Tools＝closed／Production Complete。**
 **Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。**
 Date Range ZH／EN First SEO Optimize＝Production Deployed（`268c11c`）。
-Pet Age：deferred。Year Progress 2.0＝B1 Completed；B2 Completed；B3 Completed（非正式上線；B4 尚未開始）。首頁視覺與動態改版在 Year Progress 2.0 正式整合之後。
+Pet Age：deferred。Year Progress 2.0＝B1 Completed；B2 Completed；B3 Completed；B4 Completed（非正式上線；B5／B6 尚未開始）。首頁視覺與動態改版在 Year Progress 2.0 正式整合之後。
 Repo production HEAD／origin/main：`268c11c`。
 GA4 privacy-first Basic Consent 已在 timiva.app 驗證通過。
 V1 SEO technical closeout 已完成（Batch 1–3 production PASS；docs `c5c0a22`）。

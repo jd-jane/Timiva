@@ -176,8 +176,8 @@ V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress
 |---|---|
 | **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
 | **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
-| **2.0 目標** | 本節；B1／B2／B3 已接入正式頁 |
-| **尚未實作** | Download Image、正式 QA／部署；B4 尚未開始 |
+| **2.0 目標** | 本節；B1／B2／B3／B4 已接入正式頁 |
+| **尚未實作** | Download Image（B5）、部署（B6）；B4 Completed |
 
 ### 四季 Canvas Mesh
 
@@ -1365,7 +1365,9 @@ B0 規格與計畫：本節（Owner 已確認）
 B1 靜態 Mesh＋H Early Dark：Completed
 B2 Flow Subtle：Completed
 B3 Theme Removal & Fixed White UI：Completed
-B4–B6：尚未開始
+B4 Full Regression QA：Completed（Owner Browser Review PASS）
+B5 Download Image：尚未開始
+B6：尚未開始
 push／deploy：未授權
 Year Progress 2.0 尚未完成、尚未上線
 ```
