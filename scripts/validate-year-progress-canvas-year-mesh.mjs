@@ -513,6 +513,12 @@ assertRgbMatch(sampleDate(d(2026, 6, 3)), jul3Mix, "50% date still matches Batch
 		maxDelta(b21Paused, b21Subtle) <= maxDelta(b21Paused, b21Flow),
 		"Flow Subtle displacement is not stronger than Preview on B21 3/1",
 	);
+	const fadeInZero = sampleFlow(d(2026, 3, 15), 0, 0.5, "directional");
+	assertRgbMatch(
+		fadeInZero,
+		springPaused,
+		"directional fadeIn(0) at Subtle amount matches static Spring",
+	);
 	applyMeshFlow(0, 0);
 	setWinterSpringSpatialMode("b21");
 	assertRgbMatch(sampleDate(d(2026, 3, 15)), springPaused, "flow tests did not change default Spring");

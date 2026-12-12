@@ -5,6 +5,71 @@
 
 ---
 
+## 2026-12-12 — Year Progress 2.0 B2 Flow Subtle Completed
+
+### 背景
+
+```text
+B2 Flow Subtle 已接入正式 EN／ZH。
+Owner Browser Review 視覺 PASS（緩慢流動、無跳色閃爍、與 B1 靜態基準一致）。
+效能策略先前停在 Performance Decision Gate。
+```
+
+### 決策
+
+```text
+B2 Flow Subtle＝Completed。
+Implementation／Validators／Build／Design Assistant Gate PASS with notes／
+Owner Browser Review／Performance Decision 均 PASS。
+正式效能策略：80ms 自適應降頻；
+  lastSampleMs > 22 → interval = clamp(85, 200, round(ms × 4))；最大 200ms。
+A／B 靜態退回暫緩採用，保留候選與測試證據，不接入正式 rAF。
+本機 Chromium CPU 模擬不是低階真機測試。
+H Early Dark、Mesh 核心、Stability Fix 不變。
+B3／B5 尚未開始。Year Progress 2.0 尚未完成、尚未上線。
+```
+
+### 依據
+
+```text
+B2 Final Closeout & Checkpoint
+Owner 確認：採用既有自適應降頻；暫緩 A／B
+```
+
+---
+
+## 2026-12-06 — Year Progress 2.0 B2 Flow Subtle Integration
+
+### 背景
+
+```text
+B1 Static Mesh Integration 已完成（checkpoint 99976b7）。
+Owner 授權將 Lab 已確認的 Flow Subtle 接入正式 EN／ZH。
+```
+
+### 決策
+
+```text
+B2 重用 Lab Flow Subtle：Batch 13 directional × MESH_DIR.subtleAmount 0.5。
+時間節奏與 Lab 相同（80ms、fadeTau 0.9、降頻公式）。
+正式頁與 Lab 共用 applyMeshFlow，不另寫位移演算法。
+prefers-reduced-motion／hidden／offscreen 停止 rAF；恢復不重設 elapsed（跨日除外）。
+H Early Dark、Mesh 核心、Stability Fix 不改。
+Owner Browser Review 視覺其後 PASS。效能策略見 2026-12-12。
+```
+
+### 依據
+
+```text
+B2｜Flow Subtle Production Integration
+docs/tools/year-progress/product-spec.md §3A／§21 B2
+src/lib/yearProgressMeshFlow.ts
+src/scripts/year-progress-mesh-background.ts
+src/scripts/year-progress.ts
+```
+
+---
+
 ## 2026-12-06 — Year Progress 2.0 B1 Static Mesh Integration Completed
 
 ### 背景

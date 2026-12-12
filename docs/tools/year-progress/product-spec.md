@@ -1,14 +1,14 @@
 ﻿# Timiva Year Progress Product Spec
 
 Date: 2026-06-21
-Last updated: 2026-12-06
+Last updated: 2026-12-12
 Owner: Jane / Timiva
 
 狀態必須分開讀：
 
 ```text
 Production（現行上線）：V2 Theme Layer 已部署於 /en/year-progress/ · /zh/year-progress/
-Year Progress 2.0：B1 Static Mesh Integration＝Completed（H Early Dark）；非正式上線；B2 尚未開始
+Year Progress 2.0：B1 Completed；B2 Completed；非正式上線；B3 尚未開始
 Lab checkpoint：eb02123 feat: checkpoint year progress seasonal flow
 ```
 
@@ -166,7 +166,7 @@ V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress
 
 ---
 
-## 3A. Year Progress 2.0 — 已確認目標規格（B0 · B1 靜態 Mesh 已接入）
+## 3A. Year Progress 2.0 — 已確認目標規格（B0 · B1／B2 已接入）
 
 > 2026-11-29 Owner 確認。非正式上線。不改四季 Anchor、插值或 Flow 演算法。
 
@@ -176,8 +176,8 @@ V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress
 |---|---|
 | **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
 | **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
-| **2.0 目標** | 本節；B1 起才開始接入正式頁 |
-| **尚未實作** | Canvas 背景、自動播放、Theme 移除、白色系 UI、文案、Download Image、正式 QA／部署 |
+| **2.0 目標** | 本節；B1／B2 已接入正式頁 |
+| **尚未實作** | Theme 移除、白色系 UI、文案、Download Image、正式 QA／部署 |
 
 ### 四季 Canvas Mesh
 
@@ -206,20 +206,21 @@ Flow Subtle（Batch 13 Directional × 0.5）
 不顯示 Play／Pause
 prefers-reduced-motion → 靜態
 頁面隱藏時停止更新；恢復後自然繼續（不重設 elapsed，若跨日則重算日期）
-效能不足：優先降頻，必要時退回靜態
+效能不足：優先自適應降頻（最大 200ms）；靜態退回暫緩
 Canvas 失敗：安全靜態 CSS 備援（沿用正式頁深色底，不用 Lab 季節色塊）
 ```
 
-效能門檻不在 B0 鎖定。B2 依 Lab 現制提出可驗證建議後，由 Owner 確認：
+B2 Owner 已確認正式效能策略：
 
 ```text
-Lab 現制（僅供 B2 驗證，非正式門檻）：
+正式策略（與 Lab 共用 resolveAdaptiveFlowInterval）：
   目標間隔 80ms（約 12.5 fps）
   lastSampleMs > 22 → interval = clamp(85, 200, round(ms × 4))
-建議靜態退回（B2 技術確認，可改）：
-  連續 3 幀 lastSampleMs > 40
-  或 interval 已達 200ms 且連續 5 幀 lastSampleMs > 28
-  → 停 rAF、amount=0 維持該日靜態 Mesh
+  最大間隔 200ms
+靜態退回 A／B：暫緩採用，保留候選與測試證據，不接入正式 rAF。
+  A：連續 3 幀 lastSampleMs > 40
+  B：interval 已達 200ms 且連續 5 幀 lastSampleMs > 28
+本機 Chromium CPU 模擬不是低階真機測試。
 不另建複雜 FPS 計數器。
 ```
 
@@ -1283,7 +1284,7 @@ Owner 產品決定：淡出是否夠自然（重用現有 dvh 比例後實看）
 風險：跳色、耗電、低階機、門檻過嚴／過寬。
 Validators：year-mesh flow identity（amount=0）；build。
 Review：Experience Lead＋Tech Architect → Owner Browser。
-Owner 產品決定：B2 實測後鎖定降頻與靜態退回門檻（B0 僅建議，不鎖數值）。
+Owner 產品決定：採用 80ms 自適應降頻（最大 200ms）；A／B 靜態退回暫緩。
 ```
 
 ### B3｜介面與操作功能整合
@@ -1342,15 +1343,14 @@ Review：四代理人完整（pre-deploy）→ Owner Final Approval。
 Owner 產品決定：是否同發 Download；是否授權 commit／push／deploy。
 ```
 
-Year Progress 2.0 進度（2026-12-06）：
+Year Progress 2.0 進度（2026-12-12）：
 
 ```text
 Lab checkpoint：eb02123（完成）
 B0 規格與計畫：本節（Owner 已確認）
 B1 靜態 Mesh＋H Early Dark：Completed
-  Implementation PASS · Validators PASS
-  Design Assistant Gate PASS with notes · Owner Browser Review PASS
-B2–B6：尚未開始
+B2 Flow Subtle：Completed
+B3–B6：尚未開始
 push／deploy：未授權
 Year Progress 2.0 尚未完成、尚未上線
 ```

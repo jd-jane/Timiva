@@ -5,6 +5,11 @@
  */
 import { calculateYearProgress } from "../../lib/yearProgressMath";
 import {
+	FLOW_FRAME_MS_DIR,
+	FLOW_FRAME_MS_MIN,
+	resolveAdaptiveFlowInterval,
+} from "../../lib/yearProgressMeshFlow";
+import {
 	MESH_BLEND,
 	MESH_DIR,
 	MESH_FLOW,
@@ -35,9 +40,9 @@ const MODE_LABEL: Record<TextureMode, string> = {
 type FlowIntensity = "normal" | "debug" | "preview" | "subtle";
 
 const YEAR = MESH_BLEND.year;
-const FRAME_MS_NORMAL = 85;
+const FRAME_MS_NORMAL = FLOW_FRAME_MS_MIN;
 const FRAME_MS_DEBUG = 70;
-const FRAME_MS_DIR = 80;
+const FRAME_MS_DIR = FLOW_FRAME_MS_DIR;
 const SLIDER_MAX = sliderIndexFromDate(new Date(YEAR, 11, 31));
 const SPRING_INDEX = sliderIndexFromDate(new Date(YEAR, 3, 15));
 
@@ -326,8 +331,7 @@ function boot(): void {
 		const ms = renderer.getInfo().lastSampleMs;
 		root.dataset.ypCslSampleMs = ms.toFixed(1);
 		root.dataset.ypCslFlowTime = elapsed.toFixed(2);
-		if (ms > 22) adaptiveInterval = Math.min(200, Math.max(FRAME_MS_NORMAL, Math.round(ms * 4)));
-		else adaptiveInterval = frameMs();
+		adaptiveInterval = resolveAdaptiveFlowInterval(ms, frameMs());
 		applyUi();
 	}
 

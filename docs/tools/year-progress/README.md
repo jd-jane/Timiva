@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
-> 更新日期：2026-12-06
-> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Static Mesh Integration＝Completed**（H Early Dark；非正式上線；B2 尚未開始）。Lab checkpoint＝`eb02123`。
+> 更新日期：2026-12-12
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed**（非正式上線；B3 尚未開始）。Lab checkpoint＝`eb02123`。
 
 ---
 
@@ -71,8 +71,9 @@ HTTPS 環境下 Share 成功驗證
   固定白色系 UI、移除 Theme、Share 不帶 theme、Download Image（B5）。
 Lab checkpoint eb02123：春夏秋 Anchor、Winter WRB、B11／17／19／21、Flow Subtle。
 比較模式仍留在 Lab：Winter 原版、B18、冬春原版、B20、Flow Preview、B12。
-B1：Completed。正式頁靜態季節 Mesh（當地日期、amount=0）；H Early Dark 單一 CSS mask。
-尚未開始：B2 Flow Subtle、B3 Theme 移除／白色系、B5 Download。非正式上線。
+B1：Completed。正式頁靜態季節 Mesh；H Early Dark 單一 CSS mask。
+B2：Completed。Flow Subtle directional ×0.5；80ms 自適應降頻；A／B 暫緩。
+尚未開始：B3 Theme 移除／白色系、B5 Download。非正式上線。
 ```
 
 視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)

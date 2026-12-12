@@ -312,7 +312,7 @@ timiva/
 **Search／Index Audit：** Completed
 **Search Strategy Decision Gate：** Completed
 **Date Range ZH／EN First SEO Optimize：** Production Deployed（`268c11c`）
-**Current Next Action：** Year Progress 2.0 B1 Completed。B2 Flow Subtle 尚未開始（須另授權；非正式上線）
+**Current Next Action：** Year Progress 2.0 B3（B2 Completed；尚未開始；須另授權；非正式上線）
 **Homepage Visual／Motion Refresh：** Year Progress 2.0 正式整合之後
 **SEO 成效觀察：** 獨立追蹤，不阻擋 Year Progress 2.0
 

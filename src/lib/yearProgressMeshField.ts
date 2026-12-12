@@ -1,7 +1,8 @@
 /**
  * Year Progress 2.0 — Mesh Color Field（正式頁＋Canvas Season Lab 共用）
  * 4×5 控制點 + Catmull-Rom 雙三次 + OKLab。春／夏 Anchor 凍結。
- * 正式頁只使用靜態取樣（amount=0）。Lab 仍可切換歷史比較與 Flow。
+ * 正式頁 B1＝靜態；B2＝Flow Subtle（directional × MESH_DIR.subtleAmount）。
+ * Lab 仍可切換歷史比較與 Flow Preview／Batch 12。
  * Batch 11：Mode E 依日期在兩張獨立網格之間做 OKLab／節點插值，不改 Anchor。
  * Batch 12：pulse 微動態（色彩混合＋小幅 knots），保留作比較。
  * Batch 13：directional 行進波只動 knots 形狀，不重寫 interpolator。

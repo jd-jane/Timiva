@@ -20,7 +20,25 @@ import {
 	normalizeToolTheme,
 	type ToolThemeId,
 } from "../lib/toolThemes";
+import {
+	FLOW_FRAME_MS_DIR,
+	flowFrameDeltaSec,
+	resolveAdaptiveFlowInterval,
+} from "../lib/yearProgressMeshFlow";
+import { MESH_DIR } from "../lib/yearProgressMeshField";
 import { YearProgressStaticMeshRenderer } from "./year-progress-mesh-background";
+
+type MeshFlowSession = {
+	root: HTMLElement;
+	renderer: YearProgressStaticMeshRenderer;
+	elapsed: number;
+	lastFrame: number;
+	raf: number;
+	adaptiveInterval: number;
+	reduced: boolean;
+	offscreen: boolean;
+	observer: IntersectionObserver | null;
+};
 
 type YearProgressLocale = "en" | "zh";
 
@@ -40,11 +58,12 @@ type YearProgressClientI18n = {
 const initializedRoots = new WeakSet<HTMLElement>();
 const themeBoundRoots = new WeakSet<HTMLElement>();
 const shareBoundRoots = new WeakSet<HTMLElement>();
-const meshRenderers = new WeakMap<HTMLElement, YearProgressStaticMeshRenderer>();
+const meshSessions = new Map<HTMLElement, MeshFlowSession>();
 let globalListenersAttached = false;
 let midnightTimer: ReturnType<typeof setTimeout> | null = null;
 let shareFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
 let meshResizeTimer = 0;
+let reducedQuery: MediaQueryList | null = null;
 
 const SHARE_FEEDBACK_MS = 1200;
 
@@ -159,53 +178,205 @@ function renderYearProgressRoot(root: HTMLElement, now = new Date()): void {
 	}
 
 	root.dataset.ypv2Hydrated = "true";
-	paintRootMesh(root, now);
+	syncRootMesh(root, now);
 }
 
-/** 以同一個當地日期繪製靜態 Mesh；尺寸未就緒時略過，等 resize 再畫。 */
-function paintRootMesh(root: HTMLElement, now: Date): void {
-	if (root.dataset.ypv2Mesh === "failed") return;
+function sameCalendarDay(a: Date | null, b: Date): boolean {
+	if (!a) return false;
+	return (
+		a.getFullYear() === b.getFullYear() &&
+		a.getMonth() === b.getMonth() &&
+		a.getDate() === b.getDate()
+	);
+}
+
+function ensureReducedQuery(): MediaQueryList | null {
+	if (typeof window === "undefined") return null;
+	if (!reducedQuery) {
+		reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+	}
+	return reducedQuery;
+}
+
+function prefersReducedMotion(): boolean {
+	return Boolean(ensureReducedQuery()?.matches);
+}
+
+function shouldAnimateSession(session: MeshFlowSession): boolean {
+	return (
+		!session.reduced &&
+		!session.offscreen &&
+		!document.hidden &&
+		session.renderer.isReady()
+	);
+}
+
+function markMeshReady(root: HTMLElement): void {
+	if (root.dataset.ypv2Mesh === "failed" || root.dataset.ypv2Mesh === "ready") return;
+	requestAnimationFrame(() => {
+		if (root.dataset.ypv2Mesh !== "failed") {
+			root.dataset.ypv2Mesh = "ready";
+		}
+	});
+}
+
+function paintSessionFrame(session: MeshFlowSession, now: Date): "ok" | "skip" | "fail" {
+	const staticFrame = session.reduced;
+	return session.renderer.paint(now, {
+		timeSec: staticFrame ? 0 : session.elapsed,
+		amount: staticFrame ? 0 : MESH_DIR.subtleAmount,
+		kind: "directional",
+	});
+}
+
+function stopSessionLoop(session: MeshFlowSession): void {
+	if (session.raf) {
+		window.cancelAnimationFrame(session.raf);
+		session.raf = 0;
+	}
+	session.lastFrame = 0;
+}
+
+function tickSession(session: MeshFlowSession, nowMs: number): void {
+	session.raf = 0;
+	if (!shouldAnimateSession(session)) {
+		stopSessionLoop(session);
+		return;
+	}
+
+	const date = session.renderer.getLastDate() ?? new Date();
+	if (session.lastFrame === 0 || nowMs - session.lastFrame >= session.adaptiveInterval) {
+		session.elapsed += flowFrameDeltaSec(nowMs, session.lastFrame);
+		session.lastFrame = nowMs;
+		const result = paintSessionFrame(session, date);
+		if (result === "fail") {
+			session.root.dataset.ypv2Mesh = "failed";
+			stopSessionLoop(session);
+			return;
+		}
+		if (result === "ok") {
+			const sampleMs = session.renderer.getLastSampleMs();
+			session.adaptiveInterval = resolveAdaptiveFlowInterval(sampleMs, FLOW_FRAME_MS_DIR);
+			// QA 觀測用；靜態退回 A／B 未接入正式 loop。
+			session.root.dataset.ypv2MeshSampleMs = sampleMs.toFixed(1);
+			session.root.dataset.ypv2MeshInterval = String(session.adaptiveInterval);
+		}
+	}
+
+	session.raf = window.requestAnimationFrame((next) => tickSession(session, next));
+}
+
+function startSessionLoop(session: MeshFlowSession): void {
+	if (session.raf || !shouldAnimateSession(session)) return;
+	session.lastFrame = 0;
+	session.raf = window.requestAnimationFrame((nowMs) => tickSession(session, nowMs));
+}
+
+function attachMeshObserver(session: MeshFlowSession, canvas: HTMLCanvasElement): void {
+	if (session.observer || typeof IntersectionObserver !== "function") return;
+
+	session.observer = new IntersectionObserver((entries) => {
+		const entry = entries[entries.length - 1];
+		session.offscreen = !entry?.isIntersecting;
+		if (session.offscreen) {
+			stopSessionLoop(session);
+			return;
+		}
+		if (shouldAnimateSession(session)) startSessionLoop(session);
+	});
+	session.observer.observe(canvas);
+}
+
+function ensureMeshSession(root: HTMLElement): MeshFlowSession | null {
+	if (root.dataset.ypv2Mesh === "failed") return null;
+
+	const existing = meshSessions.get(root);
+	if (existing) return existing;
 
 	const canvas = root.querySelector<HTMLCanvasElement>("[data-ypv2-mesh-canvas]");
 	if (!canvas) {
 		root.dataset.ypv2Mesh = "failed";
-		return;
+		return null;
 	}
 
-	let renderer = meshRenderers.get(root);
-	if (!renderer) {
-		renderer = new YearProgressStaticMeshRenderer(canvas);
-		if (!renderer.isReady()) {
-			root.dataset.ypv2Mesh = "failed";
-			return;
-		}
-		meshRenderers.set(root, renderer);
+	const renderer = new YearProgressStaticMeshRenderer(canvas);
+	if (!renderer.isReady()) {
+		root.dataset.ypv2Mesh = "failed";
+		return null;
+	}
+
+	const session: MeshFlowSession = {
+		root,
+		renderer,
+		elapsed: 0,
+		lastFrame: 0,
+		raf: 0,
+		adaptiveInterval: FLOW_FRAME_MS_DIR,
+		reduced: prefersReducedMotion(),
+		offscreen: false,
+		observer: null,
+	};
+	meshSessions.set(root, session);
+	attachMeshObserver(session, canvas);
+	return session;
+}
+
+function destroyMeshSession(root: HTMLElement): void {
+	const session = meshSessions.get(root);
+	if (!session) return;
+	stopSessionLoop(session);
+	session.observer?.disconnect();
+	session.observer = null;
+	meshSessions.delete(root);
+}
+
+/** 同步當地日期 Mesh：先畫目前幀，需要時再開單一 rAF。 */
+function syncRootMesh(root: HTMLElement, now: Date): void {
+	const session = ensureMeshSession(root);
+	if (!session) return;
+
+	session.reduced = prefersReducedMotion();
+	if (session.reduced) {
+		session.elapsed = 0;
+		stopSessionLoop(session);
+	} else if (!sameCalendarDay(session.renderer.getLastDate(), now)) {
+		session.elapsed = 0;
 	}
 
 	try {
-		const result = renderer.paint(now);
+		const result = paintSessionFrame(session, now);
 		if (result === "fail") {
 			root.dataset.ypv2Mesh = "failed";
+			stopSessionLoop(session);
 			return;
 		}
-		if (result === "ok") {
-			requestAnimationFrame(() => {
-				if (root.dataset.ypv2Mesh !== "failed") {
-					root.dataset.ypv2Mesh = "ready";
-				}
-			});
-		}
+		if (result === "ok") markMeshReady(root);
 	} catch {
 		root.dataset.ypv2Mesh = "failed";
+		stopSessionLoop(session);
+		return;
 	}
+
+	if (shouldAnimateSession(session)) startSessionLoop(session);
+	else stopSessionLoop(session);
 }
 
 function repaintAllMeshes(): void {
 	document.querySelectorAll<HTMLElement>("[data-year-progress-v2]").forEach((root) => {
-		const renderer = meshRenderers.get(root);
-		const date = renderer?.getLastDate() ?? new Date();
-		paintRootMesh(root, date);
+		const session = meshSessions.get(root);
+		const date = session?.renderer.getLastDate() ?? new Date();
+		syncRootMesh(root, date);
 	});
+}
+
+function pauseAllMeshFlow(): void {
+	meshSessions.forEach((session) => {
+		stopSessionLoop(session);
+	});
+}
+
+function destroyAllMeshSessions(): void {
+	[...meshSessions.keys()].forEach(destroyMeshSession);
 }
 
 function refreshAllRoots(): void {
@@ -239,15 +410,25 @@ function scheduleMidnightRefresh(): void {
 }
 
 function onVisibilityChange(): void {
-	if (document.visibilityState === "visible") {
-		refreshAllRoots();
-		scheduleMidnightRefresh();
+	if (document.hidden) {
+		pauseAllMeshFlow();
+		return;
 	}
+	refreshAllRoots();
+	scheduleMidnightRefresh();
 }
 
 function onPageShow(): void {
 	refreshAllRoots();
 	scheduleMidnightRefresh();
+}
+
+function onReducedMotionChange(): void {
+	document.querySelectorAll<HTMLElement>("[data-year-progress-v2]").forEach((root) => {
+		const session = meshSessions.get(root);
+		const date = session?.renderer.getLastDate() ?? new Date();
+		syncRootMesh(root, date);
+	});
 }
 
 function attachGlobalListeners(): void {
@@ -256,12 +437,20 @@ function attachGlobalListeners(): void {
 	globalListenersAttached = true;
 	document.addEventListener("visibilitychange", onVisibilityChange);
 	window.addEventListener("pageshow", onPageShow);
+	window.addEventListener("pagehide", destroyAllMeshSessions);
 	const onMeshViewportChange = () => {
 		window.clearTimeout(meshResizeTimer);
 		meshResizeTimer = window.setTimeout(repaintAllMeshes, 80);
 	};
 	window.addEventListener("resize", onMeshViewportChange);
 	window.visualViewport?.addEventListener("resize", onMeshViewportChange);
+
+	const motionQuery = ensureReducedQuery();
+	if (motionQuery && typeof motionQuery.addEventListener === "function") {
+		motionQuery.addEventListener("change", onReducedMotionChange);
+	} else if (motionQuery) {
+		motionQuery.addListener(onReducedMotionChange);
+	}
 }
 
 function getRootTheme(root: HTMLElement): ToolThemeId {

@@ -1,6 +1,7 @@
 /**
- * Year Progress 2.0 — 正式頁靜態季節 Mesh 背景（B1）
- * 沿用 Lab 已驗證的低解析場取樣與高品質放大。amount=0，不開 rAF。
+ * Year Progress 2.0 — 正式頁季節 Mesh 背景（B1 靜態＋B2 Flow Subtle）
+ * 沿用 Lab 已驗證的低解析場取樣與高品質放大。
+ * Flow 演算法只呼叫 yearProgressMeshField.applyMeshFlow，不另寫位移。
  *
  * 繪圖座標固定在 Canvas／stage 本地空間：
  * v=0＝header-pull 後的首屏頂（穩定 stage 幾何，不是捲動後的 viewport 頂）
@@ -19,7 +20,14 @@ import {
 	setWinterMeshVariant,
 	setWinterSpringSpatialMode,
 	yearMeshProgress,
+	type MeshFlowKind,
 } from "../lib/yearProgressMeshField";
+
+export type YearProgressMeshFlowPaint = {
+	timeSec: number;
+	amount: number;
+	kind: MeshFlowKind;
+};
 
 function readStableHeaderPullPx(canvas: HTMLCanvasElement): number {
 	const root = canvas.closest("[data-year-progress-v2]");
@@ -27,6 +35,19 @@ function readStableHeaderPullPx(canvas: HTMLCanvasElement): number {
 	const raw = getComputedStyle(root).getPropertyValue("--ypv2-page-backdrop-header-pull");
 	const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 	return parseHeaderPullCss(raw, rootFontSize);
+}
+
+function layoutKeyOf(layout: YearProgressMeshComposeLayout): string {
+	return [
+		layout.canvasWidth,
+		layout.canvasHeight,
+		layout.fieldW,
+		layout.fieldH,
+		layout.destY,
+		layout.destH,
+		layout.destW,
+		layout.dpr,
+	].join(":");
 }
 
 export class YearProgressStaticMeshRenderer {
@@ -42,6 +63,9 @@ export class YearProgressStaticMeshRenderer {
 	private composeOffsetY = 0;
 	private dpr = 1;
 	private lastDate: Date | null = null;
+	private lastLayout: YearProgressMeshComposeLayout | null = null;
+	private lastLayoutKey = "";
+	private lastSampleMs = 0;
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas;
@@ -58,6 +82,10 @@ export class YearProgressStaticMeshRenderer {
 
 	getLastDate(): Date | null {
 		return this.lastDate;
+	}
+
+	getLastSampleMs(): number {
+		return this.lastSampleMs;
 	}
 
 	private measureLayout(): YearProgressMeshComposeLayout {
@@ -84,23 +112,40 @@ export class YearProgressStaticMeshRenderer {
 		this.field.height = layout.fieldH;
 	}
 
-	paint(date: Date): "ok" | "skip" | "fail" {
+	/** 尺寸未變時不重設 canvas.width，避免每一幀清空畫面。 */
+	private ensureLayout(): YearProgressMeshComposeLayout | null {
+		const layout = this.measureLayout();
+		if (layout.fieldW < 2 || layout.fieldH < 2) return null;
+		const key = layoutKeyOf(layout);
+		if (key !== this.lastLayoutKey) {
+			this.applyLayout(layout);
+			this.lastLayoutKey = key;
+		}
+		this.lastLayout = layout;
+		return layout;
+	}
+
+	paint(date: Date, flow?: YearProgressMeshFlowPaint): "ok" | "skip" | "fail" {
 		const ctx = this.ctx;
 		const fieldCtx = this.fieldCtx;
 		if (!ctx || !fieldCtx) return "fail";
 
 		this.lastDate = date;
-		const layout = this.measureLayout();
-		if (layout.fieldW < 2 || layout.fieldH < 2) return "skip";
+		const layout = this.ensureLayout();
+		if (!layout) return "skip";
 
-		this.applyLayout(layout);
-		applyMeshFlow(0, 0);
+		const timeSec = flow?.timeSec ?? 0;
+		const amount = flow?.amount ?? 0;
+		const kind: MeshFlowKind = flow?.kind ?? "directional";
+
 		prepareYearMesh(yearMeshProgress(date));
+		applyMeshFlow(timeSec, amount, kind);
 
 		const image = fieldCtx.createImageData(this.fieldW, this.fieldH);
 		const { data } = image;
 		const wMinus = Math.max(1, this.fieldW - 1);
 		const hMinus = Math.max(1, this.fieldH - 1);
+		const sampleStart = performance.now();
 
 		for (let y = 0; y < this.fieldH; y += 1) {
 			const v = y / hMinus;
@@ -114,6 +159,7 @@ export class YearProgressStaticMeshRenderer {
 			}
 		}
 
+		this.lastSampleMs = performance.now() - sampleStart;
 		fieldCtx.putImageData(image, 0, 0);
 		ctx.imageSmoothingEnabled = true;
 		ctx.imageSmoothingQuality = "high";
