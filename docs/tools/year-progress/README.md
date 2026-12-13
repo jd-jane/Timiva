@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
-> 更新日期：2026-12-12
-> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed；B3 Completed；B4 Completed**（非正式上線；B5／B6 尚未開始）。Lab checkpoint＝`eb02123`。
+> 更新日期：2026-12-13
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed；B3 Completed；B4 Completed；B5 Completed**（非正式上線）。B6 尚未開始。Lab checkpoint＝`eb02123`。
 
 ---
 
@@ -32,6 +32,7 @@ Days passed / days remaining
 12 monthly pill segments
 每月一句提醒（Markdown 遷移完成）
 Share（2.0 B3：URL 不帶 theme；舊 ?theme= 靜默忽略）
+Download Image（B5 Completed：1080×1350 PNG／F Refined）
 固定白色系 UI（B3 Completed）
 EN / ZH · About / How to / FAQ / JSON-LD · Related Tools
 B0–B3 standalone QA 完成
@@ -77,7 +78,16 @@ B4：Completed。Owner Browser Review PASS。
   Share 對齊 Event Countdown 線框；Mobile Landscape 已加 hover: none。
 已知限制：春夏部分白色主結果取樣可低於 3:1（非 WCAG 完整判定）；
   HTTPS Web Share 未實測；跨午夜／長時間停留未完整實時測試。
-尚未開始：B5 Download。非正式上線。
+B5：Completed。
+  Visual Design Owner PASS（F Refined Highlight Glass）。
+  PNG Export Integration PASS。
+  Mobile Initial Render PASS with notes。
+  Mesh Fade-in PASS with notes。
+  Design Assistant Gate PASS with notes。
+  Owner iPhone Safari Browser Review PASS。
+  1080×1350 PNG；Download 點擊後載入；主結果優先；Mesh 180ms fade。
+  已知：iPhone 偶爾極短暫深色首屏；Owner 已接受。
+尚未開始：B6。非正式上線。
 ```
 
 視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)

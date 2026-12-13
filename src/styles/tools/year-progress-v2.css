@@ -86,6 +86,8 @@
 	width: 100%;
 	height: 100%;
 	opacity: 0;
+	/* transition 必須在初始狀態就存在，Safari 才會跑 0→1；不可只寫在 ready。 */
+	transition: opacity 180ms ease;
 	-webkit-mask-image: linear-gradient(
 		180deg,
 		#000 0,
@@ -126,11 +128,10 @@
 
 [data-year-progress-v2][data-ypv2-mesh="ready"] .ypv2-mesh-canvas {
 	opacity: 1;
-	transition: opacity 180ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[data-year-progress-v2][data-ypv2-mesh="ready"] .ypv2-mesh-canvas {
+	[data-year-progress-v2] .ypv2-mesh-canvas {
 		transition: none;
 	}
 }
@@ -453,7 +454,7 @@
 		-webkit-tap-highlight-color: transparent;
 	}
 
-	[data-year-progress-v2] [data-ypv2-share-button]::after {
+	[data-year-progress-v2] .tool-utility-control::after {
 		content: "";
 		position: absolute;
 		inset: -0.5rem;
@@ -557,7 +558,8 @@
 	border: 1px solid rgb(255 255 255 / 0.07);
 }
 
-/* Result stage — SSR pending until B2A hydration completes */
+/* Result stage：在 boot 寫入正確當地數字前隱藏，避免空值或錯誤百分比。
+   Mesh／Download 不得作為解除 pending 的條件。 */
 [data-ypv2-result-stage].is-pending,
 [data-ypv2-result-stage].is-pending * {
 	visibility: hidden;

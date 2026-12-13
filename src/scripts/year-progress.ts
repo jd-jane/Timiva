@@ -1,10 +1,5 @@
-import { calculateYearProgress } from "../lib/yearProgressMath";
+import { revealYearProgressResult } from "../lib/yearProgressResultRender";
 import { buildYearProgressShareUrl } from "../lib/yearProgressThemeUrl";
-import {
-	getYearProgressMonthlyNote,
-	resolveYearProgressNotes,
-	type YearProgressMonthlyNotesRegistry,
-} from "../lib/yearProgressMonthlyNotes";
 import {
 	FLOW_FRAME_MS_DIR,
 	flowFrameDeltaSec,
@@ -38,25 +33,25 @@ type YearProgressClientI18n = {
 	shareTitle: string;
 	copied: string;
 	copyFailed: string;
+	download: string;
+	downloadFailed: string;
 };
 
 const initializedRoots = new WeakSet<HTMLElement>();
 const shareBoundRoots = new WeakSet<HTMLElement>();
+const downloadBoundRoots = new WeakSet<HTMLElement>();
 const meshSessions = new Map<HTMLElement, MeshFlowSession>();
 let globalListenersAttached = false;
 let midnightTimer: ReturnType<typeof setTimeout> | null = null;
 let shareFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
+let downloadFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
+let downloadInFlight = false;
+let downloadObjectUrl: string | null = null;
 let meshResizeTimer = 0;
 let reducedQuery: MediaQueryList | null = null;
 
 const SHARE_FEEDBACK_MS = 1200;
-
-function fillTemplate(template: string, values: Record<string, string | number>): string {
-	return template.replace(/\{(\w+)\}/g, (_, key: string) => {
-		const value = values[key];
-		return value === undefined ? "" : String(value);
-	});
-}
+const DOWNLOAD_OBJECT_URL_MS = 2000;
 
 function parseClientI18n(root: HTMLElement): YearProgressClientI18n | null {
 	const raw = root.dataset.ypv2ClientI18n;
@@ -69,86 +64,18 @@ function parseClientI18n(root: HTMLElement): YearProgressClientI18n | null {
 	}
 }
 
-function parseMonthlyNotesRegistry(root: HTMLElement): YearProgressMonthlyNotesRegistry {
-	const raw = root.dataset.ypv2MonthlyNotes;
-	if (!raw) return {};
-
-	try {
-		const parsed = JSON.parse(raw) as YearProgressMonthlyNotesRegistry;
-		return parsed && typeof parsed === "object" ? parsed : {};
-	} catch {
-		return {};
-	}
-}
-
-function updateSegmentFills(root: HTMLElement, fills: number[]): void {
-	const segments = root.querySelectorAll<HTMLElement>("[data-ypv2-segment-fill]");
-
-	segments.forEach((fillEl, index) => {
-		const fill = fills[index];
-		if (typeof fill !== "number" || !Number.isFinite(fill)) return;
-
-		fillEl.classList.remove("ypv2-segment-fill--full", "ypv2-segment-fill--partial");
-		fillEl.style.setProperty("--ypv2-segment-fill", String(Math.min(1, Math.max(0, fill))));
-	});
-}
-
-function renderYearProgressRoot(root: HTMLElement, now = new Date()): void {
-	const i18n = parseClientI18n(root);
-	if (!i18n) return;
-
-	const snapshot = calculateYearProgress(now);
-	const registry = parseMonthlyNotesRegistry(root);
-	const locale: YearProgressLocale = i18n.locale === "zh" ? "zh" : "en";
-	const yearNotes = resolveYearProgressNotes(registry, snapshot.year, locale);
-
-	const yearHeadline = root.querySelector<HTMLElement>("[data-ypv2-year-headline]");
-	const percentValue = root.querySelector<HTMLElement>("[data-ypv2-percent-value]");
-	const daysPassed = root.querySelector<HTMLElement>("[data-ypv2-days-passed]");
-	const daysRemaining = root.querySelector<HTMLElement>("[data-ypv2-days-remaining]");
-	const monthlyNote = root.querySelector<HTMLElement>("[data-ypv2-note]");
-
-	if (yearHeadline) {
-		yearHeadline.textContent = fillTemplate(i18n.yearHeadlineTemplate, {
-			year: snapshot.year,
+function renderYearProgressRoot(
+	root: HTMLElement,
+	now = new Date(),
+	deferMesh = false,
+): void {
+	if (!revealYearProgressResult(root, now)) return;
+	if (deferMesh) {
+		requestAnimationFrame(() => {
+			syncRootMesh(root, now);
 		});
+		return;
 	}
-
-	if (percentValue) {
-		percentValue.textContent = String(snapshot.percent);
-	}
-
-	if (daysPassed) {
-		daysPassed.textContent = fillTemplate(i18n.daysPassedTemplate, {
-			count: snapshot.daysPassed,
-		});
-	}
-
-	if (daysRemaining) {
-		daysRemaining.textContent = fillTemplate(i18n.daysRemainingTemplate, {
-			count: snapshot.daysRemaining,
-		});
-	}
-
-	if (monthlyNote) {
-		monthlyNote.textContent = getYearProgressMonthlyNote(
-			yearNotes,
-			snapshot.monthIndex,
-			i18n.noteFallback,
-		);
-	}
-
-	if (snapshot.segmentFills.length === 12) {
-		updateSegmentFills(root, snapshot.segmentFills);
-	}
-
-	const resultStage = root.querySelector<HTMLElement>("[data-ypv2-result-stage]");
-	if (resultStage) {
-		resultStage.classList.remove("is-pending");
-		resultStage.setAttribute("aria-busy", "false");
-	}
-
-	root.dataset.ypv2Hydrated = "true";
 	syncRootMesh(root, now);
 }
 
@@ -184,10 +111,18 @@ function shouldAnimateSession(session: MeshFlowSession): boolean {
 
 function markMeshReady(root: HTMLElement): void {
 	if (root.dataset.ypv2Mesh === "failed" || root.dataset.ypv2Mesh === "ready") return;
+
+	/* 先讓瀏覽器提交 opacity 0 的一幀，再切 ready。
+	   單次 rAF 仍可能與首個可見 paint 合併，Safari 會跳過 180ms fade。 */
 	requestAnimationFrame(() => {
-		if (root.dataset.ypv2Mesh !== "failed") {
+		requestAnimationFrame(() => {
+			if (root.dataset.ypv2Mesh === "failed" || root.dataset.ypv2Mesh === "ready") return;
+			const canvas = root.querySelector<HTMLCanvasElement>("[data-ypv2-mesh-canvas]");
+			if (canvas) {
+				void getComputedStyle(canvas).opacity;
+			}
 			root.dataset.ypv2Mesh = "ready";
-		}
+		});
 	});
 }
 
@@ -408,7 +343,10 @@ function attachGlobalListeners(): void {
 	globalListenersAttached = true;
 	document.addEventListener("visibilitychange", onVisibilityChange);
 	window.addEventListener("pageshow", onPageShow);
-	window.addEventListener("pagehide", destroyAllMeshSessions);
+	window.addEventListener("pagehide", () => {
+		revokeDownloadObjectUrl();
+		destroyAllMeshSessions();
+	});
 	const onMeshViewportChange = () => {
 		window.clearTimeout(meshResizeTimer);
 		meshResizeTimer = window.setTimeout(repaintAllMeshes, 80);
@@ -460,6 +398,95 @@ function showShareButtonFeedback(
 		shareButton.setAttribute("aria-label", defaultShareLabel);
 		shareFeedbackTimer = null;
 	}, SHARE_FEEDBACK_MS);
+}
+
+function revokeDownloadObjectUrl(): void {
+	if (!downloadObjectUrl) return;
+	URL.revokeObjectURL(downloadObjectUrl);
+	downloadObjectUrl = null;
+}
+
+function showDownloadButtonFeedback(
+	downloadButton: HTMLButtonElement,
+	label: string,
+	defaultDownloadLabel: string,
+): void {
+	if (downloadFeedbackTimer !== null) {
+		clearTimeout(downloadFeedbackTimer);
+		downloadFeedbackTimer = null;
+	}
+
+	downloadButton.textContent = label;
+	downloadButton.setAttribute("aria-label", label);
+
+	downloadFeedbackTimer = setTimeout(() => {
+		downloadButton.textContent = defaultDownloadLabel;
+		downloadButton.setAttribute("aria-label", defaultDownloadLabel);
+		downloadFeedbackTimer = null;
+	}, SHARE_FEEDBACK_MS);
+}
+
+async function downloadYearProgressPng(locale: YearProgressLocale): Promise<void> {
+	const {
+		buildYearProgressDownloadFilename,
+		canvasToPngBlob,
+		paintYearProgressDownloadImage,
+		triggerPngDownload,
+		waitYearProgressDownloadFonts,
+	} = await import("../lib/yearProgressDownloadImage");
+
+	const fontsOk = await waitYearProgressDownloadFonts();
+	if (!fontsOk) {
+		throw new Error("fonts");
+	}
+
+	const now = new Date();
+	const canvas = document.createElement("canvas");
+	const painted = paintYearProgressDownloadImage(canvas, now, locale);
+	if (!painted) {
+		throw new Error("canvas");
+	}
+
+	const blob = await canvasToPngBlob(canvas);
+	revokeDownloadObjectUrl();
+	downloadObjectUrl = URL.createObjectURL(blob);
+	triggerPngDownload(downloadObjectUrl, buildYearProgressDownloadFilename(now));
+	window.setTimeout(revokeDownloadObjectUrl, DOWNLOAD_OBJECT_URL_MS);
+}
+
+function bindDownloadButton(root: HTMLElement, i18n: YearProgressClientI18n): void {
+	if (downloadBoundRoots.has(root)) return;
+
+	const downloadButton = root.querySelector<HTMLButtonElement>("[data-ypv2-download-button]");
+	if (!downloadButton) return;
+
+	downloadBoundRoots.add(root);
+	const defaultDownloadLabel = i18n.download;
+
+	downloadButton.addEventListener("click", async (event) => {
+		event.preventDefault();
+		if (downloadInFlight || downloadButton.disabled) return;
+
+		downloadInFlight = true;
+		downloadButton.disabled = true;
+		downloadButton.setAttribute("aria-busy", "true");
+
+		try {
+			await downloadYearProgressPng(i18n.locale === "zh" ? "zh" : "en");
+		} catch {
+			showDownloadButtonFeedback(
+				downloadButton,
+				i18n.downloadFailed,
+				defaultDownloadLabel,
+			);
+		} finally {
+			downloadButton.disabled = false;
+			downloadButton.removeAttribute("aria-busy");
+			downloadInFlight = false;
+			const session = meshSessions.get(root);
+			syncRootMesh(root, session?.renderer.getLastDate() ?? new Date());
+		}
+	});
 }
 
 function bindShareButton(root: HTMLElement, i18n: YearProgressClientI18n): void {
@@ -521,8 +548,9 @@ function initYearProgressRoot(root: HTMLElement): void {
 	if (!i18n) return;
 
 	initializedRoots.add(root);
-	renderYearProgressRoot(root);
+	renderYearProgressRoot(root, new Date(), true);
 	bindShareButton(root, i18n);
+	bindDownloadButton(root, i18n);
 	attachGlobalListeners();
 	scheduleMidnightRefresh();
 }

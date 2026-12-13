@@ -66,5 +66,7 @@ export function getYearProgressClientI18n(locale: Locale) {
     shareTitle: m.shareTitle,
     copied: m.copied,
     copyFailed: m.copyFailed,
+    download: m.download,
+    downloadFailed: m.downloadFailed,
   };
 }

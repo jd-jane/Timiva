@@ -537,6 +537,8 @@ export const en = {
     shareTitle: "Year Progress | Timiva",
     copied: "Copied",
     copyFailed: "Copy failed",
+    download: "Download",
+    downloadFailed: "Download failed",
     controlsAriaLabel: "Tool controls",
     segmentsAriaLabel: "Monthly year progress",
     relatedToolsDrawerAriaLabel: "Related tools drawer",
@@ -547,7 +549,7 @@ export const en = {
     },
     howTo: {
       heading: "How to use Year Progress",
-      body: "Open the page to see the current year percentage, days passed, and days remaining. The monthly note and 12-month progress update automatically. The background follows the season of your local date. You can share the current progress.",
+      body: "Open the page to see the current year percentage, days passed, and days remaining. The monthly note and 12-month progress update automatically. The background follows the season of your local date. You can share the current progress or download a PNG of today.",
     },
     tags: {
       heading: "Year Progress tags",

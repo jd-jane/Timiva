@@ -177,7 +177,7 @@ V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress
 | **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
 | **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
 | **2.0 目標** | 本節；B1／B2／B3／B4 已接入正式頁 |
-| **尚未實作** | Download Image（B5）、部署（B6）；B4 Completed |
+| **尚未實作** | 部署（B6）；B5 Download＝Completed |
 
 ### 四季 Canvas Mesh
 
@@ -273,13 +273,13 @@ Contrast Compare 採用 A Current；不採用 B Subtle。
 維持原本兩個按鈕的配置與位置：
 
 ```text
-原 Theme 位置 → Download Image（B5 才實作）
-原 Share 位置 → Share（B3 起網址不再帶 ?theme=）
+Share（B3 起網址不再帶 ?theme=）
+Download Image（B5；與 Share 並列）
 ```
 
 B3 過渡：Theme 已移除、Download 尚未實作時，**只留 Share 一顆可用按鈕**。
-保留原操作區容器與 Share 的第二顆位置語意；不新增無功能的 Download 假按鈕；不把 Share 拉成雙槽寬度。
-現有 `flex flex-wrap justify-center` 下單顆 Share 會自然置中。B3 Owner Review 已接受過渡版面；B5 再於左側加回 Download。
+B5-B：在同一 `.ypv2-controls` 容器加入 Download。左到右順序為 **Share、Download**。
+沿用 Event Countdown 已確認線框 Utility Control，不新設工具專屬控制列。
 
 ### Theme 移除（B3）
 
@@ -301,19 +301,27 @@ B3 過渡：Theme 已移除、Download 尚未實作時，**只留 Share 一顆�
 ### Download Image（B5 · 獨立批次）
 
 ```text
-PNG 1080×1350、4:5
+PNG 1080×1350、4:5 Portrait
 當天靜態 Mesh（amount=0），不擷取動畫幀
-以手機版視覺語言重排，不截取頁面
-左上 Timiva 品牌
+F Refined Highlight Glass（B5-A Owner Visual Design PASS）
+左上 TIMIVA
 中央大面積留白
-左下日期、已過天數、剩餘天數
+左下日期、已過／剩餘天數
 右下大尺寸年度百分比
-底部細進度條
-不提供自訂文字、日期或多種版型
+底部連續年度進度線（yearElapsedRatio，不跟顯示百分比取整）
+不提供自訂文字、日期、多尺寸或多種材質
 重用 yearMeshProgress／prepareYearMesh／samplePreparedMesh 與 yearProgressMath
+繪製模組：src/lib/yearProgressDownloadImage.ts
+Preview 與正式 PNG 共用同一份 F Refined 繪製
+匯出前等待 document.fonts.ready；字體失敗則不輸出、顯示 Download failed
+檔名：timiva-year-progress-YYYY-MM-DD.png
+日期格式：YYYY/MM/DD
+中文：已過 N 天／剩餘 N 天
+英文單複數：1 day passed／1 day remaining；其餘 N days
+語言跟隨 /en/year-progress/ 與 /zh/year-progress/
 ```
 
-B0／B1–B4 不設計卡片、不實作下載。
+B5 狀態：Completed。Owner Browser Review PASS。不得開始 B6。尚未 push／deploy。
 
 ### 文案與 SEO（B3 與正式整合一併更新）
 
@@ -1335,13 +1343,20 @@ Owner 產品決定：無新功能決策；只做接受／退回。
 
 ```text
 目標：確認 1080×1350 PNG 版型；重用靜態 Mesh 與日期資料；
-      Download 放回原 Theme 位置；驗證輸出與按鈕狀態。
-涉及：新下載模組、YearProgressV2 控制列、i18n、可能的 offscreen canvas。
-前置：B1 靜態 Mesh API 穩定。不擋 B4。
-風險：圖面與頁面不一致、截到動畫、新按鈕破壞 capsule 基準。
-Validators：build；下載輸出尺寸／靜態（B5 若新增輕量檢查）。
+      在 Share 旁加入 Download；驗證輸出與按鈕狀態。
+涉及：src/lib/yearProgressDownloadImage.ts、YearProgressV2 控制列、i18n、
+      offscreen canvas.toBlob。
+前置：B4 Completed；B5-A Owner Visual Design PASS（F Refined）。
+風險：圖面與 Preview 不一致、截到動畫、新按鈕破壞 capsule 基準、fallback 字體。
+Validators：validate-year-progress-download-image.mjs；build；既有 YP validators。
 Review：Design Assistant（必須）→ Owner Browser（圖面＋按鈕）。
-Owner 產品決定：卡片排版細節（B0 只鎖資訊位置，不鎖像素稿）。
+B5-A：Owner Visual Design PASS。
+B5-B：PNG Export Integration PASS。
+Mobile Initial Render：PASS with notes。
+Mesh Fade-in：PASS with notes。
+Design Assistant Gate：PASS with notes。
+Owner Browser Review：PASS。
+B5＝Completed。不得開始 B6（須另取得 Owner 授權）。
 ```
 
 ### B6｜最終 QA 與上線準備
@@ -1357,7 +1372,7 @@ Review：四代理人完整（pre-deploy）→ Owner Final Approval。
 Owner 產品決定：是否同發 Download；是否授權 commit／push／deploy。
 ```
 
-Year Progress 2.0 進度（2026-12-12）：
+Year Progress 2.0 進度（2026-12-13）：
 
 ```text
 Lab checkpoint：eb02123（完成）
@@ -1366,7 +1381,10 @@ B1 靜態 Mesh＋H Early Dark：Completed
 B2 Flow Subtle：Completed
 B3 Theme Removal & Fixed White UI：Completed
 B4 Full Regression QA：Completed（Owner Browser Review PASS）
-B5 Download Image：尚未開始
+B5 Download Image：Completed
+  Visual Design Owner PASS；PNG Export PASS；
+  Mobile Initial Render PASS with notes；Mesh Fade-in PASS with notes；
+  Design Assistant Gate PASS with notes；Owner Browser Review PASS
 B6：尚未開始
 push／deploy：未授權
 Year Progress 2.0 尚未完成、尚未上線

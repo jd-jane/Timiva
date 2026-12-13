@@ -46,6 +46,7 @@ assert(
 console.log("Share URL: pass");
 
 const boot = read("../src/scripts/year-progress.ts");
+const resultBoot = read("../src/scripts/year-progress-boot.ts");
 const astro = read("../src/components/tools/year-progress-v2/YearProgressV2.astro");
 const enPage = read("../src/pages/en/year-progress/index.astro");
 const zhPage = read("../src/pages/zh/year-progress/index.astro");
@@ -70,6 +71,8 @@ assert(
 	"storage helper still exists but production must not call it",
 );
 assert(!boot.includes("removeYearProgressStoredState"), "production does not clear old storage");
+assert(!resultBoot.includes("localStorage"), "result boot does not touch localStorage");
+assert(!resultBoot.includes("theme"), "result boot does not handle theme");
 
 console.log("Ignore-theme contract: pass");
 console.log(`Results: ${passed} passed, ${failed} failed`);

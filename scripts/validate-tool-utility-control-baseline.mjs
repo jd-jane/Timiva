@@ -125,6 +125,10 @@ assert(
 	buttonHasUtilityClass(ypAstro, "data-ypv2-share-button"),
 	"Year Progress Share includes .tool-utility-control",
 );
+assert(
+	buttonHasUtilityClass(ypAstro, "data-ypv2-download-button"),
+	"Year Progress Download includes .tool-utility-control",
+);
 
 function stripComments(css) {
 	return css.replace(/\/\*[\s\S]*?\*\//g, "");

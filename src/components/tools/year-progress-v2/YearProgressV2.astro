@@ -155,6 +155,14 @@ const clientI18n = getYearProgressClientI18n(locale);
 					>
 						{m.share}
 					</button>
+					<button
+						type="button"
+						data-ypv2-download-button
+						class="preview-tool-control-btn tool-utility-control inline-flex min-h-10 items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 backdrop-blur-sm md:min-h-11 md:px-5 md:py-2.5"
+						aria-label={m.download}
+					>
+						{m.download}
+					</button>
 				</div>
 			</div>
 		</div>
@@ -342,7 +350,7 @@ const clientI18n = getYearProgressClientI18n(locale);
 </div>
 
 <script>
-	import "../../../scripts/year-progress";
+	import "../../../scripts/year-progress-boot";
 </script>
 
 <script is:inline>

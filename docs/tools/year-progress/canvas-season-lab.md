@@ -108,10 +108,10 @@ B1 正式頁：Completed（靜態 Mesh＋H Early Dark；Owner Browser Review PAS
 B2 正式頁：Completed（80ms 自適應降頻；A／B 暫緩；尚未 push／deploy）
 B3：Completed（正式頁 Theme 移除／固定白色系；Contrast Compare 選 A；非正式上線）
 B4：Completed（正式頁回歸 QA；Owner Browser Review PASS）
-B5／B6：尚未開始
+B5：Completed（F Refined PNG；Owner Browser Review PASS）
+B6：尚未開始
 reduced-motion 產品驗收（B6）
-Download Image（B5）
-部署（須另取得 Owner 授權；B1／B2 checkpoint 不代表上線）
+部署（須另取得 Owner 授權；B1～B5 checkpoint 不代表上線）
 首頁視覺與動態改版（排在 Year Progress 2.0 正式整合之後）
 ```
 

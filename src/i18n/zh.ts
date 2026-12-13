@@ -512,6 +512,8 @@ export const zh: Messages = {
     shareTitle: "今年進度 | Timiva",
     copied: "已複製",
     copyFailed: "複製失敗",
+    download: "下載",
+    downloadFailed: "下載失敗",
     controlsAriaLabel: "工具控制項",
     segmentsAriaLabel: "月份年度進度",
     relatedToolsDrawerAriaLabel: "相關工具抽屜",
@@ -522,7 +524,7 @@ export const zh: Messages = {
     },
     howTo: {
       heading: "如何使用今年進度",
-      body: "打開頁面即可查看今年進度、已過天數與剩餘天數。當月提醒和 12 段月份進度會自動更新。背景會依照本地日期呈現當季色彩。你也可以分享目前的年度進度。",
+      body: "打開頁面即可查看今年進度、已過天數與剩餘天數。當月提醒和 12 段月份進度會自動更新。背景會依照本地日期呈現當季色彩。你也可以分享目前的年度進度，或下載當天的 PNG 圖片。",
     },
     tags: {
       heading: "今年進度標籤",

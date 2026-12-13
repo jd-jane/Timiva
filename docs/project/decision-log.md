@@ -5,6 +5,162 @@
 
 ---
 
+## 2026-12-13 — Year Progress 2.0 B5 Download Image Completed
+
+### 背景
+
+```text
+B5-A Visual Design PASS（F Refined Highlight Glass）。
+B5-B PNG Export Integration PASS。
+Mobile Initial Render PASS with notes。
+Mesh Fade-in Refinement PASS with notes。
+Owner iPhone Safari Browser Review PASS。
+```
+
+### 決策
+
+```text
+B5 Download Image＝Completed。
+Visual Design＝Owner PASS。
+PNG Export Integration＝PASS。
+Mobile Initial Render＝PASS with notes。
+Mesh Fade-in＝PASS with notes。
+Design Assistant Gate＝PASS with notes。
+Owner Browser Review＝PASS。
+
+正式 PNG：1080×1350／4:5／F Refined／點擊時當地日期。
+正式頁與 Preview 共用 src/lib/yearProgressDownloadImage.ts。
+Download 點擊後才動態載入；Share 並列、線框基準不變。
+主結果優先顯示；Mesh 180ms fade 先提交 opacity 0 再 ready。
+不提供自訂日期、多尺寸、多材質或圖片編輯器。
+
+已知限制（non-blocking，不得寫成全部 PASS）：
+- 春夏主結果部分白字對比取樣低於大字 3:1；不宣稱 WCAG AA 完整通過。
+- 春夏 TIMIVA 在 Fit 尺寸下相對較淡；Owner 已接受下載圖設計。
+- iPhone Safari 偶爾仍有極短暫深色初始畫面；Owner 已接受改善後體驗。
+- validate-preview-indexability sitemap expected 18／actual 36（全站既有）。
+- HTTPS 原生 Web Share 尚未完整實測。
+- iOS Safari 圖片儲存行為依系統而異，不保證直接存入照片 App。
+- 跨午夜 hidden／visible 與長時間停留尚未完整實時測試。
+
+B6 尚未開始。Year Progress 2.0 尚未完成、尚未正式上線。
+本輪不 push／不 deploy。
+```
+
+### 依據
+
+```text
+B5 Final Closeout & Checkpoint
+Owner iPhone Safari Browser Review PASS
+docs/tools/year-progress/product-spec.md §3A Download Image／§21 B5
+```
+
+---
+
+## 2026-12-13 — Year Progress 2.0 B5 Targeted Fix：Mesh 180ms fade 需先提交 opacity 0
+
+### 背景
+
+```text
+Owner iPhone Safari：主結果已能先顯示，
+但四季 Mesh 有時突然跳出，不是自然淡入。
+```
+
+### 決策
+
+```text
+Root cause：180ms fade 常未觸發（Type B），不是 180ms 太短。
+transition 原本只寫在 ready 狀態；Safari 把 opacity 0 與 1
+併進同一個可見 paint，跳過 CSS transition。
+
+最小修正：
+- transition 寫在初始 canvas（opacity 0）
+- ready 只負責 opacity 1
+- markMeshReady 等一幀 committed opacity 0 再切 ready
+- 維持 180ms；不新增第二套動畫；不改 Mesh／Download 視覺
+
+後續：Owner iPhone Safari Browser Review PASS；見 B5 Completed。
+```
+
+### 依據
+
+```text
+B5 Targeted Fix｜Mobile Mesh Fade-in Refinement
+Owner iPhone Safari：連續重整仍見 Mesh 跳出
+```
+
+---
+
+## 2026-12-13 — Year Progress 2.0 B5 Targeted Fix：首屏主結果不再等待 Mesh
+
+### 背景
+
+```text
+Owner iPhone Safari：首次開啟先出現深色空白首屏，
+Timiva 返回與 Share／Download 已在，主結果與 Mesh 尚未出現，
+之後才一起顯示。不是正常淡入，也不是 PNG 下載速度。
+```
+
+### 決策
+
+```text
+Root cause：
+1. is-pending 隱藏主結果，直到 JS 寫入正確當地數字。
+2. 同一輪同步執行 Mesh sampling，瀏覽器無法先畫主結果。
+3. B5 Download Image 靜態 import 把匯出模組綁在首屏模組圖上。
+
+最小修正：
+- year-progress-boot 先 reveal 正確數字並解除 pending
+- Mesh runtime 延後載入；首次 Mesh 等到下一幀
+- Download Image 改為點擊後 dynamic import
+- 不顯示錯誤百分比；不新增 skeleton／spinner
+- Flow 仍為單一 tickSession；額外 rAF 僅用於首幀 Mesh defer
+
+後續：Owner iPhone Safari Browser Review PASS；見 B5 Completed。
+```
+
+### 依據
+
+```text
+B5 Targeted Fix｜Mobile Initial Render / Dark Blank First Screen
+Owner iPhone Safari 實機觀察
+```
+
+---
+
+## 2026-12-13 — Year Progress 2.0 B5-B PNG Export submitted for Owner Browser Review
+
+### 背景
+
+```text
+B5-A Owner Visual Design PASS：F Refined Highlight Glass、1080×1350、
+Owner 已確認文字字級與位置。
+Owner 授權 B5-B 正式 PNG Download 整合。
+```
+
+### 決策
+
+```text
+後續：B5 Completed（Owner Browser Review PASS）。
+
+正式輸出鎖定 B5-A F Refined；Preview 與正式 PNG
+共用 src/lib/yearProgressDownloadImage.ts。
+Download 與 Share 並列，左到右為 Share、Download。
+沿用 Event Countdown 線框 Utility Control。
+英文單複數：1 day passed／1 day remaining。
+檔名：timiva-year-progress-YYYY-MM-DD.png。
+字體未就緒或 toBlob 失敗時顯示 Download failed，不輸出錯誤字型。
+```
+
+### 依據
+
+```text
+B5-B PNG Export Integration
+docs/tools/year-progress/product-spec.md §3A Download Image／§21 B5
+```
+
+---
+
 ## 2026-12-12 — Year Progress 2.0 B4 Regression QA Completed
 
 ### 背景

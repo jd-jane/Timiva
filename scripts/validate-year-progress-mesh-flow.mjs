@@ -177,7 +177,20 @@ assert(boot.includes("pagehide"), "production cleans up on page leave");
 assert(!renderer.includes("addColorStop"), "production renderer has no Canvas overlay");
 assert(!renderer.includes("getBoundingClientRect"), "flow paint still avoids rect.top compose");
 assert(!boot.includes("requestAnimationFrame(tick") || boot.includes("tickSession"), "production has a single named rAF tick");
-assert((boot.match(/requestAnimationFrame/g) || []).length <= 3, "production does not add extra rAF loops");
+assert(boot.includes("tickSession"), "Flow still uses a single named rAF loop");
+assert(boot.includes("deferMesh"), "first Mesh paint can defer to the next frame");
+assert(boot.includes("markMeshReady"), "first Mesh reveal still uses markMeshReady");
+assert(boot.includes("getComputedStyle"), "ready waits for committed opacity 0 before fading");
+assert(
+	(boot.match(/requestAnimationFrame/g) || []).length <= 5,
+	"production has first-frame Mesh defer, committed-frame fade rAF, and one Flow loop",
+);
+assert(css.includes("transition: opacity 180ms ease"), "Mesh fade remains 180ms");
+assert(
+	css.includes("[data-year-progress-v2] .ypv2-mesh-canvas") &&
+		css.indexOf("transition: opacity 180ms ease") < css.indexOf('[data-ypv2-mesh="ready"] .ypv2-mesh-canvas'),
+	"fade transition is on the hidden canvas, not only the ready state",
+);
 assert(css.includes("min(44dvh, 44vh)"), "H Early Dark mask start is unchanged");
 assert(css.includes("min(138dvh, 138vh)"), "H Early Dark mask end is unchanged");
 assert(css.includes("rgb(0 0 0 / 0.4)"), "H mask 100dvh stop is unchanged");
