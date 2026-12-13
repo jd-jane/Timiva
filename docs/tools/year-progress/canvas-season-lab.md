@@ -109,9 +109,9 @@ B2 正式頁：Completed（80ms 自適應降頻；A／B 暫緩；尚未 push／d
 B3：Completed（正式頁 Theme 移除／固定白色系；Contrast Compare 選 A；非正式上線）
 B4：Completed（正式頁回歸 QA；Owner Browser Review PASS）
 B5：Completed（F Refined PNG；Owner Browser Review PASS）
-B6：尚未開始
-reduced-motion 產品驗收（B6）
-部署（須另取得 Owner 授權；B1～B5 checkpoint 不代表上線）
+B6-A：Completed（Owner Final Browser Review PASS）
+B6-B：Pre-push Gate。尚未 push／deploy
+部署（須另取得 Owner 明確 push 授權；checkpoint 不代表上線）
 首頁視覺與動態改版（排在 Year Progress 2.0 正式整合之後）
 ```
 

@@ -1,7 +1,7 @@
 # Year Progress / 今年進度
 
 > 更新日期：2026-12-13
-> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1 Completed；B2 Completed；B3 Completed；B4 Completed；B5 Completed**（非正式上線）。B6 尚未開始。Lab checkpoint＝`eb02123`。
+> 狀態：**V2 正式頁已部署**。Year Progress 2.0＝**B1–B5 Completed；B6-A Completed；B6-B Pre-push Gate**（尚未 push／deploy）。Lab checkpoint＝`eb02123`。
 
 ---
 
@@ -87,7 +87,8 @@ B5：Completed。
   Owner iPhone Safari Browser Review PASS。
   1080×1350 PNG；Download 點擊後載入；主結果優先；Mesh 180ms fade。
   已知：iPhone 偶爾極短暫深色首屏；Owner 已接受。
-尚未開始：B6。非正式上線。
+B6-A：Completed。READY FOR OWNER FINAL REVIEW。Owner Final Browser Review PASS。
+B6-B：Pre-push Gate。方案 A 一次發布。尚未 push／deploy。非正式上線。
 ```
 
 視覺基準： [canvas-season-lab.md](./canvas-season-lab.md)

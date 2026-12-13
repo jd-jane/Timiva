@@ -177,7 +177,7 @@ V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress
 | **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
 | **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
 | **2.0 目標** | 本節；B1／B2／B3／B4 已接入正式頁 |
-| **尚未實作** | 部署（B6）；B5 Download＝Completed |
+| **尚未完成** | push／deploy／Production Verification（B6-B Pre-push Gate） |
 
 ### 四季 Canvas Mesh
 
@@ -321,7 +321,7 @@ Preview 與正式 PNG 共用同一份 F Refined 繪製
 語言跟隨 /en/year-progress/ 與 /zh/year-progress/
 ```
 
-B5 狀態：Completed。Owner Browser Review PASS。不得開始 B6。尚未 push／deploy。
+B5 狀態：Completed。Owner Browser Review PASS。B6-A Completed。B6-B Pre-push Gate。尚未 push／deploy。
 
 ### 文案與 SEO（B3 與正式整合一併更新）
 
@@ -1356,7 +1356,7 @@ Mobile Initial Render：PASS with notes。
 Mesh Fade-in：PASS with notes。
 Design Assistant Gate：PASS with notes。
 Owner Browser Review：PASS。
-B5＝Completed。不得開始 B6（須另取得 Owner 授權）。
+B5＝Completed。B6-A Completed。B6-B Pre-push Gate。尚未 push／deploy。
 ```
 
 ### B6｜最終 QA 與上線準備
@@ -1385,9 +1385,9 @@ B5 Download Image：Completed
   Visual Design Owner PASS；PNG Export PASS；
   Mobile Initial Render PASS with notes；Mesh Fade-in PASS with notes；
   Design Assistant Gate PASS with notes；Owner Browser Review PASS
-B6：尚未開始
-push／deploy：未授權
-Year Progress 2.0 尚未完成、尚未上線
+B6-A：Completed（READY FOR OWNER FINAL REVIEW；Owner Final Browser Review PASS）
+B6-B：Pre-push Gate。方案 A：B1–B5 一次發布。尚未 push／deploy
+Year Progress 2.0 尚未正式上線
 ```
 
 Link Integration 規則與 checklist：`docs/workflow/tool-link-integration.md`

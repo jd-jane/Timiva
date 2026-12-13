@@ -5,6 +5,58 @@
 
 ---
 
+## 2026-12-13 — Year Progress 2.0 B6-B Pre-push Gate（尚未 push）
+
+### 背景
+
+```text
+B1–B5 Completed。
+B6-A Final Pre-release QA Completed。
+B6-A Readiness＝READY FOR OWNER FINAL REVIEW。
+B6-A Owner Final Browser Review＝PASS。
+Owner 確認方案 A：B1–B5 一次發布，Download Image 不延後。
+B6-B 授權僅及發布文件與 Pre-push Gate，尚未授權 push／deploy。
+```
+
+### 決策
+
+```text
+B6-A＝Completed。
+Owner Final Browser Review＝PASS。
+B6-B＝Pre-push Gate。尚未 push。尚未 deploy。
+Year Progress 2.0 尚未正式上線。
+
+發布範圍＝方案 A（B1–B5 全部）：
+  四季 Mesh＋H Early Dark；Flow Subtle；固定白色系；
+  Share 線框＋Landscape hover:none；F Refined PNG；
+  首屏主結果優先；180ms Mesh fade。
+
+待發布 commits（origin/main 2496a96 之後）：
+  583254c Lab mesh
+  eb02123 Lab flow
+  99976b7 B1
+  eb8ac46 B2
+  37ab564 B3
+  dac6617 B4
+  6bdc248 B5
+  加上本輪 docs-only release-readiness commit
+
+已知限制維持 non-blocking（見 B5 Completed）。
+preview-indexability 18 vs 36＝validator 舊契約，正式 sitemap 36、無 Preview。
+Cloudflare Pages 於 push origin/main 後可能自動部署。
+必須另取得 Owner 明確 push 授權。
+```
+
+### 依據
+
+```text
+B6-B Production Release & Verification
+B6-A QA：local-docs/reports/year-progress/b6-a-pre-release-qa.md
+Owner Final Browser Review PASS
+```
+
+---
+
 ## 2026-12-13 — Year Progress 2.0 B5 Download Image Completed
 
 ### 背景
