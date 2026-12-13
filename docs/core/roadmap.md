@@ -1,7 +1,7 @@
 # Timiva V1 Roadmap
 
 > Updated: 2026-12-13
-> Main changes: V1.6 Taiwan Local Tools＝closed／Production Complete。Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。Date Range ZH／EN First SEO Optimize＝Production Deployed（HEAD `268c11c`）。Year Progress 2.0＝B1–B5 Completed；B6-A Completed；B6-B Pre-push Gate（尚未 push／deploy）。首頁視覺與動態改版在 Year Progress 2.0 正式整合之後。
+> Main changes: V1.6 Taiwan Local Tools＝closed／Production Complete。Search／Index 全站總檢＝Completed。Search Strategy Decision Gate＝Completed。Date Range ZH／EN First SEO Optimize＝Production Deployed（HEAD `268c11c`）。Year Progress 2.0＝Production Complete／Deployed（HEAD `69ba812`）。Current Next Action＝Homepage Visual／Motion Refresh（尚未開始）。
 
 ---
 
@@ -63,7 +63,7 @@ flowchart TD
     E --> E4[Fullscreen Timer]
     E --> E5[Pomodoro Timer]
     E --> E6[Month / Milestone / Goal]
-    E --> E7[Year Progress 2.0<br/>Next]
+    E --> E7[Year Progress 2.0<br/>Deployed]
 ```
 
 ---
@@ -114,7 +114,7 @@ Link integration: Complete
 Production: Deployed on timiva.app
 ```
 
-Year Progress 2.0 為 **Next**：B1–B5 Completed；B6-A Completed；B6-B Pre-push Gate（尚未 push／deploy），**不屬 V1.6 scope**。視覺基準見 [`docs/tools/year-progress/canvas-season-lab.md`](../tools/year-progress/canvas-season-lab.md)。
+Year Progress 2.0 為 **Production Complete／Deployed**（HEAD `69ba812`；Owner Production QA＝PASS），**不屬 V1.6 scope**。視覺基準見 [`docs/tools/year-progress/canvas-season-lab.md`](../tools/year-progress/canvas-season-lab.md)。
 
 ---
 
@@ -225,8 +225,8 @@ V1.6 完成後正式順序：
 ```text
 1. Timiva Search／Index 全站總檢 — Completed
 2. Search Strategy Decision Gate — Completed
-3. Year Progress 2.0 — B6-B Pre-push Gate（等待 Owner 明確授權 push origin/main）
-4. Homepage Visual／Motion Refresh — after Year Progress 2.0 production integration
+3. Year Progress 2.0 — Production Complete／Deployed（HEAD `69ba812`）
+4. Homepage Visual／Motion Refresh — Next（尚未開始）
 5. 後續產品階段依既有 Roadmap 規劃
 SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
 ```
@@ -239,7 +239,7 @@ SEO 觀察為獨立追蹤，不是 Year Progress 2.0 的前置阻擋條件。
 
 | Order | Tool | Category | Purpose |
 |---:|---|---|---|
-| — | Year Progress 2.0 | Life Progress | **Next** · B1–B5 Completed；B6-A Completed；B6-B Pre-push Gate |
+| — | Year Progress 2.0 | Life Progress | **Production Complete／Deployed** · HEAD `69ba812` |
 | 13 | Breathing Timer | Daily Rhythm | Calm rhythm / rest use case |
 | 14 | Fasting / Recovery Timer | Daily Rhythm | Time tracking only; no health advice |
 | 15 | Stopwatch | Timers & Focus | Complete basic timer line |
@@ -316,15 +316,16 @@ V1.6 Taiwan Local Tools: closed / Production Complete
 Search / Index 全站總檢: Completed
 Search Strategy Decision Gate: Completed
 Date Range ZH／EN First SEO Optimize: Production Deployed（HEAD：268c11c）
-Repo production HEAD: 2496a96
+Repo production HEAD: 69ba812
 V1 SEO technical closeout: complete
-Current Next Action: Year Progress 2.0 B6-B Pre-push Gate（B6-A PASS；尚未 push／deploy）
+Current Next Action: Homepage Visual／Motion Refresh（Year Progress 2.0 Production Complete；尚未開始）
 ```
 
 Post–Year Progress optional follow-up:
 
 ```text
-Year Progress HTTPS Share verification（non-blocking）
+跨午夜／長時間背景恢復實時測試（non-blocking）
+preview-indexability validator 契約更新（independent；expected 18 vs actual 36）
 ```
 
 No further push or deploy occurs without Owner approval.
@@ -363,8 +364,8 @@ Pet Age：deferred
 Search／Index 全站總檢：Completed
 Search Strategy Decision Gate：Completed
 Date Range ZH／EN First SEO Optimize：Production Deployed（HEAD：268c11c）
-Current Next Action：Year Progress 2.0 B6-B Pre-push Gate（B6-A PASS；尚未 push／deploy）
-Homepage Visual／Motion Refresh：Year Progress 2.0 正式整合之後
-SEO 觀察：獨立追蹤，非 Year Progress 2.0 前置阻擋
-B1 Completed。B2 Completed。B3 Completed。B4 Completed。B5 Completed。B6-A Completed。B6-B Pre-push Gate。Year Progress 2.0 尚未 push／deploy、尚未上線。
+Current Next Action：Homepage Visual／Motion Refresh（Year Progress 2.0 Production Complete；尚未開始）
+Homepage Visual／Motion Refresh：Next（尚未開始）
+SEO 觀察：獨立追蹤，非 Homepage Visual／Motion Refresh 前置阻擋
+Year Progress 2.0＝Production Complete／Deployed（HEAD `69ba812`；B1–B6 Completed；Owner Production QA＝PASS）。
 ```

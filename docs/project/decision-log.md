@@ -5,6 +5,68 @@
 
 ---
 
+## 2026-12-13 — Year Progress 2.0 Production Complete／Deployed
+
+### 背景
+
+```text
+B1–B5 Completed。
+B6-A Final Pre-release QA Completed。
+B6-A Owner Final Browser Review PASS。
+B6-B push 2496a96..69ba812 Success。
+正式網站已提供 Year Progress 2.0。
+Owner iPhone Safari Production QA PASS。
+```
+
+### 決策
+
+```text
+Year Progress 2.0＝Production Complete／Deployed。
+B1–B6 Completed。
+Release HEAD：69ba812。
+Owner Production QA＝PASS（iPhone Safari 正式站）。
+
+正式網址：
+  https://timiva.app/en/year-progress/
+  https://timiva.app/zh/year-progress/
+
+發布範圍＝方案 A（B1–B5 一次上線）：
+  四季 Canvas Mesh＋H Early Dark；
+  Flow Subtle；固定白色系／Theme 移除；
+  Share 線框＋Landscape compact；
+  F Refined 1080×1350 PNG；
+  首屏主結果優先；180ms Mesh fade。
+
+部署：Cloudflare Pages 自動部署。
+無 Cloudflare Dashboard 直接存取證據。
+正式部署確認依據＝新版本已在正式網站提供服務，
+且 Owner iPhone Safari Production QA＝PASS。
+
+HTTPS Web Share：Owner 於正式站 iPhone Safari 驗證 PASS。
+驗證範圍僅該裝置／瀏覽器。
+
+已知限制（non-blocking，不重開 B6）：
+- 春夏主結果部分白字對比低於大字 3:1；不宣稱 WCAG AA 完整通過。
+- 春夏 F Refined PNG 的 TIMIVA 較淡；Owner 已接受。
+- iPhone Safari 偶爾短暫深色首幀；Owner 已接受。
+- iOS Safari 圖片存入照片 App 的行為依系統而異。
+- 跨午夜／長時間背景恢復未完整實時測試。
+- preview-indexability expected 18／actual 36＝validator 舊契約。
+
+Current Next Action：Homepage Visual／Motion Refresh（尚未開始）。
+本輪不啟動首頁改版。
+```
+
+### 依據
+
+```text
+B6-B Production Release & Final Closeout
+Owner iPhone Safari Production QA PASS
+docs/tools/year-progress/product-spec.md §3A／§21
+```
+
+---
+
 ## 2026-12-13 — Year Progress 2.0 B6-B Pre-push Gate（尚未 push）
 
 ### 背景

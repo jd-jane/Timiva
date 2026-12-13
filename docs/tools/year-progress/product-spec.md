@@ -1,19 +1,22 @@
 ﻿# Timiva Year Progress Product Spec
 
 Date: 2026-06-21
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 Owner: Jane / Timiva
 
 狀態必須分開讀：
 
 ```text
-Production（現行上線）：V2 Theme Layer 已部署於 /en/year-progress/ · /zh/year-progress/
-Year Progress 2.0：B1 Completed；B2 Completed；B3 Completed；非正式上線
+Production（現行上線）：Year Progress 2.0＝Production Complete／Deployed
+  HEAD 69ba812 · Owner Production QA＝PASS
+  /en/year-progress/ · /zh/year-progress/
+歷史 V2 Theme Layer：已被 2.0 取代（Theme 切換與 Share ?theme= 已移除）
 Lab checkpoint：eb02123 feat: checkpoint year progress seasonal flow
+  Lab 候選已完成正式整合並上線；Lab 頁維持 preview／noindex
 ```
 
-下文 §3 起的 V1／V2 內容仍描述 **現行 production**。
-§3A 與 §21 為 **Year Progress 2.0 已確認目標規格與開發計畫**，在 B1–B6 完成並部署前不得視為已上線。
+下文 §3 起部分 V1／V2 Theme 敘述為 **歷史規格**，已被 §3A 的 2.0 正式規格取代。
+§3A 與 §21 為 Year Progress 2.0 已確認規格與 B1–B6 計畫；B1–B6＝Completed。
 
 Related docs:
 
@@ -85,7 +88,7 @@ Year Progress 是 Timiva V1 第四個核心工具，也是 Life Progress 類別�
 分享當下。
 ```
 
-現行 production 仍包含 Theme 切換。Year Progress 2.0 改為季節 Mesh 背景與固定白色系 UI（§3A），不再「切換心情」。2.0 核心仍為：打開頁面、看見今年走到哪裡、讀當月提醒、感受年度節奏、分享當下。
+歷史 V2 包含 Theme 切換。Year Progress 2.0 改為季節 Mesh 背景與固定白色系 UI（§3A），不再「切換心情」。2.0 核心為：打開頁面、看見今年走到哪裡、讀當月提醒、感受年度節奏、分享或下載當下。
 
 產品特性：
 
@@ -162,22 +165,23 @@ Goal Countdown
 ```
 
 V1 MVP 的 Theme switching 與「Image export 不納入」已被 **Year Progress 2.0（§3A）** 取代。
-現行 production 仍為 Theme Layer，直到 B3／B5 完成部署。
+現行 production＝Year Progress 2.0（HEAD `69ba812`）。
 
 ---
 
 ## 3A. Year Progress 2.0 — 已確認目標規格（B0 · B1／B2 已接入）
 
-> 2026-11-29 Owner 確認。非正式上線。不改四季 Anchor、插值或 Flow 演算法。
+> 2026-11-29 Owner 確認目標規格。不改四季 Anchor、插值或 Flow 演算法。
+> 2026-12-13：B1–B6 Completed。Production Complete／Deployed（HEAD `69ba812`）。
 
 ### 狀態區分
 
 | 層 | 現況 |
 |---|---|
-| **現行 production** | V2 Theme Layer、Theme 切換、Share 帶 `?theme=` |
-| **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝Lab 候選 |
-| **2.0 目標** | 本節；B1／B2／B3／B4 已接入正式頁 |
-| **尚未完成** | push／deploy／Production Verification（B6-B Pre-push Gate） |
+| **現行 production** | Year Progress 2.0（HEAD `69ba812`） |
+| **歷史 V2** | Theme Layer、Theme 切換、Share `?theme=`（已被 2.0 取代） |
+| **Lab checkpoint** | `eb02123`；四季 Mesh＋B21＋Flow Subtle＝已正式整合 |
+| **2.0 規格** | 本節；B1–B6 Completed |
 
 ### 四季 Canvas Mesh
 
@@ -321,7 +325,7 @@ Preview 與正式 PNG 共用同一份 F Refined 繪製
 語言跟隨 /en/year-progress/ 與 /zh/year-progress/
 ```
 
-B5 狀態：Completed。Owner Browser Review PASS。B6-A Completed。B6-B Pre-push Gate。尚未 push／deploy。
+B5 狀態：Completed。Owner Browser Review PASS。B6-A／B6-B Completed。Production Complete／Deployed（HEAD `69ba812`）。
 
 ### 文案與 SEO（B3 與正式整合一併更新）
 
@@ -1356,7 +1360,7 @@ Mobile Initial Render：PASS with notes。
 Mesh Fade-in：PASS with notes。
 Design Assistant Gate：PASS with notes。
 Owner Browser Review：PASS。
-B5＝Completed。B6-A Completed。B6-B Pre-push Gate。尚未 push／deploy。
+B5＝Completed。B6-A Completed。B6-B Completed。Production Complete／Deployed。
 ```
 
 ### B6｜最終 QA 與上線準備
@@ -1386,8 +1390,9 @@ B5 Download Image：Completed
   Mobile Initial Render PASS with notes；Mesh Fade-in PASS with notes；
   Design Assistant Gate PASS with notes；Owner Browser Review PASS
 B6-A：Completed（READY FOR OWNER FINAL REVIEW；Owner Final Browser Review PASS）
-B6-B：Pre-push Gate。方案 A：B1–B5 一次發布。尚未 push／deploy
-Year Progress 2.0 尚未正式上線
+B6-B：Completed。方案 A 一次發布。push 2496a96..69ba812 Success
+Owner Production QA＝PASS（正式站 iPhone Safari）
+Year Progress 2.0＝Production Complete／Deployed（HEAD `69ba812`）
 ```
 
 Link Integration 規則與 checklist：`docs/workflow/tool-link-integration.md`

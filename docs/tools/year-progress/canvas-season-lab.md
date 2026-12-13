@@ -1,8 +1,8 @@
 # Year Progress 2.0 — Canvas Season Lab Visual Checkpoint
 
-> 日期：2026-11-29
+> 日期：2026-11-29（Lab checkpoint）；2026-12-13 補充正式整合
 > 範圍：`/preview/year-progress-canvas-season-lab/`（noindex · 不進 sitemap）
-> 狀態：**Lab 階段性視覺與動態 checkpoint**。非正式頁面整合，不代表 Year Progress 2.0 完成、上線或正式 QA 通過。
+> 狀態：**Lab 視覺與動態 checkpoint**。Lab 候選已完成正式整合並上線（Year Progress 2.0＝Production Complete／Deployed；HEAD `69ba812`）。本頁維持 preview／noindex，不是正式產品頁。
 
 來源：`src/lib/yearProgressMeshField.ts`（正式頁＋Lab 共用）。Lab 相容路徑：`src/scripts/lab/year-progress-canvas-mesh-field.ts` re-export。Mode E＝4×5 Catmull-Rom 雙三次、OKLab。
 
@@ -25,12 +25,12 @@
 | **歷史比較** | Batch 20 冬春單 waypoint | 16% 已接近春構圖；可切換比較 |
 | **歷史比較** | Flow Preview | 部分日期會放大 Mesh 折角，不作主方案 |
 | **歷史比較** | Batch 12 pulse | Normal／Debug 保留作歷史實驗 |
-| **B1 Completed** | 正式 `/en/year-progress/`、`/zh/year-progress/` 靜態 Mesh＋H Early Dark | 當地日期、amount=0；單一 CSS mask；Owner Browser Review PASS；尚未 push／deploy |
-| **B2 Completed** | 正式頁 Flow Subtle 自動播放 | directional ×0.5；80ms 自適應降頻；A／B 暫緩；尚未 push／deploy |
+| **B1 Completed** | 正式 `/en/year-progress/`、`/zh/year-progress/` 靜態 Mesh＋H Early Dark | 當地日期、amount=0；單一 CSS mask；已上線 |
+| **B2 Completed** | 正式頁 Flow Subtle 自動播放 | directional ×0.5；80ms 自適應降頻；A／B 暫緩；已上線 |
 
 Lab 預設：Winter WRB、冬春 Batch 21、動態 Flow Subtle。開啟 Lab 仍停在既有日期（預設 4/15），Play／Pause 初始為 Pause。歷史比較請切對應按鈕。
 
-本檔記錄的是 **Lab 視覺確認**，不是正式產品驗收。
+本檔記錄 **Lab 視覺確認**。正式產品狀態見 `product-spec.md`／`README.md`。
 
 ---
 
@@ -100,19 +100,16 @@ prefers-reduced-motion：停用自動動畫，維持靜態。
 
 ---
 
-## 6. 未完成（正式產品，非 Lab）
+## 6. 正式產品狀態（非 Lab）
 
 ```text
 B0 規格已確認：docs/tools/year-progress/product-spec.md §3A／§21
-B1 正式頁：Completed（靜態 Mesh＋H Early Dark；Owner Browser Review PASS）
-B2 正式頁：Completed（80ms 自適應降頻；A／B 暫緩；尚未 push／deploy）
-B3：Completed（正式頁 Theme 移除／固定白色系；Contrast Compare 選 A；非正式上線）
-B4：Completed（正式頁回歸 QA；Owner Browser Review PASS）
-B5：Completed（F Refined PNG；Owner Browser Review PASS）
-B6-A：Completed（Owner Final Browser Review PASS）
-B6-B：Pre-push Gate。尚未 push／deploy
-部署（須另取得 Owner 明確 push 授權；checkpoint 不代表上線）
-首頁視覺與動態改版（排在 Year Progress 2.0 正式整合之後）
+B1–B6：Completed
+Year Progress 2.0＝Production Complete／Deployed（HEAD 69ba812）
+Owner Production QA＝PASS
+Lab 候選（四季 Mesh／Winter WRB／B11／17／19／21／Flow Subtle）已正式整合並上線
+Lab 本頁維持 preview／noindex／不進 sitemap
+首頁視覺與動態改版：Next（尚未開始）
 ```
 
 保護：不改四季配色與 knots；不改 Batch 21 waypoint 與 Flow 幅度；保留原版／WRB、冬春原版／B20、Preview／B12 比較；不補丁修畫面；不改正式頁與其他 Lab。

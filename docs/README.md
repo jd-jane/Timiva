@@ -295,7 +295,7 @@ timiva/
 | Event Countdown (EC) | 已部署 |
 | Date Range Calculator (DR) | 已部署 |
 | Countdown Timer (CT) | 已部署 |
-| Year Progress (YP) | 已部署 |
+| Year Progress (YP) | **2.0 Production Complete／Deployed** · HEAD：`69ba812` |
 | Age Calculator (AC) | 已部署 · V1.5 first Search Foundation tool |
 | Days Between Dates (DBD) | 已部署 · V1.5 second Search Foundation tool |
 | Business Days Calculator (BDC) | 已部署 · V1.5 third Search Foundation tool |
@@ -312,9 +312,9 @@ timiva/
 **Search／Index Audit：** Completed
 **Search Strategy Decision Gate：** Completed
 **Date Range ZH／EN First SEO Optimize：** Production Deployed（`268c11c`）
-**Current Next Action：** Year Progress 2.0 B6-B Pre-push Gate（B6-A PASS；尚未 push／deploy）
-**Homepage Visual／Motion Refresh：** Year Progress 2.0 正式整合之後
-**SEO 成效觀察：** 獨立追蹤，不阻擋 Year Progress 2.0
+**Year Progress 2.0：** Production Complete／Deployed（HEAD `69ba812`；Owner Production QA＝PASS）
+**Current Next Action：** Homepage Visual／Motion Refresh（尚未開始）
+**SEO 成效觀察：** 獨立追蹤，不阻擋 Homepage Visual／Motion Refresh
 
 Canonical docs：`docs/tools/<tool>/README.md`、`docs/tools/<tool>/product-spec.md`
 （含 `taiwan-year-age-reference`、`taiwan-annual-leave-calculator`、`lunar-date-converter`、`japanese-era-converter`、`hours-calculator`、`date-calculator`、`age-calculator` 等）
